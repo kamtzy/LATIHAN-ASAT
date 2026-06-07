@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Belajar ASAT Musik Kelas X</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- DATA MATERI ---
+        const MATERI_DATA = [
+          {
+            id: "akustik-elektrik",
+            kisi: "Menganalisis pertunjukan musik berdasarkan konsep, bentuk dan jenis musik. (Alat musik akustik dan elektrik)",
+            indikator: "Memahami karakteristik, mengidentifikasi, mendeskripsikan, memberi contoh dari alat musik akustik dan elektrik pada band.",
+            title: "1. Alat Musik Akustik & Elektrik",
+            content: [
+              {
+                heading: "A. Jenis Alat Musik",
+                points: [
+                  "Alat Musik Akustik: Alat musik yang penguat bunyinya tanpa bantuan tenaga listrik, biasanya dengan bantuan tabung resonator.",
+                  "Contoh Alat Akustik: Gitar akustik, drum set, piano, dll.",
+                  "Alat Musik Elektrik: Alat musik yang penguat bunyinya menggunakan bantuan rangkaian elektronik dengan tenaga listrik. Suara keluar melalui amplifier.",
+                  "Contoh Alat Elektrik: Keyboard, gitar elektrik, bass elektrik, dll."
+                ]
+              },
+              {
+                heading: "B. Amplifier",
+                points: [
+                  "Fungsi utama: Sebagai pengeras atau penguat sinyal suara yang dihasilkan dari alat musik elektrik.",
+                  "Cara kerja: Menghubungkan jalur 'line out' dari instrumen menuju amplifier.",
+                  "Fungsi Tombol/Knop pada Amplifier:",
+                  [
+                    "Gain: Memperkuat arus sinyal suara yang masuk.",
+                    "Bass: Menambah atau mengurangi respons frekuensi rendah.",
+                    "Middle: Mengubah efek treble dan bass agar seimbang.",
+                    "Treble: Menambah suara menjadi lebih tinggi atau membuat efek tajam.",
+                    "Volume: Mengatur keras lirihnya suara secara keseluruhan.",
+                    "Level / Reverb: Mendapatkan efek gema seperti suara dalam ruangan, hall, dan lain-lain."
+                  ]
+                ]
+              },
+              {
+                heading: "C. Perawatan Instrumen",
+                points: [
+                  "Perawatan Amplifier:",
+                  [
+                    "Gunakan dengan wajar, tidak melebihi kapasitas kemampuannya.",
+                    "Hidupkan pada volume yang tidak terlalu keras di awal.",
+                    "Selalu memeriksa keutuhan kabel konektor listrik, jack audio, dll.",
+                    "Pastikan amplifier dalam keadaan OFF setelah selesai digunakan."
+                  ],
+                  "Perawatan Gitar:",
+                  [
+                    "Kendurkan semua senar apabila selesai digunakan (disimpan lama).",
+                    "Bersihkan senar secara rutin dari bawah ke atas dengan cairan khusus dan kain katun lembut agar tidak berkarat.",
+                    "Gunakan cairan pembersih yang sesuai untuk perawatan bodi gitar.",
+                    "Letakkan gitar pada sandaran khusus atau masukkan ke dalam hard case."
+                  ],
+                  "Faktor Kualitas Suara Gitar:",
+                  [
+                    "Bergantung pada jenis dan ukuran senar.",
+                    "Perawatan senar yang baik dan kebersihannya."
+                  ]
+                ]
+              },
+              {
+                heading: "D. Klasifikasi Alat Musik",
+                points: [
+                  "Berdasarkan Cara Memainkannya:",
+                  [
+                    "Tiup: Dimainkan dengan cara ditiup. Contoh: harmonika, recorder, tuba, seruling, flute, terompet, saksofon.",
+                    "Gesek: Dimainkan dengan cara digesek. Contoh: biola, rebab, cello, kontra bas.",
+                    "Petik: Dimainkan dengan cara dipetik. Contoh: gitar, bass, harpa, sasando, ukulele.",
+                    "Pukul Bernada: Contoh: kulintang, perangkat gamelan, calung, vibraphone.",
+                    "Pukul Tak Bernada: Contoh: gendang, ketipung, rebana, drum set, cymbal."
+                  ],
+                  "Berdasarkan Sumber Bunyinya:",
+                  [
+                    "Aerophone: Sumber bunyi dari udara yang bergetar (ditiup/dipompa). Contoh: flute, seruling, akordion.",
+                    "Idiophone: Sumber bunyi dari material pembuat alat itu sendiri. Contoh: angklung, kulintang, gamelan.",
+                    "Chordophone: Sumber bunyi dari dawai/senar yang bergetar. Contoh: gitar, biola, harpa.",
+                    "Membranophone: Sumber bunyi dari selaput tipis (kulit/plastik). Contoh: drum set, rebana, gendang.",
+                    "Elektrophone: Sumber bunyi dari rangkaian elektronika. Contoh: keyboard, gitar elektrik."
+                  ],
+                  "Berdasarkan Fungsinya dalam Band:",
+                  [
+                    "Melodis: Memainkan rangkaian nada-nada (melodi) lagu. Contoh: terompet, saksofon, pianika, flute.",
+                    "Ritmis: Memberikan irama (ritme) tertentu. Contoh: drum set, cymbal, kendang, konga.",
+                    "Harmonis: Membawa paduan nada (akor) sebagai pengiring. Contoh: gitar, piano, keyboard."
+                  ]
+                ]
+              },
+              {
+                heading: "E. Penjarian Keyboard & Pengenalan Drum",
+                points: [
+                  "Penjarian Keyboard (Kode Jari Tangan Kanan & Kiri):",
+                  [
+                    "Angka 1: Ibu Jari",
+                    "Angka 2: Jari Telunjuk",
+                    "Angka 3: Jari Tengah",
+                    "Angka 4: Jari Manis",
+                    "Angka 5: Jari Kelingking"
+                  ],
+                  "Pengenalan Drum (Alat Musik Ritmis):",
+                  [
+                    "Drum set adalah serangkaian alat musik perkusi dengan berbagai ukuran yang tergabung menjadi satu.",
+                    "Snare Drum: Komponen utama pembentuk ketukan dasar.",
+                    "Cymbal Ride: Berukuran besar (±20 inci), digunakan sebagai variasi pengganti hi-hat.",
+                    "Cymbal China: Bentuk besar dengan pinggiran menonjol (16-18 inci).",
+                    "Cymbal Flash: Bentuk kecil (±10 inci), biasa untuk pukulan cress.",
+                    "Hi-Hat: Dua piringan berhadapan yang dibunyikan dengan menginjak pedal di bagian bawah.",
+                    "Tom-Tom & Floor Tom: Digunakan untuk variasi pukulan 'fill-in'.",
+                    "Bass Drum: Drum ukuran paling besar di bawah, dipukul menggunakan pedal kaki."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            id: "mars-hymne",
+            kisi: "Musik Mars dan Hymne",
+            indikator: "Memahami karakteristik, mengidentifikasi, mendeskripsikan, memberi contoh dari lagu Mars dan Hymne.",
+            title: "2. Musik Mars dan Hymne",
+            content: [
+              {
+                heading: "A. Lagu Mars",
+                points: [
+                  "Pengertian: Komposisi musik dengan irama teratur dan kuat.",
+                  "Sifat/Ciri Khas: Menggebu-gebu, menghentak penuh semangat, irama cepat, dan sering bersifat provokatif/membangkitkan semangat.",
+                  "Fungsi: Mengiringi parade, prosesi, gerak jalan, drum band, atau upacara.",
+                  "Tanda Birama: Bervariasi, umumnya menggunakan 2/4, 4/4, atau 6/8 dengan aksen kuat pada tiap ketukan.",
+                  "Contoh Lagu Mars: Indonesia Raya, Maju Tak Gentar, Garuda Pancasila, Halo-Halo Bandung.",
+                  "Sejarah Mars: Awalnya diciptakan untuk kalangan militer tanpa syair (hanya instrumen seperti drum dan terompet) untuk parade, upacara, dan penyemangat perang.",
+                  "Lagu genre mars pertama di dunia (Abad XVI) berjudul 'Thoinot Arbeau', yang menginspirasi komponis besar seperti Mozart dan Beethoven."
+                ]
+              },
+              {
+                heading: "B. Lagu Hymne",
+                points: [
+                  "Pengertian: Gita puja atau nyanyian pujaan yang biasanya ditujukan untuk Tuhan, pahlawan, atau sesuatu yang dimuliakan.",
+                  "Fungsi: Sebagai bentuk doa, memberi kesan agung, bentuk rasa syukur, atau puisi yang dinyanyikan.",
+                  "Sifat/Ciri Khas: Memiliki irama yang lambat, tenang, dan nada yang cenderung sendu, syahdu, atau sedih.",
+                  "Contoh Lagu Hymne: Syukur, Gugur Bunga, Mengheningkan Cipta, Hymne Guru."
+                ]
+              }
+            ]
+          },
+          {
+            id: "vokal-padus",
+            kisi: "Teknik Vokal dan Paduan Suara",
+            indikator: "Memahami karakteristik, mengidentifikasi, mendeskripsikan jenis teknik Vokal dan paduan suara.",
+            title: "3. Teknik Vokal dan Paduan Suara",
+            content: [
+              {
+                heading: "A. Teknik Vokal",
+                points: [
+                  "Pengertian: Cara memproduksi suara yang baik dan efisien agar suara terdengar jelas, indah, merdu, nyaring, dan stabil secara anatomi.",
+                  "1. Intonasi: Ketepatan tinggi rendahnya bunyi pada setiap nada. Intonasi yang baik menghasilkan suara jernih.",
+                  [
+                    "Cara melatih intonasi: Bernyanyi dengan tempo lambat lalu ke cepat, menyanyi dengan nada bervariasi dari bawah ke tinggi."
+                  ],
+                  "2. Artikulasi: Cara pengucapan kata-kata dalam bernyanyi agar pesan lagu dipahami pendengar.",
+                  [
+                    "Sikap badan yang benar: Kepala tegak, pandangan lurus, dada sedikit membusung, punggung lurus.",
+                    "Posisi mulut: Buka mulut selebar 3 jari vertikal, gigi seri atas tertutup setengah, aliran udara diarahkan ke langit-langit agar lantang."
+                  ],
+                  "3. Resonansi: Keadaan di mana bunyi bergema atau memantul di rongga tubuh, membuat pita suara menghasilkan suara yang lebih nyaring dan indah.",
+                  "4. Pernapasan: Teknik paling krusial. Terbagi menjadi 3 jenis:",
+                  [
+                    "Pernapasan Dada: Mengembangkan paru-paru atas, bahu terangkat. Penyanyi akan sangat mudah lelah.",
+                    "Pernapasan Perut: Membusungkan perut. Penyanyi juga cepat lelah.",
+                    "Pernapasan Diafragma (Paling Baik): Menggunakan sekat rongga badan dan perut. Udara mudah diatur pemakaiannya, menghasilkan power dan stabilitas vokal yang optimal."
+                  ],
+                  "5. Pembawaan: Kemampuan menyanyi dengan menarik dan penuh penghayatan, dipengaruhi oleh tempo, dinamik, ekspresi, tema, dan pesan lagu."
+                ]
+              },
+              {
+                heading: "B. Paduan Suara",
+                points: [
+                  "Pengertian: Bentuk penyajian musik vokal bersama-sama dengan tujuan mencapai homogenitas suara dan harmonisasi akor.",
+                  "Ambitus: Batas nada terendah hingga nada tertinggi yang dapat dicapai oleh suara manusia.",
+                  "Pembagian Jenis Suara Manusia (Sistem SATB):",
+                  [
+                    "Sopran: Suara TINGGI Wanita (wilayah c' - a'')",
+                    "Mezzo Sopran: Suara SEDANG Wanita (wilayah a - f'')",
+                    "Alto: Suara RENDAH Wanita (wilayah f - d'')",
+                    "Tenor: Suara TINGGI Pria (wilayah c - a')",
+                    "Bariton: Suara SEDANG Pria (wilayah A - f')",
+                    "Bass: Suara RENDAH Pria (wilayah F - d)"
+                  ],
+                  "Paduan suara 4 suara standar biasanya menggunakan format SATB (Sopran, Alto, Tenor, Bass)."
+                ]
+              }
+            ]
+          },
+          {
+            id: "tanda-musik",
+            kisi: "Tanda Ekspresi, Tempo, dan Dinamik",
+            indikator: "Memahami karakteristik, mengidentifikasi, mendeskripsikan jenis tanda tempo, tanda dinamik, tanda ekspresi dalam musik.",
+            title: "4. Tempo, Dinamik, Ekspresi",
+            content: [
+              {
+                heading: "A. Tanda Tempo",
+                points: [
+                  "Pengertian: Cepat atau lambatnya sebuah lagu dimainkan.",
+                  "Alat ukur tempo: Metronome Maelzel (MM). Diukur dalam satuan Beat (ketukan per menit).",
+                  "Tempo Lambat:",
+                  [
+                    "Largo: Sangat lambat, luhur, agung.",
+                    "Adagio: Sangat lambat dengan penuh perasaan.",
+                    "Grave: Sangat lambat dan sedih.",
+                    "Lento: Sangat lambat, berhubungan, melandai."
+                  ],
+                  "Tempo Sedang:",
+                  [
+                    "Andante: Sedang, seperti orang berjalan santai.",
+                    "Andantino: Lebih lambat dari Andante.",
+                    "Moderato: Sedang cepatnya.",
+                    "Allegro Moderato: Agak cepat dari Moderato."
+                  ],
+                  "Tempo Cepat:",
+                  [
+                    "Allegro: Cepat.",
+                    "Allegretto: Agak cepat.",
+                    "Presto: Cepat sekali dan tergesa-gesa.",
+                    "Vivace: Cepat, lincah, hidup tangkas."
+                  ],
+                  "Tempo Perubahan:",
+                  [
+                    "Ritardando (Ritard): Makin lambat perlahan-lahan.",
+                    "Accelerando (Accel): Makin lama makin dipercepat.",
+                    "A Tempo (a.t): Kembali ke tempo semula."
+                  ]
+                ]
+              },
+              {
+                heading: "B. Tanda Dinamik",
+                points: [
+                  "Pengertian: Tanda untuk menentukan keras lembutnya suara pada sebuah lagu.",
+                  "Dinamik Lembut:",
+                  [
+                    "Piano (p): Lembut.",
+                    "Pianissimo (pp): Sangat lembut."
+                  ],
+                  "Dinamik Sedang:",
+                  [
+                    "Mezzo Piano (mp): Agak lembut.",
+                    "Mezzo Forte (mf): Agak keras."
+                  ],
+                  "Dinamik Keras:",
+                  [
+                    "Forte (f): Keras.",
+                    "Fortissimo (ff): Sangat keras."
+                  ],
+                  "Perubahan Dinamik:",
+                  [
+                    "Crescendo (cresc): Berangsur-angsur makin keras.",
+                    "Decrescendo (decresc): Berangsur-angsur makin lembut.",
+                    "Subito forte (sf): Tiba-tiba keras."
+                  ]
+                ]
+              },
+              {
+                heading: "C. Tanda Ekspresi",
+                points: [
+                  "Pengertian: Mengungkapkan perasaan (sedih, gembira, khidmat) melalui alunan suara dan instrumen.",
+                  "Macam-macam Tanda Ekspresi:",
+                  [
+                    "Agiato: Gembira, bersemangat.",
+                    "Con Animo: Dengan sungguh-sungguh.",
+                    "Con Spirito: Dengan semangat.",
+                    "Maestoso: Bersifat luhur dan mulia.",
+                    "Con Doloroso: Berperasaan sedih, pilu, susah hati.",
+                    "Marcato: Dengan tegas dan bertekanan."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            id: "analisis-kritik",
+            kisi: "Analisis dan Kritik Seni",
+            indikator: "Memahami, mengidentifikasi, mendeskripsikan tujuan, langkah dan jenis kritik seni.",
+            title: "5. Analisis & Kritik Seni Musik",
+            content: [
+              {
+                heading: "A. Pengertian",
+                points: [
+                  "Analisis Musik: Proses mengurai, menelaah, dan memahami komponen-komponen karya musik (melodi, harmoni, ritme, tekstur, bentuk) untuk mendapat pemahaman yang dalam.",
+                  "Kritik Musik: Proses memberikan penilaian atau evaluasi terhadap karya musik secara teknis, estetis, ekspresif, dan kontekstual."
+                ]
+              },
+              {
+                heading: "B. Tujuan Analisis dan Kritik",
+                points: [
+                  "Memahami struktur dan makna dalam karya musik.",
+                  "Meningkatkan apresiasi dan kecintaan terhadap musik.",
+                  "Memberikan masukan yang membangun bagi pencipta atau pelaku seni.",
+                  "Melatih kepekaan musikal dan berpikir kritis."
+                ]
+              },
+              {
+                heading: "C. Langkah-langkah Menganalisis",
+                points: [
+                  "1. Mendengarkan dengan Cermat: Mendengarkan berulang kali untuk memahami elemen.",
+                  "2. Deskripsi: Menjelaskan unsur yang terdengar (tempo, instrumen, dll).",
+                  "3. Analisis Formal: Menguraikan struktur musik, pola, dan gaya musikal.",
+                  "4. Interpretasi: Meninjau makna, pesan, atau suasana emosional.",
+                  "5. Evaluasi (Kritik): Menilai kualitas berdasarkan teknis dan estetika."
+                ]
+              },
+              {
+                heading: "D. Unsur-unsur yang Dianalisis",
+                points: [
+                  "Melodi: Rangkaian nada membentuk kalimat (dicirikan oleh pitch/tinggi rendah dan rhythm/durasi).",
+                  "Ritme: Pola ketukan (berkaitan dengan aksen, durasi, tempo).",
+                  "Harmoni: Kombinasi 2 nada atau lebih bersamaan (menciptakan kedalaman/suasana, misal akor mayor/minor).",
+                  "Timbre (Warna Suara): Karakter unik alat musik (misal gitar vs piano walau nadanya sama).",
+                  "Tekstur Musik:",
+                  [
+                    "Monofonik: Satu melodi tanpa iringan.",
+                    "Homofonik: Melodi utama diiringi akor.",
+                    "Polifonik: Beberapa melodi yang dimainkan bersama-sama secara mandiri."
+                  ],
+                  "Bentuk Musik: Struktur lagu (misal bentuk A-B-A, atau Intro-Verse-Chorus-Bridge)."
+                ]
+              },
+              {
+                heading: "E. Jenis-jenis Kritik",
+                points: [
+                  "Kritik Jurnalistik: Untuk media massa (koran, web) bagi pembaca umum. Contoh: Review konser.",
+                  "Kritik Pendidikan: Untuk sekolah/kampus, fokus pada membangun pemahaman teknis siswa.",
+                  "Kritik Ilmiah: Tulisan akademik berbasis teori metodologis.",
+                  "Kritik Populer: Penilaian awam, komentar sosial media/forum.",
+                  "Kritik Historis: Mengaitkan karya dengan latar belakang sejarah."
+                ]
+              }
+            ]
+          }
+        ];
+
+        // --- DATA LATIHAN SOAL (50 Soal) ---
+        const SOAL_DATA = [
+          {
+            q: "Alat musik yang penguat bunyinya mengandalkan resonansi dari tabung kayunya sendiri tanpa bantuan energi listrik disebut...",
+            o: ["Alat musik elektrik", "Alat musik ritmis", "Alat musik akustik", "Alat musik harmonis", "Alat musik polifonik"],
+            a: 2,
+            exp: "Alat musik akustik adalah alat musik yang penguat bunyinya natural menggunakan tabung resonator tanpa bantuan tenaga listrik."
+          },
+          {
+            q: "Berikut ini yang merupakan contoh alat musik elektrik adalah...",
+            o: ["Gitar akustik dan piano", "Gitar elektrik dan keyboard", "Drum set dan harmonika", "Biola dan sasando", "Kendang dan angklung"],
+            a: 1,
+            exp: "Gitar elektrik dan keyboard membutuhkan energi listrik dan amplifier untuk mengeraskan dan memanipulasi suaranya."
+          },
+          {
+            q: "Pada sebuah amplifier, tombol atau knop yang berfungsi khusus untuk memperkuat arus sinyal suara pertama kali yang masuk dari instrumen adalah...",
+            o: ["Treble", "Bass", "Reverb", "Gain", "Volume"],
+            a: 3,
+            exp: "Knop 'Gain' berfungsi untuk memperkuat arus sinyal suara yang masuk ke amplifier sebelum diproses oleh equalizer (bass/treble)."
+          },
+          {
+            q: "Jika seorang gitaris ingin membuat suara gitarnya terdengar memiliki efek gema seperti sedang bermain di dalam sebuah gedung yang luas, ia harus memutar knop...",
+            o: ["Gain", "Middle", "Treble", "Level/Reverb", "Bass"],
+            a: 3,
+            exp: "Efek gema atau pantulan suara ruangan diatur melalui fitur 'Reverb' pada amplifier."
+          },
+          {
+            q: "Langkah perawatan yang paling tepat jika gitar akustik tidak akan dimainkan dalam jangka waktu yang lama adalah...",
+            o: ["Mengganti semua senarnya", "Mengencangkan senar agar tidak kendor", "Mengendurkan semua senarnya", "Mencuci bodi gitar dengan air", "Menjemur gitar di bawah sinar matahari"],
+            a: 2,
+            exp: "Senar harus dikendurkan jika gitar tidak dipakai lama untuk mengurangi tegangan (tension) pada leher/neck gitar agar tidak melengkung."
+          },
+          {
+            q: "Alat musik yang sumber bunyinya berasal dari udara yang bergetar melalui tiupan disebut kelompok...",
+            o: ["Membranophone", "Chordophone", "Idiophone", "Aerophone", "Elektrophone"],
+            a: 3,
+            exp: "Aerophone adalah klasifikasi alat musik yang bunyinya dihasilkan oleh getaran udara (contoh: seruling, terompet)."
+          },
+          {
+            q: "Berdasarkan fungsinya, alat musik yang bertugas untuk memberikan irama atau ketukan penentu tempo dalam sebuah lagu disebut...",
+            o: ["Alat musik melodis", "Alat musik ritmis", "Alat musik harmonis", "Alat musik tiup", "Alat musik dawai"],
+            a: 1,
+            exp: "Alat musik ritmis berfungsi memberikan irama (ritme) tanpa memiliki nada melodi yang spesifik, seperti drum, kendang, dan konga."
+          },
+          {
+            q: "Dalam penjarian keyboard, jari telunjuk dilambangkan dengan angka...",
+            o: ["1", "2", "3", "4", "5"],
+            a: 1,
+            exp: "Sistem penjarian universal: Ibu Jari (1), Telunjuk (2), Jari Tengah (3), Jari Manis (4), Kelingking (5)."
+          },
+          {
+            q: "Bagian dari drum set yang terdiri dari dua piringan kuningan yang saling berhadapan dan dibunyikan menggunakan pedal kaki adalah...",
+            o: ["Snare drum", "Tom-tom", "Bass drum", "Cymbal Ride", "Hi-Hat"],
+            a: 4,
+            exp: "Hi-hat terdiri dari dua piringan (cymbal) yang menutup saat pedal diinjak dan membuka saat dilepas."
+          },
+          {
+            q: "Angklung dan gamelan menghasilkan bunyi dari material pembuat alat itu sendiri. Klasifikasi sumber bunyi alat musik ini disebut...",
+            o: ["Aerophone", "Membranophone", "Idiophone", "Chordophone", "Elektrophone"],
+            a: 2,
+            exp: "Idiophone adalah alat musik yang badannya sendiri yang bergetar untuk menghasilkan bunyi."
+          },
+          {
+            q: "Di bawah ini yang merupakan alat musik yang fungsinya membawa paduan nada (akor) secara bersamaan adalah...",
+            o: ["Gitar dan Piano", "Flute dan Terompet", "Biola dan Rebab", "Drum dan Kendang", "Pianika dan Seruling"],
+            a: 0,
+            exp: "Gitar dan Piano adalah alat musik harmonis karena dapat memainkan beberapa nada secara bersamaan membentuk akor."
+          },
+          {
+            q: "Cymbal pada drum set yang berukuran paling besar (biasanya 20 inci) dan sering digunakan sebagai variasi pengganti hi-hat untuk menjaga ketukan adalah...",
+            o: ["Crash Cymbal", "China Cymbal", "Flash Cymbal", "Ride Cymbal", "Splash Cymbal"],
+            a: 3,
+            exp: "Ride Cymbal digunakan untuk memberikan ritme ketukan yang konstan, mirip fungsinya dengan hi-hat namun dengan warna suara berbeda."
+          },
+          {
+            q: "Ciri utama dari komposisi musik mars adalah...",
+            o: ["Irama lambat dan mendayu-dayu", "Irama teratur, kuat, dan menggebu-gebu", "Selalu dimainkan dengan gitar akustik", "Hanya terdiri dari satu melodi utama tanpa ritme", "Memiliki lirik yang bersedih dan syahdu"],
+            a: 1,
+            exp: "Lagu mars diciptakan untuk memberi semangat, sehingga ciri khasnya adalah iramanya yang menghentak, kuat, dan provokatif."
+          },
+          {
+            q: "Tanda birama yang umumnya digunakan pada lagu-lagu bergenre mars adalah...",
+            o: ["3/4", "6/8", "4/4 atau 2/4", "9/8", "5/4"],
+            a: 2,
+            exp: "Refleksi dari ketukan derap langkah kaki parade militer, maka birama teratur seperti 2/4 atau 4/4 adalah yang paling standar digunakan."
+          },
+          {
+            q: "Berikut ini yang merupakan contoh lagu perjuangan dengan bentuk mars adalah...",
+            o: ["Syukur", "Gugur Bunga", "Maju Tak Gentar", "Mengheningkan Cipta", "Rayuan Pulau Kelapa"],
+            a: 2,
+            exp: "Maju Tak Gentar memiliki irama yang cepat dan menggebu-gebu, yang merupakan karakteristik lagu mars."
+          },
+          {
+            q: "Lagu yang memiliki fungsi sebagai gita puja untuk memuliakan Tuhan atau pahlawan, dengan irama yang lambat dan syahdu disebut...",
+            o: ["Mars", "Hymne", "Keroncong", "Seriosa", "Jazz"],
+            a: 1,
+            exp: "Hymne adalah lagu pujian yang berfungsi sebagai doa atau wujud syukur dengan ciri khas irama lambat."
+          },
+          {
+            q: "Dalam sejarah perkembangannya, lagu mars pada awalnya diciptakan untuk kepentingan...",
+            o: ["Pertunjukan sirkus", "Parade militer penyemangat pasukan", "Ritual keagamaan kuno", "Pengantar tidur anak-anak raja", "Tarian balet istana"],
+            a: 1,
+            exp: "Awalnya mars diciptakan tanpa syair khusus untuk mengiringi parade dan penyemangat pasukan militer dalam peperangan."
+          },
+          {
+            q: "Lagu ber-genre mars pertama kali yang tercatat dalam sejarah musik pada abad XVI berjudul...",
+            o: ["Für Elise", "Symphony No.9", "Thoinot Arbeau", "La Marseillaise", "Marcia Funebre"],
+            a: 2,
+            exp: "Lagu Thoinot Arbeau adalah pelopor lagu bergenre mars yang kemudian menjadi inspirasi bagi para komponis dunia klasik."
+          },
+          {
+            q: "Contoh lagu perjuangan yang diklasifikasikan ke dalam bentuk hymne adalah...",
+            o: ["Garuda Pancasila", "Halo-Halo Bandung", "Indonesia Raya", "Mengheningkan Cipta", "Hari Merdeka"],
+            a: 3,
+            exp: "Mengheningkan cipta memiliki tempo lambat, suasana syahdu, dan bertujuan untuk mendoakan pahlawan."
+          },
+          {
+            q: "Pada mulanya, komposisi lagu mars kemiliteran hanya dimainkan secara instrumental. Alat musik utama yang digunakan saat itu adalah...",
+            o: ["Gitar dan biola", "Piano dan flute", "Drum, simbal, dan terompet", "Kecapi dan seruling", "Keyboard elektrik"],
+            a: 2,
+            exp: "Untuk keperluan lapangan militer, digunakan kombinasi instrumen musik tiup logam dan perkusi keras seperti drum, simbal, dan terompet."
+          },
+          {
+            q: "Dalam teknik vokal, ketepatan membidik tinggi rendahnya nada sehingga tidak terdengar fals disebut...",
+            o: ["Artikulasi", "Resonansi", "Pernapasan", "Intonasi", "Phrasering"],
+            a: 3,
+            exp: "Intonasi merupakan aspek ketepatan tinggi rendahnya bunyi di tiap nada lagu secara presisi."
+          },
+          {
+            q: "Sikap badan yang benar saat bernyanyi sangat mempengaruhi artikulasi dan produksi suara. Sikap yang tepat adalah...",
+            o: ["Kepala menunduk ke bawah", "Tulang punggung lurus dan dada sedikit membusung", "Duduk bersandar santai", "Kaki dirapatkan seerat mungkin", "Pandangan mata ditutup"],
+            a: 1,
+            exp: "Badan yang tegap (punggung lurus, dada membusung) akan memperlancar sirkulasi udara sebagai pendorong energi suara."
+          },
+          {
+            q: "Untuk mendapatkan artikulasi yang bulat dan jelas, posisi mulut yang disarankan adalah membuka mulut selebar...",
+            o: ["Satu jari secara horizontal", "Dua jari secara vertikal", "Tiga jari secara vertikal", "Empat jari secara horizontal", "Bibir ditutup rapat"],
+            a: 2,
+            exp: "Membuka mulut selebar tiga jari secara vertikal memastikan ruang resonansi vokal memadai sehingga huruf vokal terucap jelas."
+          },
+          {
+            q: "Teknik dalam bernyanyi di mana bunyi yang dikeluarkan memantul pada rongga-rongga tubuh untuk menghasilkan gema sehingga suara lebih nyaring disebut...",
+            o: ["Artikulasi", "Intonasi", "Resonansi", "Vibrato", "Falsetto"],
+            a: 2,
+            exp: "Resonansi adalah fenomena pemantulan suara di rongga kepala, dada, maupun hidung untuk memberi volume ekstra pada suara."
+          },
+          {
+            q: "Jenis pernapasan yang paling disarankan dan ideal untuk seorang penyanyi adalah...",
+            o: ["Pernapasan Dada", "Pernapasan Hidung", "Pernapasan Mulut", "Pernapasan Perut", "Pernapasan Diafragma"],
+            a: 4,
+            exp: "Pernapasan diafragma memaksimalkan kapasitas paru-paru tanpa ketegangan otot bahu dan leher, memberikan stabilitas vokal terbaik."
+          },
+          {
+            q: "Kelemahan jika seorang penyanyi menggunakan teknik pernapasan dada adalah...",
+            o: ["Suara menjadi terlalu kecil", "Napas terasa panjang", "Penyanyi sangat mudah lelah", "Udara tertahan di perut", "Hanya cocok untuk nada tinggi"],
+            a: 2,
+            exp: "Pernapasan dada menyimpan sedikit udara di bagian paru-paru atas secara dangkal, memicu kelelahan organ dada dengan cepat."
+          },
+          {
+            q: "Batas nada terendah hingga nada tertinggi yang dapat dicapai oleh pita suara seorang manusia disebut dengan...",
+            o: ["Interval", "Ambitus", "Oktaf", "Akor", "Timbre"],
+            a: 1,
+            exp: "Ambitus atau wilayah jangkauan suara menentukan klasifikasi registrasi vokal seseorang dalam bernyanyi."
+          },
+          {
+            q: "Dalam pembagian jenis suara paduan suara (SATB), jenis suara Sopran adalah sebutan untuk wilayah suara...",
+            o: ["Tinggi Pria", "Rendah Wanita", "Sedang Pria", "Tinggi Wanita", "Rendah Pria"],
+            a: 3,
+            exp: "Sopran adalah jenis suara perempuan dengan jangkauan tinggi nada teratas dalam formasi paduan suara dasar."
+          },
+          {
+            q: "Jenis suara rendah pada pria dalam aransemen paduan suara SATB disebut dengan...",
+            o: ["Tenor", "Bariton", "Bass", "Alto", "Mezzo Sopran"],
+            a: 2,
+            exp: "Bass adalah bagian terbawah dalam spektrum harmoni suara vokal pria dewasa."
+          },
+          {
+            q: "Sebutan untuk jenis wilayah suara sedang pada wanita adalah...",
+            o: ["Sopran", "Alto", "Mezzo Sopran", "Tenor", "Bariton"],
+            a: 2,
+            exp: "Mezzo Sopran bertindak sebagai suara penengah di antara jangkauan Sopran dan Alto pada wanita."
+          },
+          {
+            q: "Tujuan utama menyanyi bersama dalam format paduan suara adalah...",
+            o: ["Agar penyanyi berlomba menjadi paling keras", "Mencapai homogenitas suara dan harmonisasi akor", "Menutupi penyanyi yang suaranya fals", "Membentuk gaya bernyanyi solo secara masif", "Menghilangkan peran alat musik pengiring"],
+            a: 1,
+            exp: "Kunci utama paduan suara terletak pada kesatuan suara (homogenitas) agar paduan akor terdengar selaras."
+          },
+          {
+            q: "Kemampuan seorang penyanyi dalam menyampaikan isi, pesan, dan suasana lagu (seperti sedih atau gembira) kepada pendengar disebut dengan teknik...",
+            o: ["Pembawaan (Penghayatan)", "Resonansi rongga kepala", "Pernapasan diafragma tinggi", "Artikulasi konsonan", "Pengaturan tempo dasar"],
+            a: 0,
+            exp: "Pembawaan mencakup dinamika penjiwaan rasa serta penyampaian emosi orisinal dari sebuah karya lagu."
+          },
+          {
+            q: "Alat mekanis atau digital yang digunakan untuk mengukur kecepatan tempo dasar suatu lagu dalam satuan BPM (Beat Per Minute) adalah...",
+            o: ["Tuner", "Amplifier", "Metronome Maelzel", "Equalizer", "Synthesizer"],
+            a: 2,
+            exp: "Metronome Maelzel (MM) adalah alat penentu ketukan tetap per menit untuk menjaga kestabilan tempo pemain musik."
+          },
+          {
+            q: "Tanda tempo 'Largo' memberikan instruksi kepada musisi agar lagu dimainkan dengan kecepatan...",
+            o: ["Sedang seperti orang berjalan", "Sangat lambat, luhur, dan agung", "Cepat dan lincah", "Lambat perlahan-lahan berhenti", "Sangat cepat dan tergesa-gesa"],
+            a: 1,
+            exp: "Largo menandakan tempo musikal yang sangat lambat, megah, dan berwibawa."
+          },
+          {
+            q: "Jika pada partitur lagu terdapat tanda tempo 'Andante', maka lagu tersebut harus dimainkan dengan kecepatan...",
+            o: ["Sangat lambat", "Cepat tangkas", "Sedang, seperti kecepatan orang berjalan santai", "Semakin lama semakin cepat", "Sangat cepat"],
+            a: 2,
+            exp: "Andante berarti tempo berkecepatan sedang yang dianalogikan layaknya ritme kaki melangkah santai."
+          },
+          {
+            q: "Tanda perubahan tempo yang menginstruksikan agar lagu dimainkan 'makin lama makin dipercepat' adalah...",
+            o: ["Ritardando", "A tempo", "Decrescendo", "Accelerando", "Moderato"],
+            a: 3,
+            exp: "Accelerando (accel.) menginstruksikan akselerasi laju tempo lagu secara bertahap."
+          },
+          {
+            q: "Istilah dalam musik yang mengatur tentang tingkat keras dan lembutnya suara yang dihasilkan disebut...",
+            o: ["Tempo", "Ambitus", "Dinamik", "Resonansi", "Timbre"],
+            a: 2,
+            exp: "Dinamik mengelola volume suara musik untuk mengekspresikan intensitas emosi karya."
+          },
+          {
+            q: "Simbol dinamik 'pp' (Pianissimo) berarti lagu atau bagian tersebut harus dinyanyikan dengan...",
+            o: ["Agak keras", "Sangat keras", "Lembut", "Sangat lembut", "Makin lama makin keras"],
+            a: 3,
+            exp: "Pianissimo berarti volume suara yang diinstruksikan harus dimainkan dengan tingkatan sangat lembut."
+          },
+          {
+            q: "Tanda perubahan dinamik berupa 'Crescendo' (cresc.) memiliki arti...",
+            o: ["Berangsur-angsur makin lembut", "Tiba-tiba sangat keras", "Berangsur-angsur makin keras", "Kembali ke volume awal", "Tiba-tiba berhenti"],
+            a: 2,
+            exp: "Crescendo mengindikasikan volume suara yang bertahap mendaki menjadi semakin keras."
+          },
+          {
+            q: "Tanda ekspresi 'Maestoso' menginstruksikan agar karya musik dibawakan dengan suasana/sifat...",
+            o: ["Gembira dan lincah", "Pilu dan sedih", "Luhur dan mulia (agung)", "Marah dan tegas", "Penuh kasih sayang"],
+            a: 2,
+            exp: "Maestoso memandu ekspresi permainan musik agar berkarakter agung, mulia, dan luhur."
+          },
+          {
+            q: "Jika sebuah lagu bernuansa sedih, susah hati, dan pilu, komponis biasanya akan menambahkan tanda ekspresi...",
+            o: ["Con Animo", "Con Spirito", "Agiato", "Vivace", "Con Doloroso"],
+            a: 4,
+            exp: "Con Doloroso berarti membawakan bagian lagu dengan balutan perasaan duka, sedih, atau linu hati."
+          },
+          {
+            q: "Tanda dinamik 'mf' (Mezzo Forte) berarti...",
+            o: ["Agak lembut", "Sangat lembut", "Keras", "Agak keras", "Sangat keras"],
+            a: 3,
+            exp: "Mezzo Forte diartikan sebagai tingkat kekerasan suara yang bersifat sedang atau agak keras."
+          },
+          {
+            q: "Proses mengurai, menelaah, dan memahami komponen-komponen (melodi, ritme, harmoni) dalam sebuah karya musik disebut...",
+            o: ["Kritik Musik", "Apresiasi Musik", "Komposisi Musik", "Analisis Musik", "Aransemen Musik"],
+            a: 3,
+            exp: "Analisis musik bertujuan membedah anatomi bagian struktural internal karya demi memahami konstruksi musikalnya."
+          },
+          {
+            q: "Salah satu tujuan utama dari melakukan analisis dan kritik musik adalah...",
+            o: ["Menjatuhkan reputasi musisi", "Mengganti lirik lagu menjadi lebih baik", "Memberikan masukan yang membangun bagi pencipta seni", "Mendapatkan keuntungan finansial dari review", "Membatasi kebebasan berekspresi pencipta"],
+            a: 2,
+            exp: "Esensi kritik seni yang sehat adalah menyediakan umpan balik evaluatif yang konstruktif bagi pelaku karya musik."
+          },
+          {
+            q: "Langkah pertama yang mutlak harus dilakukan dalam menganalisis sebuah karya musik adalah...",
+            o: ["Menulis deskripsi sejarah pencipta", "Mendengarkan karya tersebut dengan cermat berulang kali", "Memberikan penilaian langsung di media sosial", "Menghitung jumlah instrumen", "Mencari kesalahan vokal penyanyinya"],
+            a: 1,
+            exp: "Pendengaran intensif yang berulang merupakan fondasi awal untuk mengidentifikasi seluruh struktur elemen auditif musik."
+          },
+          {
+            q: "Dalam unsur-unsur analisis musik, karakter unik atau 'warna suara' yang membedakan suara gitar akustik dan piano meskipun memainkan nada yang persis sama disebut...",
+            o: ["Harmoni", "Tekstur", "Timbre", "Dinamika", "Tempo"],
+            a: 2,
+            exp: "Timbre merujuk pada kekhasan karakter akustik material penghasil bunyi instrumen masing-masing."
+          },
+          {
+            q: "Cara elemen musik disusun baik secara vertikal (akor) maupun horizontal (melodi), yang menciptakan kesan padat atau sederhananya lagu disebut...",
+            o: ["Bentuk Musik (Form)", "Harmoni", "Tekstur Musik", "Ritme", "Birama"],
+            a: 2,
+            exp: "Tekstur mendeskripsikan kepadatan jalinan kombinasi melodi dan harmoni pengiring di dalam aransemen."
+          },
+          {
+            q: "Jenis tekstur musik di mana terdapat beberapa melodi berbeda yang dimainkan secara bersama-sama dan masing-masing mandiri disebut...",
+            o: ["Monofonik", "Homofonik", "Polifonik", "Simfonik", "Akustik"],
+            a: 2,
+            exp: "Polifonik merupakan struktur anyaman multi-melodi independen yang berjalan bersama menghasilkan keselarasan."
+          },
+          {
+            q: "Struktur penyusunan bagian-bagian lagu yang populer saat ini seperti Intro - Verse - Chorus - Bridge - Chorus - Outro merupakan analisis pada unsur...",
+            o: ["Dinamika", "Bentuk Musik (Form)", "Tekstur", "Tempo", "Harmoni"],
+            a: 1,
+            exp: "Bentuk musik (form) berkaitan erat dengan tata arsitektur makro penyusunan skema segmen lagu."
+          },
+          {
+            q: "Jenis kritik seni yang biasanya disampaikan oleh guru atau dosen kepada muridnya yang berfokus pada pembangunan pemahaman teknis dan teori di lingkungan sekolah adalah...",
+            o: ["Kritik Jurnalistik", "Kritik Populer", "Kritik Ilmiah", "Kritik Pendidikan", "Kritik Historis"],
+            a: 3,
+            exp: "Kritik pendidikan difungsikan khusus sebagai panduan pedagogis penuntun kecakapan musikal siswa di kelas."
+          }
+        ];
+
+        // --- ICONS (SVG) ---
+        const IconBook = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>;
+        const IconCheck = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>;
+        const IconX = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>;
+        const IconMenu = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>;
+        const IconChevronLeft = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>;
+        const IconChevronRight = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>;
+        const IconList = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>;
+
+        function App() {
+          const [activeTab, setActiveTab] = React.useState('materi');
+          const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+          const [activeTopicIndex, setActiveTopicIndex] = React.useState(0);
+          const [currentQIndex, setCurrentQIndex] = React.useState(0);
+          const [userAnswers, setUserAnswers] = React.useState({});
+
+          const handleSelectAnswer = (qIndex, optionIndex) => {
+            if (userAnswers[qIndex] === undefined) {
+              setUserAnswers(prev => ({ ...prev, [qIndex]: optionIndex }));
+            }
+          };
+
+          return (
+            <div className="flex flex-col min-h-screen">
+              {/* Header */}
+              <header className="bg-indigo-600 text-white shadow-md sticky top-0 z-50">
+                <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <div className="bg-white p-1.5 rounded-lg text-indigo-600">
+                      <IconBook />
+                    </div>
+                    <h1 className="text-xl font-bold tracking-tight">Belajar ASAT Musik</h1>
+                  </div>
+                  
+                  <div className="hidden md:flex gap-1 bg-indigo-700/50 p-1 rounded-lg">
+                    <button 
+                      onClick={() => setActiveTab('materi')}
+                      className={`px-4 py-1.5 rounded-md font-medium transition-colors flex items-center gap-2 cursor-pointer ${activeTab === 'materi' ? 'bg-white text-indigo-700 shadow-sm' : 'text-indigo-100 hover:text-white'}`}
+                    >
+                      <IconBook /> Penjabaran Materi
+                    </button>
+                    <button 
+                      onClick={() => setActiveTab('latihan')}
+                      className={`px-4 py-1.5 rounded-md font-medium transition-colors flex items-center gap-2 cursor-pointer ${activeTab === 'latihan' ? 'bg-white text-indigo-700 shadow-sm' : 'text-indigo-100 hover:text-white'}`}
+                    >
+                      <IconList /> Latihan Soal
+                    </button>
+                  </div>
+
+                  <button className="md:hidden p-2 cursor-pointer" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                    <IconMenu />
+                  </button>
+                </div>
+
+                {mobileMenuOpen && (
+                  <div className="md:hidden bg-indigo-700 px-4 py-3 flex flex-col gap-2">
+                    <button 
+                      onClick={() => { setActiveTab('materi'); setMobileMenuOpen(false); }}
+                      className={`px-4 py-2 rounded-md font-medium text-left flex items-center gap-2 ${activeTab === 'materi' ? 'bg-white text-indigo-700' : 'text-indigo-100'}`}
+                    >
+                      <IconBook /> Penjabaran Materi
+                    </button>
+                    <button 
+                      onClick={() => { setActiveTab('latihan'); setMobileMenuOpen(false); }}
+                      className={`px-4 py-2 rounded-md font-medium text-left flex items-center gap-2 ${activeTab === 'latihan' ? 'bg-white text-indigo-700' : 'text-indigo-100'}`}
+                    >
+                      <IconList /> Latihan Soal
+                    </button>
+                  </div>
+                )}
+              </header>
+
+              {/* Main Content Area */}
+              <main className="flex-grow w-full max-w-6xl mx-auto p-4 flex flex-col md:flex-row gap-6">
+                
+                {activeTab === 'materi' && (
+                  <>
+                    {/* Sidebar Materi */}
+                    <div className="w-full md:w-1/3 lg:w-1/4 shrink-0">
+                      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden sticky top-20">
+                        <div className="bg-slate-50 border-b border-slate-200 px-4 py-3">
+                          <h2 className="font-bold text-slate-700">Daftar Materi</h2>
+                        </div>
+                        <div className="flex flex-col p-2 gap-1">
+                          {MATERI_DATA.map((item, idx) => (
+                            <button
+                              key={item.id}
+                              onClick={() => setActiveTopicIndex(idx)}
+                              className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${activeTopicIndex === idx ? 'bg-indigo-100 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
+                            >
+                              {item.title}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Content Materi */}
+                    <div className="w-full md:w-2/3 lg:w-3/4">
+                      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8">
+                        <div className="mb-8 pb-6 border-b border-slate-100">
+                          <h2 className="text-2xl font-bold text-indigo-900 mb-4">{MATERI_DATA[activeTopicIndex].title}</h2>
+                          <div className="bg-indigo-50 border border-indigo-100 p-4 rounded-lg">
+                            <p className="text-sm text-indigo-800 mb-2"><strong>Kisi-kisi:</strong> {MATERI_DATA[activeTopicIndex].kisi}</p>
+                            <p className="text-sm text-indigo-800"><strong>Indikator Soal:</strong> {MATERI_DATA[activeTopicIndex].indikator}</p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-8">
+                          {MATERI_DATA[activeTopicIndex].content.map((section, sIdx) => (
+                            <div key={sIdx}>
+                              <h3 className="text-lg font-bold text-slate-800 mb-3 bg-slate-100 px-3 py-1.5 rounded inline-block">{section.heading}</h3>
+                              <ul className="list-disc pl-5 space-y-2 text-slate-700">
+                                {section.points.map((point, pIdx) => {
+                                  if (Array.isArray(point)) {
+                                    return (
+                                      <ul key={pIdx} className="list-[circle] pl-5 mt-2 space-y-2 text-slate-600">
+                                        {point.map((subPoint, subIdx) => {
+                                          const parts = subPoint.split(":");
+                                          if (parts.length > 1) {
+                                            return <li key={subIdx}><strong>{parts[0]}:</strong>{parts.slice(1).join(":")}</li>
+                                          }
+                                          return <li key={subIdx}>{subPoint}</li>
+                                        })}
+                                      </ul>
+                                    )
+                                  }
+                                  const parts = point.split(":");
+                                  if (parts.length > 1) {
+                                    return <li key={pIdx} className="leading-relaxed"><strong>{parts[0]}:</strong>{parts.slice(1).join(":")}</li>
+                                  }
+                                  return <li key={pIdx} className="leading-relaxed">{point}</li>
+                                })}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <div className="mt-10 pt-6 border-t border-slate-200 flex justify-between">
+                          <button 
+                            onClick={() => setActiveTopicIndex(Math.max(0, activeTopicIndex - 1))}
+                            disabled={activeTopicIndex === 0}
+                            className="px-4 py-2 text-indigo-600 font-medium disabled:opacity-30 flex items-center gap-1 hover:bg-indigo-50 rounded cursor-pointer"
+                          >
+                            <IconChevronLeft /> Sebelumnya
+                          </button>
+                          <button 
+                            onClick={() => setActiveTopicIndex(Math.min(MATERI_DATA.length - 1, activeTopicIndex + 1))}
+                            disabled={activeTopicIndex === MATERI_DATA.length - 1}
+                            className="px-4 py-2 text-indigo-600 font-medium disabled:opacity-30 flex items-center gap-1 hover:bg-indigo-50 rounded cursor-pointer"
+                          >
+                            Selanjutnya <IconChevronRight />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'latihan' && (
+                  <div className="w-full flex flex-col md:flex-row gap-6">
+                    {/* Main Question Area */}
+                    <div className="w-full md:w-2/3 lg:w-3/4 order-2 md:order-1">
+                      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8 min-h-[400px] flex flex-col">
+                        <div className="mb-6 flex items-center justify-between">
+                          <span className="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Soal {currentQIndex + 1} dari 50
+                          </span>
+                          {userAnswers[currentQIndex] !== undefined && (
+                            <span className={`text-sm font-bold flex items-center gap-1 ${userAnswers[currentQIndex] === SOAL_DATA[currentQIndex].a ? 'text-emerald-600' : 'text-rose-600'}`}>
+                              {userAnswers[currentQIndex] === SOAL_DATA[currentQIndex].a ? <><IconCheck/> Benar!</> : <><IconX/> Salah!</>}
+                            </span>
+                          )}
+                        </div>
+
+                        <h3 className="text-xl font-medium text-slate-800 mb-6 leading-relaxed">
+                          {SOAL_DATA[currentQIndex].q}
+                        </h3>
+
+                        <div className="space-y-3 mb-8 flex-grow">
+                          {SOAL_DATA[currentQIndex].o.map((option, optIdx) => {
+                            const isAnswered = userAnswers[currentQIndex] !== undefined;
+                            const isSelected = userAnswers[currentQIndex] === optIdx;
+                            const isCorrect = SOAL_DATA[currentQIndex].a === optIdx;
+                            
+                            let buttonClass = "w-full text-left p-4 rounded-xl border-2 transition-all flex items-center gap-3 cursor-pointer ";
+                            if (!isAnswered) {
+                              buttonClass += "border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-slate-700";
+                            } else {
+                              if (isCorrect) {
+                                buttonClass += "border-emerald-500 bg-emerald-50 text-emerald-800 font-medium cursor-default";
+                              } else if (isSelected && !isCorrect) {
+                                buttonClass += "border-rose-400 bg-rose-50 text-rose-700 cursor-default";
+                              } else {
+                                buttonClass += "border-slate-100 bg-slate-50 text-slate-400 opacity-60 cursor-default";
+                              }
+                            }
+
+                            return (
+                              <button
+                                key={optIdx}
+                                disabled={isAnswered}
+                                onClick={() => handleSelectAnswer(currentQIndex, optIdx)}
+                                className={buttonClass}
+                              >
+                                <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 text-sm font-bold
+                                  ${!isAnswered ? 'border-slate-300 text-slate-500' : 
+                                    (isCorrect ? 'border-emerald-500 bg-emerald-500 text-white' : 
+                                    (isSelected ? 'border-rose-500 bg-rose-500 text-white' : 'border-slate-200 text-transparent'))}
+                                `}>
+                                  {String.fromCharCode(65 + optIdx)}
+                                </div>
+                                <span>{option}</span>
+                              </button>
+                            )
+                          })}
+                        </div>
+
+                        {userAnswers[currentQIndex] !== undefined && (
+                          <div className={`mt-4 p-5 rounded-xl border transition-opacity duration-300 ${userAnswers[currentQIndex] === SOAL_DATA[currentQIndex].a ? 'bg-emerald-50 border-emerald-100' : 'bg-orange-50 border-orange-100'}`}>
+                            <h4 className={`font-bold mb-2 flex items-center gap-2 ${userAnswers[currentQIndex] === SOAL_DATA[currentQIndex].a ? 'text-emerald-800' : 'text-orange-800'}`}>
+                              Penjelasan:
+                            </h4>
+                            <p className="text-slate-700 text-sm leading-relaxed">
+                              {SOAL_DATA[currentQIndex].exp}
+                            </p>
+                          </div>
+                        )}
+
+                        <div className="mt-8 pt-4 flex justify-between gap-4">
+                          <button 
+                            onClick={() => setCurrentQIndex(Math.max(0, currentQIndex - 1))}
+                            disabled={currentQIndex === 0}
+                            className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium flex justify-center items-center gap-2 disabled:opacity-50 cursor-pointer"
+                          >
+                            <IconChevronLeft /> Soal Sebelumnya
+                          </button>
+                          <button 
+                            onClick={() => setCurrentQIndex(Math.min(49, currentQIndex + 1))}
+                            disabled={currentQIndex === 49}
+                            className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium flex justify-center items-center gap-2 disabled:opacity-50 cursor-pointer"
+                          >
+                            Soal Selanjutnya <IconChevronRight />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Sidebar */}
+                    <div className="w-full md:w-1/3 lg:w-1/4 order-1 md:order-2 shrink-0">
+                      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sticky top-20">
+                        <h3 className="font-bold text-slate-700 mb-4 pb-2 border-b">Navigasi Soal</h3>
+                        
+                        <div className="flex justify-between text-xs font-semibold text-slate-500 mb-4 px-1">
+                          <span>Terjawab: {Object.keys(userAnswers).length}/50</span>
+                          <span className="text-emerald-600">
+                            Benar: {Object.keys(userAnswers).filter(k => userAnswers[k] === SOAL_DATA[k].a).length}
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-5 md:grid-cols-4 lg:grid-cols-5 gap-2">
+                          {Array.from({ length: 50 }).map((_, idx) => {
+                            const isAnswered = userAnswers[idx] !== undefined;
+                            const isCorrect = userAnswers[idx] === SOAL_DATA[idx].a;
+                            
+                            let bgClass = "bg-slate-100 text-slate-600 border-transparent hover:bg-slate-200";
+                            if (isAnswered) {
+                              bgClass = isCorrect ? "bg-emerald-500 text-white border-emerald-600" : "bg-rose-500 text-white border-rose-600";
+                            }
+                            if (currentQIndex === idx) {
+                              bgClass += " ring-2 ring-indigo-400 ring-offset-2";
+                            }
+
+                            return (
+                              <button
+                                key={idx}
+                                onClick={() => setCurrentQIndex(idx)}
+                                className={`aspect-square rounded flex items-center justify-center font-bold text-sm border transition-all cursor-pointer ${bgClass}`}
+                              >
+                                {idx + 1}
+                              </button>
+                            )
+                          })}
+                        </div>
+                        <div className="mt-6 space-y-2 text-xs text-slate-500">
+                          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-slate-200 rounded"></div> Belum terjawab</div>
+                          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-emerald-500 rounded"></div> Jawaban Benar</div>
+                          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-rose-500 rounded"></div> Jawaban Salah</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </main>
+              
+              <footer className="py-6 text-center text-slate-500 text-sm mt-auto border-t border-slate-200">
+                Persiapan ASAT Seni Budaya (Musik) Kelas X | SMAN 5 Yogyakarta
+              </footer>
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
