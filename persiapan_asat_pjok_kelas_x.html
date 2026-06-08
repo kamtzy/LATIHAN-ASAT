@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persiapan ASAT PJOK Kelas X</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-white p-2 rounded-lg text-blue-700 font-extrabold text-xl tracking-wider shadow-inner">
+                        PJOK X
+                    </div>
+                    <div class="ml-4">
+                        <h1 class="text-lg font-bold tracking-tight">Kanal Belajar Mandiri</h1>
+                        <p class="text-xs text-blue-100 hidden sm:block">Persiapan Asesmen Sumatif Akhir Tahun (ASAT)</p>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button id="btn-tab-materi" onclick="switchMainTab('materi')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white/10 hover:bg-white/20 text-white">
+                        Materi
+                    </button>
+                    <button id="btn-tab-soal" onclick="switchMainTab('soal')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white/10 hover:bg-white/20 text-white">
+                        Latihan Soal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- SECTION 1: MATERI PEMBELAJARAN -->
+        <div id="section-materi" class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-800">Rangkuman Diktat PJOK Kelas X Semester 2</h2>
+                <p class="text-slate-500 text-sm mt-1">Gunakan tab di bawah ini untuk mempelajari setiap bab materi sebelum menguji kemampuan Anda pada menu Latihan Soal.</p>
+                
+                <!-- Tab Menu Materi -->
+                <div class="flex flex-wrap gap-2 mt-6 border-b border-slate-200 pb-3" id="materi-tabs-container">
+                    <!-- Dinamis via JS -->
+                </div>
+            </div>
+
+            <!-- Detail Konten Materi -->
+            <div id="materi-content-card" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 min-h-[300px]">
+                <!-- Dinamis via JS -->
+            </div>
+        </div>
+
+        <!-- SECTION 2: LATIHAN SOAL -->
+        <div id="section-soal" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Left Side: Navigasi dan Statistik Progress (4/12 cols) -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Card Statistik -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">Progress Latihan</h3>
+                    
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
+                            <span class="text-xs text-blue-600 block font-semibold uppercase">Terjawab</span>
+                            <span class="text-2xl font-extrabold text-blue-800" id="stat-terjawab">0</span>
+                            <span class="text-xs text-slate-400"> dari 50 soal</span>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+                            <span class="text-xs text-emerald-600 block font-semibold uppercase">Benar</span>
+                            <span class="text-2xl font-extrabold text-emerald-800" id="stat-benar">0</span>
+                            <span class="text-xs text-slate-400" id="stat-persentase">0% Akurasi</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 mb-4">
+                        <div id="progress-bar-fill" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs text-slate-500">
+                        <span id="stat-sisa">Belum dijawab: 50</span>
+                        <button onclick="confirmReset()" class="text-red-600 hover:text-red-700 font-bold hover:underline transition">
+                            Reset Kemajuan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Navigasi Soal -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-bold text-slate-800">Navigasi Soal</h3>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded font-mono">1-50</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[300px] overflow-y-auto pr-1" id="grid-navigasi">
+                        <!-- Dinamis via JS -->
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-1 text-center text-[10px] font-semibold text-slate-500">
+                        <div class="flex flex-col items-center p-1 bg-slate-50 rounded border border-slate-200">
+                            <div class="w-3 h-3 bg-white border border-slate-300 rounded-sm mb-1"></div>
+                            Belum
+                        </div>
+                        <div class="flex flex-col items-center p-1 bg-emerald-50 rounded border border-emerald-200 text-emerald-700">
+                            <div class="w-3 h-3 bg-emerald-500 rounded-sm mb-1"></div>
+                            Benar
+                        </div>
+                        <div class="flex flex-col items-center p-1 bg-red-50 rounded border border-red-200 text-red-700">
+                            <div class="w-3 h-3 bg-red-500 rounded-sm mb-1 font-bold"></div>
+                            Salah
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Konten Soal Aktif (8/12 cols) -->
+            <div class="lg:col-span-8">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between min-h-[500px]">
+                    <div id="soal-container">
+                        <!-- Header Soal (Kategori & Nomor) -->
+                        <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-blue-100 text-blue-800" id="soal-kategori">
+                                BOLA VOLI
+                            </span>
+                            <span class="text-sm font-medium text-slate-400" id="soal-nomor-display">
+                                Soal 1 dari 50
+                            </span>
+                        </div>
+
+                        <!-- Pernyataan Soal -->
+                        <div class="mb-6">
+                            <h4 class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed" id="soal-teks">
+                                Pukulan yang dilakukan di atas net dengan keras dan tajam untuk mematikan lawan disebut...
+                            </h4>
+                        </div>
+
+                        <!-- Opsi Pilihan Jawaban -->
+                        <div class="space-y-3 mb-6" id="opsi-container">
+                            <!-- Dinamis via JS -->
+                        </div>
+
+                        <!-- Box Penjelasan Eksplisit -->
+                        <div id="penjelasan-container" class="hidden mt-6 p-4 rounded-xl border transition-all duration-300">
+                            <h5 class="font-bold text-sm mb-2" id="penjelasan-title">Analisis Opsi & Pembahasan:</h5>
+                            <ul class="space-y-2 text-sm leading-relaxed" id="penjelasan-list">
+                                <!-- Dinamis via JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah -->
+                    <div class="flex justify-between items-center mt-8 pt-4 border-t border-slate-100">
+                        <button id="btn-prev-soal" onclick="navigateSoal(-1)" class="px-4 py-2 border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold rounded-xl text-sm transition disabled:opacity-40">
+                            Kembali
+                        </button>
+                        <button id="btn-next-soal" onclick="navigateSoal(1)" class="px-5 py-2 bg-blue-600 text-white hover:bg-blue-700 font-semibold rounded-xl text-sm transition">
+                            Selanjutnya
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Modal Konfirmasi Reset -->
+    <div id="modal-reset" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 transform transition-all duration-300 scale-95 opacity-0" id="modal-reset-content">
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Reset Kemajuan Latihan?</h3>
+            <p class="text-slate-500 text-sm mb-6">Tindakan ini akan menghapus semua jawaban yang telah Anda simpan dan mengembalikan skor menjadi nol. Apakah Anda yakin ingin mengulang dari awal?</p>
+            <div class="flex space-x-3 justify-end">
+                <button onclick="closeResetModal()" class="px-4 py-2 border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold rounded-xl text-sm transition">
+                    Batal
+                </button>
+                <button onclick="resetLatihan()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl text-sm transition">
+                    Ya, Reset Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 text-slate-500 text-xs py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+            <p class="font-semibold text-slate-600">Aplikasi Persiapan Ujian Akhir (ASAT) PJOK Kelas X - SMA</p>
+            <p>Dirancang sesuai materi kurikulum pembelajaran semester genap untuk memfasilitasi belajar mandiri siswa.</p>
+            <p class="text-[10px] text-slate-400">Dibuat menggunakan standard Single Page Application (SPA) responsive.</p>
+        </div>
+    </footer>
+
+    <!-- LOGIKA JAVASCRIPT & DATABASE SOAL -->
+    <script>
+        // Database Materi Terstruktur
+        const databaseMateri = [
+            {
+                id: "voli",
+                title: "Bola Voli",
+                content: `
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">Materi Bola Voli</h3>
+                    <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                        <p><strong>Pengertian Pola Penyerangan:</strong> Suatu siasat atau cara terencana yang dipergunakan tim untuk mematikan bola di lapangan lawan demi mencetak poin secara sportif.</p>
+                        
+                        <p class="font-bold text-slate-800 mt-2">Teknik Utama Penyerangan:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Teknik Smash/Spike:</strong> Upaya pukulan serangan yang dilakukan dengan sangat keras, tajam, terarah, dan membutuhkan kegesitan melompat untuk menghasilkan angka.</li>
+                            <li><strong>Jenis-jenis Smash:</strong>
+                                <ul class="list-circle pl-5 mt-1 space-y-1 text-xs">
+                                    <li><strong>Frontal Smash</strong> (Smash depan)</li>
+                                    <li><strong>Frontal Smash dengan Twist</strong> (Smash depan dengan memutar/variasi)</li>
+                                    <li><strong>Dump</strong> (Smash pura-pura atau tipuan)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Empat Tahapan Gerakan Smash:</strong> Dimulai dari <strong>run-up</strong> (lari menghampiri), <strong>take-off</strong> (melompat), <strong>hit</strong> (memukul bola), hingga <strong>landing</strong> (mendarat).</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Sistem/Formasi Penyerangan:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Sistem 4 Sm - 2 Su:</strong> Formasi menyerang yang menempatkan <strong>4 orang smasher</strong> (penyerang utama) dan <strong>2 orang set-uper</strong> (pengumpan/setter).</li>
+                            <li><strong>Sistem 4 Sm - 1 Su - 1 U:</strong> Formasi yang menempatkan <strong>4 orang smasher</strong>, <strong>1 orang set-uper</strong>, dan <strong>1 orang pemain universal</strong> (pemain serba bisa yang mampu mengumpan dan menyerang).</li>
+                            <li><strong>Sistem 5 Sm - 1 Su:</strong> Formasi menyerang agresif yang mengandalkan <strong>5 orang smasher</strong> dan hanya <strong>1 orang set-uper</strong> sebagai pengumpan tunggal.</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Pola Pertahanan:</p>
+                        <p>Upaya menahan serangan dalam keadaan pasif dengan harapan tim lawan melakukan kesalahan sehingga kehilangan poin.</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Taktik Membendung (Block):</strong> Teknik menahan serangan smash tepat di depan net agar bola tidak menyeberang ke area sendiri.</li>
+                            <li><strong>Kategori Taktik Block:</strong>
+                                <ul class="list-circle pl-5 mt-1 space-y-1 text-xs">
+                                    <li><strong>Bendungan satu pemain:</strong> Menghadapi serangan kilat lawan.</li>
+                                    <li><strong>Bendungan dua pemain:</strong> Menghadapi serangan dengan ketepatan sasaran.</li>
+                                    <li><strong>Bendungan tiga pemain:</strong> Menghadapi smash tajam, keras, dan menukik.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Melindungi Bola Pantul (Cover):</strong> Pola bertahan untuk menyelamatkan bola yang memantul kembali setelah terkena block lawan. Biasanya dijalankan secara aktif oleh pemain <strong>libero</strong> di lini belakang.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: "basket",
+                title: "Bola Basket",
+                content: `
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">Materi Bola Basket</h3>
+                    <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                        <p><strong>Tujuan Pola Penyerangan:</strong> Strategi bersama untuk menerobos lini pertahanan lawan dan memasukkan bola ke dalam ring guna menghasilkan poin, didasarkan pada kemampuan <strong>dribbling</strong>, <strong>passing</strong>, dan <strong>shooting</strong>.</p>
+                        
+                        <p class="font-bold text-slate-800 mt-2">Strategi Penyerangan:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Fast Break (Serangan Cepat):</strong> Taktik mengalirkan bola ke depan secepat mungkin setelah bola direbut, memanfaatkan situasi pertahanan lawan yang belum siap dengan fokus pada kecepatan pergerakan dan umpan cepat.</li>
+                            <li><strong>The Pick and Roll:</strong> Pola menyerang di mana pemain tanpa bola sengaja menutup atau memblokir jalur penjagaan lawan, memberikan ruang bebas bagi rekan setim untuk melakukan dribbling atau shooting langsung ke ring.</li>
+                            <li><strong>Moving without The Ball (Gerak tanpa bola):</strong> Gerakan taktis tanpa bola yang dilakukan pemain untuk mengecoh fokus pertahanan lawan, sekaligus mencari celah kosong guna menerima operan atau membantu rekan menentukan keputusan.</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Pola Pertahanan:</p>
+                        <p>Siasat untuk memblokir, mengganggu, dan merebut bola secara sportif agar tim lawan tidak mampu mencetak poin.</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Man to Man Defense:</strong> Sistem pertahanan satu lawan satu, di mana setiap pemain bertahan diwajibkan menjaga ketat satu pemain lawan yang memiliki posisi dan kondisi fisik yang sesuai.</li>
+                            <li><strong>Pembagian Tugas Posisi Man to Man:</strong>
+                                <ul class="list-circle pl-5 mt-1 space-y-1 text-xs">
+                                    <li><strong>Small Forward:</strong> Beroperasi menjaga wilayah sayap.</li>
+                                    <li><strong>Power Forward:</strong> Mengamankan bola pantul (rebound) dan memblokir serangan lini depan.</li>
+                                    <li><strong>Center:</strong> Fokus memastikan <strong>paint area</strong> tidak ditembus lawan.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Zone Defense:</strong> Strategi pertahanan dengan menjaga area atau zona posisi masing-masing (bukan menjaga individu lawan), di mana setiap pemain bertanggung jawab penuh atas area kontrolnya sendiri dan tidak mengikuti lawan yang keluar dari area tersebut.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: "bulutangkis",
+                title: "Bulutangkis",
+                content: `
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">Materi Bulutangkis</h3>
+                    <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                        <p class="font-bold text-slate-800">Elemen Penting Strategi Dasar:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Memukul jauh shuttlecock ke area belakang lawan.</li>
+                            <li>Mengincar sisi <strong>back-hand</strong> yang biasanya menjadi kelemahan mendasar lawan.</li>
+                            <li>Menempatkan pukulan ke berbagai arah untuk memaksa lawan bergerak dengan mobilitas tinggi.</li>
+                            <li>Menekankan aspek kecepatan pengembalian bola.</li>
+                            <li><strong>Pengaturan Tempo dan Tipuan:</strong> Mengubah kecepatan bermain selama reli berlangsung serta mengupayakan semua gerakan pukulan overhead terlihat sama untuk melakukan kecohan.</li>
+                            <li><strong>Strategi Servis Tunggal:</strong> Mengarahkan pukulan servis secara cermat ke posisi yang menyulitkan lawan untuk menyerang balik, karena servis menempatkan server pada posisi awal bertahan.</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Taktik Berdasarkan Karakteristik Permainan:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Kekuatan dan Kecepatan:</strong> Menjalankan prinsip menyerang secara agresif melalui pukulan <strong>smash</strong> yang tajam, keras, dan menukik agar shuttlecock cepat jatuh di area lawan.</li>
+                            <li><strong>Teknik dan Tipuan:</strong> Menitikberatkan analisis posisi lawan untuk memberikan pukulan kecohan, seperti melepaskan pukulan <strong>lob panjang</strong> saat lawan maju mendekati net atau melakukan <strong>drop shot</strong> tipuan tipis di atas net.</li>
+                            <li><strong>Keuletan dan Daya Tahan:</strong> Mengandalkan pukulan reli panjang yang konsisten untuk memaksa lawan bermain lama, dengan tujuan menguras stamina dan menurunkan daya juang lawan.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: "silat",
+                title: "Pencak Silat",
+                content: `
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">Materi Pencak Silat</h3>
+                    <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                        <p class="font-bold text-slate-800">Kategori Pola Penyerangan:</p>
+                        <p>Rangkaian teknik serang sistematis yang dibagi menjadi <strong>serangan langsung</strong> (menyerang sasaran secara frontal) dan <strong>serangan tidak langsung</strong> (melakukan gerakan mengecoh agar posisi lawan berubah sebelum menyerang).</p>
+                        
+                        <p class="font-bold text-slate-800 mt-2">Macam Serangan Tangan (Pukulan):</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Pukulan depan:</strong> Lintasan lurus frontal ke depan.</li>
+                            <li><strong>Pukulan bandul:</strong> Ayunan tangan mengepal dari bawah ke atas.</li>
+                            <li><strong>Serangan siku depan:</strong> Siku ditekuk kuat ke depan.</li>
+                            <li><strong>Serangan siku belakang:</strong> Siku ditekuk lurus ke belakang tubuh.</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Macam Serangan Tungkai (Tendangan):</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Tendangan lurus:</strong> Perkenaan ujung tumit/jari-jari kaki bagian dalam mengarah lurus ke depan.</li>
+                            <li><strong>Tendangan samping:</strong> Perkenaan menggunakan punggung kaki dengan arah melengkung.</li>
+                            <li><strong>Tendangan T:</strong> Tubuh tegak menyamping dengan perkenaan telapak kaki membentuk huruf T.</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Macam Teknik Jatuhan (Meniadakan Tumpuan):</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Sapuan:</strong> Menyapu tumpuan kaki lawan secara melingkar di lantai.</li>
+                            <li><strong>Kaitan:</strong> Mengait pergelangan kaki lawan agar goyah.</li>
+                            <li><strong>Angkatan:</strong> Mengangkat kaki lawan dari dalam/belakang saat menendang.</li>
+                            <li><strong>Ungkitan:</strong> Mengganjal kaki dibarengi dorongan tangan.</li>
+                            <li><strong>Guntingan:</strong> Menggunting kaki lawan dengan cara merebahkan diri ke matras.</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Pola Pertahanan (Pembelaan):</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Hindaran:</strong> Usaha pembelaan dengan cara memindahkan sasaran tubuh dari arah serangan lawan tanpa melakukan kontak langsung. Meliputi <strong>hindaran hadap, hindaran sisi, hindaran angkat kaki,</strong> dan <strong>hindaran kaki silang</strong>.</li>
+                            <li><strong>Tangkisan:</strong> Usaha pembelaan melalui kontak fisik langsung dengan alat serangan lawan untuk mengalihkan lintasan serangan atau membendungnya.
+                                <ul class="list-circle pl-5 mt-1 space-y-1 text-xs">
+                                    <li><strong>Tangkisan Satu Tangan:</strong> Tangkisan luar, dalam, atas, bawah, siku dalam, dan siku luar.</li>
+                                    <li><strong>Tangkisan Dua Tangan:</strong> Sejajar dua tangan 3/4 lengan atas, belah (mengelak mundur), silang tinggi/rendah, dan buang samping.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: "narkoba",
+                title: "Penyalahgunaan Narkoba",
+                content: `
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">Materi Penyalahgunaan Narkoba</h3>
+                    <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                        <p><strong>Pengertian:</strong> Penggunaan obat-obatan terlarang berupa narkotika, psikotropika, dan zat adiktif lainnya (NAPZA) di luar indikasi medis secara ilegal yang memicu ketergantungan fisik dan psikis.</p>
+                        
+                        <p class="font-bold text-slate-800 mt-2">Penggolongan Zat Berbahaya:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Narkotika:</strong> Memengaruhi kesadaran dan meredakan nyeri secara ekstrem (misal: ganja, heroin, kokain, sabu).</li>
+                            <li><strong>Psikotropika:</strong> Memengaruhi aktivitas mental dan perilaku secara masif (misal: ekstasi, sabu-sabu, amfetamin).</li>
+                            <li><strong>Zat Adiktif Lainnya:</strong> Bahan non-narkotika/psikotropika namun memicu ketergantungan kuat (misal: alkohol, rokok dengan nikotinnya, zat pelarut/inhalan).</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Dampak Negatif Penyalahgunaan:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Dampak Fisik/Fisiologis:</strong> Kerusakan sistem saraf pusat secara permanen, gangguan fungsi organ vital (jantung, hati, ginjal, paru-paru), risiko overdosis fatal, dan bahaya infeksi silang menular (HIV/AIDS, Hepatitis) akibat pemakaian jarum suntik steril bergantian.</li>
+                            <li><strong>Dampak Psikologis dan Sosial:</strong> Memicu halusinasi, kecemasan berlebih, depresi berat, penurunan drastis fokus belajar, keretakan hubungan keluarga, pengucilan sosial, hingga dorongan melakukan tindakan kriminalitas demi mendapatkan zat tersebut.</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Langkah Pencegahan bagi Remaja:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Mempertebal keimanan dan spiritualitas diri.</li>
+                            <li>Aktif melibatkan diri dalam kegiatan positif (organisasi sekolah, olahraga, seni).</li>
+                            <li>Sangat selektif dalam memilih lingkungan pergaulan terdekat.</li>
+                            <li>Menolak dengan tegas segala bentuk tawaran coba-coba narkoba (<strong>Say No to Drugs</strong>).</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: "senam",
+                title: "Senam Lantai",
+                content: `
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">Materi Senam Lantai</h3>
+                    <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                        <p><strong>Pengertian:</strong> Salah satu cabang olahraga senam yang mengandalkan rangkaian gerakan keterampilan motorik tubuh di atas lantai dengan bantuan matras sebagai alas pelindung utama dari risiko cedera.</p>
+                        
+                        <p class="font-bold text-slate-800 mt-2">Gerakan Dasar Tanpa Alat (Keterampilan Tubuh):</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Guling Depan (Forward Roll):</strong> Menggulingkan badan ke arah depan secara membulat. Urutan perkenaan dimulai dari <strong>tengkuk</strong> terlebih dahulu setelah tolakan tangan, lalu punggung, pinggang, hingga panggul bagian belakang.</li>
+                            <li><strong>Guling Belakang (Backward Roll):</strong> Menggulingkan badan ke arah belakang secara membulat melalui panggul, pinggang, punggung, hingga tengkuk, diakhiri dengan mendarat posisi jongkok tegak.</li>
+                            <li><strong>Sikap Lilin:</strong> Posisi tidur telentang kemudian mengangkat kedua kaki lurus ke atas secara bersamaan, dengan pinggang ditopang penuh oleh kedua tangan untuk menjaga <strong>keseimbangan statis</strong>.</li>
+                            <li><strong>Kayang:</strong> Gerakan meregangkan tubuh dalam posisi membusur melengkung, bertumpu pada kedua telapak tangan dan kaki di lantai dengan posisi dada menghadap ke atas. Gerakan ini membutuhkan <strong>kelentukan (flexibility)</strong> otot punggung dan sendi yang tinggi.</li>
+                            <li><strong>Headstand dan Handstand:</strong> Gerakan berdiri terbalik dengan tumpuan kepala disangga kedua tangan (headstand) atau murni bertumpu pada kekuatan kedua telapak tangan secara vertikal (handstand).</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Manfaat Kebugaran Jasmani:</p>
+                        <p>Berperan besar dalam meningkatkan aspek <strong>kelenturan persendian (fleksibilitas)</strong>, kekuatan otot lengan dan otot inti (core), melatih <strong>keseimbangan dinamis/statis</strong>, koordinasi gerak yang kompleks, serta memupuk rasa keberanian mental dan percaya diri siswa.</p>
+                    </div>
+                `
+            },
+            {
+                id: "hidupsehat",
+                title: "Budaya Hidup Sehat",
+                content: `
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">Materi Budaya Hidup Sehat</h3>
+                    <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                        <p><strong>Definisi:</strong> Upaya kesadaran individu secara mandiri untuk menerapkan kebiasaan positif guna menjaga dan meningkatkan kondisi kesehatan fisik serta mental secara optimal.</p>
+                        
+                        <p class="font-bold text-slate-800 mt-2">Komponen Utama Kehidupan Sehat:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Komponen Utama Nutrisi:</strong> Mengonsumsi makanan dengan gizi seimbang yang memenuhi kecukupan karbohidrat, protein, lemak sehat, vitamin, dan mineral sesuai panduan porsi resmi <strong>Isi Piringku</strong> (setengah sayur/buah, setengah karbohidrat/lauk protein).</li>
+                            <li><strong>Aktivitas Fisik dan Istirahat:</strong> Melakukan olahraga secara teratur (minimal <strong>150 menit per minggu</strong> untuk dewasa, atau akumulasi <strong>60 menit setiap hari</strong> bagi remaja usia sekolah) serta mencukupi waktu tidur malam ideal selama <strong>8-10 jam sehari</strong> bagi remaja untuk mengoptimalkan hormon pertumbuhan.</li>
+                            <li><strong>Kebersihan Diri dan Lingkungan:</strong> Membiasakan mencuci tangan menggunakan sabun di bawah air mengalir (untuk merusak dinding lipid kuman/virus dan menghanyutkannya), mandi teratur, serta membasmi genangan air sarang nyamuk melalui gerakan <strong>3M Plus</strong> demi mencegah DBD.</li>
+                            <li><strong>Menghindari Kebiasaan Buruk:</strong> Menjauhi konsumsi rokok, minuman beralkohol, membatasi konsumsi makanan cepat saji (fast food) kalori kosong, serta mengelola tingkat stres mental secara sehat.</li>
+                        </ul>
+
+                        <p class="font-bold text-slate-800 mt-2">Manfaat bagi Pelajar:</p>
+                        <p>Membantu meningkatkan konsentrasi penuh dan daya tangkap saat proses belajar di sekolah, menjaga stabilitas emosi, memelihara imunitas tubuh dari serangan patogen luar, serta membangun postur tubuh yang ideal, bugar, dan dinamis.</p>
+                    </div>
+                `
+            }
+        ];
+
+        // Database Soal Lengkap (50 Soal)
+        const databaseSoal = [
+            // BAGIAN 1: BOLA VOLI
+            {
+                id: 1,
+                kategori: "BOLA VOLI",
+                pertanyaan: "Pukulan yang dilakukan di atas net dengan keras dan tajam untuk mematikan lawan disebut...",
+                opsi: [
+                    { key: "a", text: "Digging" },
+                    { key: "b", text: "Blocking" },
+                    { key: "c", text: "Smash", correct: true },
+                    { key: "d", text: "Serving" },
+                    { key: "e", text: "Passing" }
+                ],
+                penjelasan: {
+                    a: "Digging adalah teknik menyelamatkan bola yang hampir menyentuh lantai.",
+                    b: "Blocking adalah gerakan membendung bola di depan net.",
+                    c: "Smash adalah teknik pukulan serangan utama yang sifatnya keras, tajam, dan menukik ke area lawan.",
+                    d: "Serving adalah pukulan pertama untuk memulai reli permainan.",
+                    e: "Passing adalah teknik dasar menerima atau mengoper bola kepada rekan satu tim."
+                }
+            },
+            {
+                id: 2,
+                kategori: "BOLA VOLI",
+                pertanyaan: "Berapakah jumlah maksimal sentuhan bola yang diperbolehkan untuk setiap tim sebelum bola harus melewati net?",
+                opsi: [
+                    { key: "a", text: "1 kali" },
+                    { key: "b", text: "2 kali" },
+                    { key: "c", text: "3 kali", correct: true },
+                    { key: "d", text: "4 kali" },
+                    { key: "e", text: "Tidak terbatas" }
+                ],
+                penjelasan: {
+                    a: "Opsi ini salah karena sebuah tim diberikan kesempatan lebih dari satu sentuhan untuk menyusun taktik serangan.",
+                    b: "Opsi ini salah karena dua sentuhan saja seringkali belum cukup untuk variasi taktik serangan.",
+                    c: "Aturan resmi federasi menetapkan batas maksimal sentuhan bola bagi satu tim adalah tiga kali sebelum diseberangkan ke area lawan.",
+                    d: "Melakukan sentuhan keempat dalam satu tim dihitung sebagai pelanggaran (four hits).",
+                    e: "Kuota sentuhan bola dibatasi demi keadilan dan kelancaran strategi olahraga voli."
+                }
+            },
+            {
+                id: 3,
+                kategori: "BOLA VOLI",
+                pertanyaan: "Dalam permainan bola voli, pemain yang bertugas khusus sebagai pemain bertahan dan tidak boleh melakukan smash atau blok di depan net adalah...",
+                opsi: [
+                    { key: "a", text: "Spiker" },
+                    { key: "b", text: "Blocker" },
+                    { key: "c", text: "Setter" },
+                    { key: "d", text: "Libero", correct: true },
+                    { key: "e", text: "Defender" }
+                ],
+                penjelasan: {
+                    a: "Spiker bertugas sebagai penyerang utama di area depan lapangan.",
+                    b: "Blocker fokus melompat untuk membendung smash lawan di dekat net.",
+                    c: "Setter (tosser) bertugas memberikan variasi umpan matang untuk smasher.",
+                    d: "Libero adalah posisi khusus pemain bertahan yang mengenakan seragam berbeda dan dilarang melakukan serangan atau blok di garis depan.",
+                    e: "Defender merupakan istilah umum pemain bertahan, bukan nama posisi spesifik dalam aturan bola voli."
+                }
+            },
+            {
+                id: 4,
+                kategori: "BOLA VOLI",
+                pertanyaan: "Pemain yang bertugas memberikan umpan kepada smasher untuk melakukan serangan disebut...",
+                opsi: [
+                    { key: "a", text: "Setter", correct: true },
+                    { key: "b", text: "Server" },
+                    { key: "c", text: "Libero" },
+                    { key: "d", text: "Passer" },
+                    { key: "e", text: "Smasher" }
+                ],
+                penjelasan: {
+                    a: "Setter (atau tosser) memegang peranan krusial sebagai pengatur alur serangan dan pemberi umpan lambung yang akurat kepada penyerang.",
+                    b: "Server adalah posisi atau sebutan bagi pemain yang sedang melakukan servis awal.",
+                    c: "Libero dilarang memberikan umpan lambung di depan net yang langsung dieksekusi smash.",
+                    d: "Passer adalah istilah umum bagi siapa saja yang melakukan operan biasa.",
+                    e: "Smasher adalah eksekutor akhir yang bertugas memukul bola umpan dari setter."
+                }
+            },
+            {
+                id: 5,
+                kategori: "BOLA VOLI",
+                pertanyaan: "Gerakan untuk membendung atau menahan bola dari serangan lawan di dekat net dinamakan...",
+                opsi: [
+                    { key: "a", text: "Setting" },
+                    { key: "b", text: "Blocking", correct: true },
+                    { key: "c", text: "Digging" },
+                    { key: "d", text: "Serving" },
+                    { key: "e", text: "Spike" }
+                ],
+                penjelasan: {
+                    a: "Setting adalah gerakan menata atau mengoper bola lambung.",
+                    b: "Blocking adalah teknik bertahan pertahanan pertama di dekat net untuk menghentikan hantaman smash lawan.",
+                    c: "Digging dilakukan di area lini belakang tanpa melompat di depan net.",
+                    d: "Serving merupakan pukulan pembuka permainan dari luar garis belakang.",
+                    e: "Spike adalah nama lain dari pukulan serangan smash."
+                }
+            },
+            // BAGIAN 2: PENYALAHGUNAAN NARKOBA
+            {
+                id: 6,
+                kategori: "PENYALAHGUNAAN NARKOBA",
+                pertanyaan: "Narkoba adalah singkatan dari...",
+                opsi: [
+                    { key: "a", text: "Narkotika dan Obat Berbahaya" },
+                    { key: "b", text: "Narkotika, Psikotropika, dan Bahan Adiktif", correct: true },
+                    { key: "c", text: "Narkotika dan Bahan Aktif" },
+                    { key: "d", text: "Obat Terlarang dan Psikologi" },
+                    { key: "e", text: "Narkotika dan Psikoterapi" }
+                ],
+                penjelasan: {
+                    a: "Kurang lengkap dan tidak sesuai dengan definisi baku undang-undang kesehatan.",
+                    b: "Narkoba merupakan akronim baku medis dan hukum yang merujuk pada Narkotika, Psikotropika, dan Bahan Adiktif lainnya.",
+                    c: "Singkatan tersebut tidak tepat secara istilah ilmiah kedokteran.",
+                    d: "Salah kaprah istilah, psikologi adalah cabang ilmu mental manusia.",
+                    e: "Psikoterapi adalah metode konseling penyembuhan psikis, tidak ada hubungannya dengan singkatan narkoba."
+                }
+            },
+            {
+                id: 7,
+                kategori: "PENYALAHGUNAAN NARKOBA",
+                pertanyaan: "Salah satu dampak penyalahgunaan narkoba bagi kesehatan adalah...",
+                opsi: [
+                    { key: "a", text: "Meningkatkan daya tahan tubuh" },
+                    { key: "b", text: "Membuat tubuh lebih segar" },
+                    { key: "c", text: "Menyebabkan gangguan saraf", correct: true },
+                    { key: "d", text: "Menambah konsentrasi permanen" },
+                    { key: "e", text: "Mempercepat pertumbuhan tubuh" }
+                ],
+                penjelasan: {
+                    a: "Salah, narkoba justru merusak sistem imunitas tubuh secara ekstrem.",
+                    b: "Salah, kesegaran dari narkoba hanyalah ilusi stimulasi sesaat yang merusak metabolisme.",
+                    c: "Senyawa kimia beracun dalam narkoba merusak jaringan sel saraf pusat secara masif dan memicu malafungsi organ vital.",
+                    d: "Salah, konsumsi jangka panjang justru merusak fokus intelektual secara permanen.",
+                    e: "Salah, zat adiktif menghambat metabolisme sel dan merusak siklus pertumbuhan alami tubuh."
+                }
+            },
+            {
+                id: 8,
+                kategori: "PENYALAHGUNAAN NARKOBA",
+                pertanyaan: "Sikap yang tepat untuk menghindari penyalahgunaan narkoba adalah...",
+                opsi: [
+                    { key: "a", text: "Mencoba sedikit agar tidak penasaran" },
+                    { key: "b", text: "Mengikuti ajakan teman" },
+                    { key: "c", text: "Menolak dengan tegas ajakan memakai narkoba", correct: true },
+                    { key: "d", text: "Menggunakan narkoba saat stres" },
+                    { key: "e", text: "Membeli obat tanpa resep dokter" }
+                ],
+                penjelasan: {
+                    a: "Mencoba sedikit adalah gerbang utama menuju efek adiksi atau kecanduan berat.",
+                    b: "Mengikuti ajakan teman adalah bentuk kelemahan pergaulan negatif.",
+                    c: "Menolak tawaran dengan bersikap asertif dan tegas merupakan perisai perlindungan diri paling efektif dari tekanan pergaulan negatif.",
+                    d: "Stres harus dikelola secara positif lewat hobi atau olahraga, bukan dengan pelarian zat merusak.",
+                    e: "Membeli obat keras tanpa resep dokter termasuk kategori penyalahgunaan zat ilegal."
+                }
+            },
+            {
+                id: 9,
+                kategori: "PENYALAHGUNAAN NARKOBA",
+                pertanyaan: "Contoh narkoba jenis psikotropika adalah...",
+                opsi: [
+                    { key: "a", text: "Heroin" },
+                    { key: "b", text: "Ganja" },
+                    { key: "c", text: "Ekstasi", correct: true },
+                    { key: "d", text: "Alkohol" },
+                    { key: "e", text: "Rokok" }
+                ],
+                penjelasan: {
+                    a: "Heroin tergolong ke dalam kelompok Narkotika.",
+                    b: "Ganja masuk ke dalam kategori penggolongan Narkotika.",
+                    c: "Ekstasi (MDMA) secara farmakologis digolongkan ke dalam kelompok psikotropika yang memengaruhi perubahan aktivitas mental dan perilaku penggunanya.",
+                    d: "Alkohol tergolong ke dalam zat adiktif non-narkotika/psikotropika.",
+                    e: "Rokok tergolong zat adiktif umum non-psikotropika."
+                }
+            },
+            {
+                id: 10,
+                kategori: "PENYALAHGUNAAN NARKOBA",
+                pertanyaan: "Berikut ini yang bukan dampak sosial penyalahgunaan narkoba adalah...",
+                opsi: [
+                    { key: "a", text: "Dijauhi masyarakat" },
+                    { key: "b", text: "Meningkatnya tindak kriminal" },
+                    { key: "c", text: "Hubungan keluarga harmonis", correct: true },
+                    { key: "d", text: "Putus sekolah" },
+                    { key: "e", text: "Sulit mendapatkan pekerjaan" }
+                ],
+                penjelasan: {
+                    a: "Opsi ini adalah dampak sosial nyata (sanksi sosial/dikucilkan).",
+                    b: "Opsi ini dampak sosial nyata karena kecanduan memaksa pelaku melakukan kriminal demi membeli obat.",
+                    c: "Penyalahgunaan zat berbahaya dalam jangka panjang justru merusak komunikasi, memicu kekerasan, dan menghancurkan keharmonisan keluarga.",
+                    d: "Opsi ini dampak sosial nyata akibat rusaknya fungsi kognitif dan perilaku bermasalah.",
+                    e: "Opsi ini dampak sosial nyata karena catatan kriminal dan ketidakstabilan mental pecandu."
+                }
+            },
+            // BAGIAN 3: BOLA BASKET
+            {
+                id: 11,
+                kategori: "BOLA BASKET",
+                pertanyaan: "Pola serangan cepat dilakukan dengan mengalirkan bola ke depan secepat mungkin dalam situasi pertahanan lawan belum maksimal karena sedang keluar dari posisinya/atau melakukan serangan. Penjelasan tersebut merupakan penjelasan dari...",
+                opsi: [
+                    { key: "a", text: "Counter attack" },
+                    { key: "b", text: "Shooting guard" },
+                    { key: "c", text: "The pick and roll" },
+                    { key: "d", text: "Man to man defence" },
+                    { key: "e", text: "Fast break", correct: true }
+                ],
+                penjelasan: {
+                    a: "Counter attack merupakan istilah taktik serangan balik umum yang biasa dipakai pada cabang sepak bola.",
+                    b: "Shooting guard merujuk pada nama posisi spesifik seorang pemain luar penembak jitu.",
+                    c: "The pick and roll adalah bentuk kerja sama penyerangan statis/set-play menggunakan taktik tabrakan penyaringan.",
+                    d: "Man to man defence merupakan skema pola pertahanan, bukan penyerangan.",
+                    e: "Fast break adalah nama strategi serangan kilat khas bola basket yang memanfaatkan momentum transisi bertahan-ke-menyerang sebelum musuh menata barisan penjagaan."
+                }
+            },
+            {
+                id: 12,
+                kategori: "BOLA BASKET",
+                pertanyaan: "Istilah pick and roll pada pola serangan permainan basket adalah...",
+                opsi: [
+                    { key: "a", text: "Menjaga pergerakan lawan dengan mengikuti ke segala arah" },
+                    { key: "b", text: "Salah satu pemain berpostur tinggi yang tugas utamanya menangkap bola rebound" },
+                    { key: "c", text: "Berusaha untuk memblokir atau menutup jalur lawan yang akan merebut bola sehingga memberikan ruang bebas pada teman satu tim", correct: true },
+                    { key: "d", text: "Upaya mengelabui lawan dengan gerakan berputar ke kanan dan ke kiri, dengan satu tumpuan kaki sebagai penopang" },
+                    { key: "e", text: "Menjaga ketat lawan agar tidak masuk ke paint area" }
+                ],
+                penjelasan: {
+                    a: "Menjaga gerakan lawan ke segala arah adalah prinsip taktik pertahanan satu lawan satu.",
+                    b: "Ini merujuk pada tugas spesifik posisi center atau aktivitas rebound.",
+                    c: "Taktik pick and roll melibatkan satu pemain yang bertindak memblokir pergerakan bek lawan (pick) lalu berputar membuka ruang kosong menuju ring (roll) untuk menerima operan umpan.",
+                    d: "Gerakan berputar dengan satu kaki poros penopang dinamakan pivot.",
+                    e: "Ini adalah tujuan umum dari taktik pertahanan wilayah atau zone defense di area kunci."
+                }
+            },
+            {
+                id: 13,
+                kategori: "BOLA BASKET",
+                pertanyaan: "Melakukan penjagaan satu lawan satu terhadap pemain yang memiliki posisi dan kondisi fisik yang sesuai merupakan pola dalam permainan basket yaitu...",
+                opsi: [
+                    { key: "a", text: "Man to man defence", correct: true },
+                    { key: "b", text: "Fast break" },
+                    { key: "c", text: "Counter attack" },
+                    { key: "d", text: "Kombinasi serangan" },
+                    { key: "e", text: "The pick and roll" }
+                ],
+                penjelasan: {
+                    a: "Strategi man to man defence mewajibkan tiap-tiap personel bertahan bertanggung jawab menempel ketat satu pergerakan pemain penyerang lawan yang sepadan.",
+                    b: "Fast break adalah skema transisi ofensif yang cepat.",
+                    c: "Counter attack istilah serangan balik sepak bola.",
+                    d: "Kombinasi serangan berfokus pada variasi teknik mencetak angka, bukan sistem bertahan.",
+                    e: "The pick and roll adalah pola penyerangan ofensif statis."
+                }
+            },
+            {
+                id: 14,
+                kategori: "BOLA BASKET",
+                pertanyaan: "Menjaga lawan ketika memasuki area sendiri, ketika pemain lawan keluar dari area pertahanan maka, pemain bertahan tetap di area sendiri tidak mengikuti gerak lawan...",
+                opsi: [
+                    { key: "a", text: "Man to man defence" },
+                    { key: "b", text: "Fast break" },
+                    { key: "c", text: "Counter attack" },
+                    { key: "d", text: "Zone defense", correct: true },
+                    { key: "e", text: "The pick and roll" }
+                ],
+                penjelasan: {
+                    a: "Man to man defence menuntut pemain untuk mengekor/mengikuti gerak individu lawan ke mana pun berpindah posisi.",
+                    b: "Fast break adalah skema penyerangan cepat.",
+                    c: "Counter attack adalah taktik menyerang balik.",
+                    d: "Zone defense (pertahanan daerah) membagi tanggung jawab penjagaan berdasarkan kavling wilayah teritorial pertahanan masing-masing pemain tanpa perlu mengekor ke luar area kontrolnya.",
+                    e: "The pick and roll adalah strategi penyerangan."
+                }
+            },
+            // BAGIAN 4: BULUTANGKIS
+            {
+                id: 15,
+                kategori: "BULUTANGKIS",
+                pertanyaan: "Berapa jumlah poin maksimal dalam satu set permainan bulu tangkis untuk memenangkan set tersebut pada situasi normal sebelum terjadi deuce?",
+                opsi: [
+                    { key: "a", text: "15 poin" },
+                    { key: "b", text: "21 poin", correct: true },
+                    { key: "c", text: "25 poin" },
+                    { key: "d", text: "30 poin" },
+                    { key: "e", text: "40 poin" }
+                ],
+                penjelasan: {
+                    a: "Format perhitungan skor lama yang sudah tidak digunakan di kejuaraan resmi internasional.",
+                    b: "Berdasarkan aturan sistem perhitungan reli poin resmi BWF, pemenang satu set ditentukan oleh pihak yang meraih angka 21 terlebih dahulu.",
+                    c: "Format 25 poin digunakan pada cabang olahraga bola voli.",
+                    d: "Poin 30 melambangkan poin batas mati deuce maksimal, bukan skor kemenangan normal.",
+                    e: "Tidak ada sistem olahraga bulu tangkis yang menggunakan batas normal kemenangan 40 poin."
+                }
+            },
+            {
+                id: 16,
+                kategori: "BULUTANGKIS",
+                pertanyaan: "Dalam bulu tangkis, istilah \"smash\" digunakan untuk menyebut...",
+                opsi: [
+                    { key: "a", text: "Pukulan ringan" },
+                    { key: "b", text: "Pukulan keras ke arah bawah", correct: true },
+                    { key: "c", text: "Pukulan melambung" },
+                    { key: "d", text: "Servis ke arah depan" },
+                    { key: "e", text: "Pukulan lambat" }
+                ],
+                penjelasan: {
+                    a: "Pukulan ringan menyentuh net biasanya disebut netting.",
+                    b: "Smash adalah teknik pukulan overhead ofensif yang dieksekusi dengan kekuatan maksimal, mengarahkan jalurnya menukik tajam secara vertikal ke area dasar pertahanan musuh.",
+                    c: "Pukulan melambung tinggi ke belakang dinamakan lob.",
+                    d: "Servis ke arah depan net adalah servis pendek.",
+                    e: "Pukulan lambat tipuan dari garis belakang dinamakan dropshot."
+                }
+            },
+            {
+                id: 17,
+                kategori: "BULUTANGKIS",
+                pertanyaan: "Apa nama pukulan yang dilakukan untuk mengarahkan shuttlecock tepat di depan net agar lawan kesulitan menjangkau?",
+                opsi: [
+                    { key: "a", text: "Smash" },
+                    { key: "b", text: "Drive" },
+                    { key: "c", text: "Dropshot" },
+                    { key: "d", text: "Netting", correct: true },
+                    { key: "e", text: "Clear" }
+                ],
+                penjelasan: {
+                    a: "Smash meluncur cepat ke area tengah atau belakang lantai musuh.",
+                    b: "Drive menghasilkan lintasan bola yang datar, horizontal, dan sejajar di atas net.",
+                    c: "Dropshot merupakan pukulan tipuan dari belakang yang meluncur jatuh ke area depan net lawan.",
+                    d: "Netting adalah keterampilan pukulan halus yang dilakukan di dekat bibir net agar cock bergulir jatuh sangat tipis di area depan net lawan.",
+                    e: "Clear atau lob berfungsi menerbangkan bola sejauh mungkin ke lini belakang lapangan."
+                }
+            },
+            {
+                id: 18,
+                kategori: "BULUTANGKIS",
+                pertanyaan: "Jika skor mencapai 20-20 dalam bulu tangkis, maka pemain harus menang dengan selisih berapa poin?",
+                opsi: [
+                    { key: "a", text: "1 poin" },
+                    { key: "b", text: "2 poin", correct: true },
+                    { key: "c", text: "3 poin" },
+                    { key: "d", text: "4 poin" },
+                    { key: "e", text: "5 poin" }
+                ],
+                penjelasan: {
+                    a: "Keunggulan satu poin tidak memenuhi syarat kemenangan apabila terjadi situasi deuce (jus).",
+                    b: "Regulasi menetapkan apabila kedudukan imbang di angka 20-20, permainan diperpanjang hingga salah satu kubu berhasil meraih margin keunggulan bersih sebesar dua angka.",
+                    c: "Sistem keunggulan tidak membutuhkan selisih tiga poin.",
+                    d: "Selisih empat poin tidak dipersyaratkan oleh aturan BWF.",
+                    e: "Selisih lima poin tidak dipersyaratkan oleh aturan BWF."
+                }
+            },
+            {
+                id: 19,
+                kategori: "BULUTANGKIS",
+                pertanyaan: "Apa sebutan area permainan bulu tangkis yang lebih lebar dalam permainan ganda daripada permainan tunggal?",
+                opsi: [
+                    { key: "a", text: "Zona serang" },
+                    { key: "b", text: "Garis servis" },
+                    { key: "c", text: "Area belakang" },
+                    { key: "d", text: "Area tengah" },
+                    { key: "e", text: "Lorong ganda", correct: true }
+                ],
+                penjelasan: {
+                    a: "Tidak ada zona serang khusus pada pembagian garis lapangan bulu tangkis.",
+                    b: "Garis servis mengukur batas jarak pukulan servis.",
+                    c: "Area belakang mengukur kedalaman lapangan.",
+                    d: "Area tengah merujuk pada ruang berdiri antar pemain.",
+                    e: "Lorong ganda (atau side tramlines) adalah lajur bidang lapangan tambahan di sebelah kanan dan kiri luar yang dinyatakan aktif hanya bila kategori permainan nomor ganda dimainkan."
+                }
+            },
+            // BAGIAN 5: PENCAK SILAT
+            {
+                id: 20,
+                kategori: "PENCAK SILAT",
+                pertanyaan: "Sikap awal berdiri tegak dalam pencak silat disebut...",
+                opsi: [
+                    { key: "a", text: "Kuda-kuda" },
+                    { key: "b", text: "Sikap pasang", correct: true },
+                    { key: "c", text: "Elakan" },
+                    { key: "d", text: "Serangan" },
+                    { key: "e", text: "Tangkisan" }
+                ],
+                penjelasan: {
+                    a: "Kuda-kuda fokus pada pengaturan posisi kaki menumpu di lantai untuk memperkokoh fondasi tubuh.",
+                    b: "Sikap pasang merupakan posisi awal siap tempur yang mengombinasikan kesiapan kuda-kuda, penempatan tangan taktis, dan fokus mental menghadap lawan.",
+                    c: "Elakan adalah gerakan refleks bertahan menghindari serangan tanpa menyentuh lawan.",
+                    d: "Serangan adalah tindakan ofensif memukul atau menendang.",
+                    e: "Tangkisan adalah gerakan menangkis serangan secara fisik."
+                }
+            },
+            {
+                id: 21,
+                kategori: "PENCAK SILAT",
+                pertanyaan: "Posisi kaki yang bertujuan menjaga keseimbangan saat bertanding disebut...",
+                opsi: [
+                    { key: "a", text: "Pukulan" },
+                    { key: "b", text: "Tendangan" },
+                    { key: "c", text: "Kuda-kuda", correct: true },
+                    { key: "d", text: "Hindaran" },
+                    { key: "e", text: "Sapuan" }
+                ],
+                penjelasan: {
+                    a: "Pukulan adalah teknik serangan menggunakan tangan.",
+                    b: "Tendangan adalah teknik serangan menggunakan tungkai kaki.",
+                    c: "Kuda-kuda adalah pengaturan penapakan posisi kaki di tanah yang berfungsi menjaga keseimbangan tubuh agar tidak mudah roboh dijatuhkan lawan.",
+                    d: "Hindaran merupakan gerakan manuver mengelak tanpa kontak.",
+                    e: "Sapuan adalah teknik serangan menjatuhkan tumpuan kaki musuh."
+                }
+            },
+            {
+                id: 22,
+                kategori: "PENCAK SILAT",
+                pertanyaan: "Teknik menghindari serangan lawan dengan memindahkan posisi tubuh disebut...",
+                opsi: [
+                    { key: "a", text: "Pukulan" },
+                    { key: "b", text: "Elakan", correct: true },
+                    { key: "c", text: "Tendangan" },
+                    { key: "d", text: "Sapuan" },
+                    { key: "e", text: "Guntingan" }
+                ],
+                penjelasan: {
+                    a: "Pukulan adalah aksi serangan agresif menggunakan tangan.",
+                    b: "Elakan dilakukan dengan memindahkan posisi tubuh atau bagian tubuh yang menjadi target serangan lawan tanpa kontak fisik langsung.",
+                    c: "Tendangan adalah serangan menggunakan tungkai kaki.",
+                    d: "Sapuan adalah aksi menjatuhkan tumpuan kaki lawan.",
+                    e: "Guntingan adalah menjatuhkan lawan dengan menjepit kakinya."
+                }
+            },
+            {
+                id: 23,
+                kategori: "PENCAK SILAT",
+                pertanyaan: "Tendangan yang dilakukan dengan lintasan lurus ke depan disebut...",
+                opsi: [
+                    { key: "a", text: "Tendangan sabit" },
+                    { key: "b", text: "Tendangan belakang" },
+                    { key: "c", text: "Tendangan lurus", correct: true },
+                    { key: "d", text: "Tendangan T" },
+                    { key: "e", text: "Tendangan samping" }
+                ],
+                penjelasan: {
+                    a: "Tendangan sabit lintasannya melengkung memutar dari arah luar menyerupai bentuk bulan sabit.",
+                    b: "Tendangan belakang dieksekusi dengan posisi badan memutar membelakangi arah musuh.",
+                    c: "Tendangan lurus (atau tendangan depan) menyasar target secara frontal lurus ke depan menggunakan ujung tumit atau pangkal jari kaki.",
+                    d: "Tendangan T menggunakan perkenaan telapak kaki tegak menyamping membentuk huruf T.",
+                    e: "Tendangan samping melambung dari arah samping badan."
+                }
+            },
+            {
+                id: 24,
+                kategori: "PENCAK SILAT",
+                pertanyaan: "Teknik menahan serangan lawan menggunakan tangan atau kaki secara langsung disebut...",
+                opsi: [
+                    { key: "a", text: "Tangkisan", correct: true },
+                    { key: "b", text: "Elakan" },
+                    { key: "c", text: "Serangan" },
+                    { key: "d", text: "Sapuan" },
+                    { key: "e", text: "Jatuhan" }
+                ],
+                penjelasan: {
+                    a: "Tangkisan merupakan tindakan defensif kontak langsung yang membenturkan bagian tangan atau kaki kita untuk mengalihkan lintasan pukulan/tendangan musuh.",
+                    b: "Elakan menjauhi serangan tanpa menyentuh fisik musuh.",
+                    c: "Serangan merupakan aksi ofensif memukul atau menendang.",
+                    d: "Sapuan adalah aksi menjatuhkan tumpuan kaki musuh di lantai.",
+                    e: "Jatuhan adalah teknik merobohkan musuh ke matras."
+                }
+            },
+            // BAGIAN 6: SENAM LANTAI
+            {
+                id: 25,
+                kategori: "SENAM LANTAI",
+                pertanyaan: "Saat melakukan gerakan guling ke depan, bagian tubuh mana yang mengenai matras terlebih dahulu setelah tumpuan tangan?",
+                opsi: [
+                    { key: "a", text: "Pinggang" },
+                    { key: "b", text: "Punggung" },
+                    { key: "c", text: "Panggul" },
+                    { key: "d", text: "Kepala" },
+                    { key: "e", text: "Tengkuk", correct: true }
+                ],
+                penjelasan: {
+                    a: "Pinggang baru mengenai matras setelah fase rotasi berguling berlanjut.",
+                    b: "Punggung mengenai matras setelah tengkuk berguling.",
+                    c: "Panggul mengenai matras pada fase gulungan lanjutan mendekati akhir.",
+                    d: "Menumpu dengan kepala dapat memicu cedera leher yang sangat berbahaya.",
+                    e: "Tengkuk (leher bagian belakang) wajib mendarat terlebih dahulu setelah tolakan tangan agar tubuh dapat menggelinding bulat sempurna dengan aman."
+                }
+            },
+            {
+                id: 26,
+                kategori: "SENAM LANTAI",
+                pertanyaan: "Posisi badan saat akan melakukan mengguling ke belakang yang benar adalah...",
+                opsi: [
+                    { key: "a", text: "Membelakangi matras", correct: true },
+                    { key: "b", text: "Di samping matras" },
+                    { key: "c", text: "Di depan matras" },
+                    { key: "d", text: "Di sebelah kanan matras" },
+                    { key: "e", text: "Di sebelah kiri matras" }
+                ],
+                penjelasan: {
+                    a: "Arah putaran gerakan menggelinding adalah mundur ke belakang, sehingga area panggul dan punggung harus diposisikan membelakangi matras.",
+                    b: "Posisi menyamping tidak selaras dengan prinsip rotasi biomekanika tubuh.",
+                    c: "Menghadap matras merupakan posisi awal untuk melakukan gerakan guling ke depan.",
+                    d: "Berada di samping kanan matras menyalahi lintasan lurus berguling.",
+                    e: "Berada di samping kiri matras menyalahi lintasan lurus berguling."
+                }
+            },
+            {
+                id: 27,
+                kategori: "SENAM LANTAI",
+                pertanyaan: "Sikap lilin tergolong gerakan senam lantai yang bertujuan untuk melatih...",
+                opsi: [
+                    { key: "a", text: "Kelincahan" },
+                    { key: "b", text: "Kekuatan" },
+                    { key: "c", text: "Keseimbangan", correct: true },
+                    { key: "d", text: "Daya tahan" },
+                    { key: "e", text: "Kecepatan" }
+                ],
+                penjelasan: {
+                    a: "Sikap lilin adalah gerakan statis, bukan kelincahan gerak horizontal.",
+                    b: "Meskipun butuh tenaga menopang, fokus utamanya bukan pada kekuatan angkat beban maksimal.",
+                    c: "Sikap lilin menuntut kemampuan menjaga kestabilan posisi tubuh terbalik (keseimbangan statis) agar kaki tetap tegak lurus di satu garis aksis tanpa terjatuh.",
+                    d: "Bukan latihan utama daya tahan kardio-respirasi.",
+                    e: "Tidak mengukur kecepatan laju lari."
+                }
+            },
+            {
+                id: 28,
+                kategori: "SENAM LANTAI",
+                pertanyaan: "Sikap badan terlentang yang membusur, bertumpu pada kedua tangan dan kedua kaki dengan siku-siku dan lutut lurus merupakan gerakan...",
+                opsi: [
+                    { key: "a", text: "Kayang", correct: true },
+                    { key: "b", text: "Sikap lilin" },
+                    { key: "c", text: "Berguling ke depan" },
+                    { key: "d", text: "Berguling ke belakang" },
+                    { key: "e", text: "Meroda" }
+                ],
+                penjelasan: {
+                    a: "Kayang adalah posisi meregangkan bagian torso (perut dan dada) menghadap ke atas membentuk lengkungan busur ditopang empat titik ekstremitas di matras.",
+                    b: "Sikap lilin menempatkan punggung atas di matras dengan kaki tegak lurus ke langit.",
+                    c: "Berguling ke depan adalah variasi menggelinding dinamis searah rotasi depan.",
+                    d: "Berguling ke belakang adalah variasi menggelinding dinamis searah rotasi mundur.",
+                    e: "Meroda berputar ke arah samping lateral tubuh."
+                }
+            },
+            {
+                id: 29,
+                kategori: "SENAM LANTAI",
+                pertanyaan: "Suatu bentuk gerakan senam yang menyerupai gerakan roda sedang berputar atau baling-baling adalah...",
+                opsi: [
+                    { key: "a", text: "Lompat harimau" },
+                    { key: "b", text: "Handstand" },
+                    { key: "c", text: "Lenting tangan" },
+                    { key: "d", text: "Meroda", correct: true },
+                    { key: "e", text: "Lompat kangkang" }
+                ],
+                penjelasan: {
+                    a: "Lompat harimau melayang ke depan terlebih dahulu.",
+                    b: "Handstand merupakan gerakan statis terbalik di satu tempat.",
+                    c: "Lenting tangan melontarkan badan ke arah depan.",
+                    d: "Gerakan meroda (cartwheel) memutar tubuh ke arah samping dengan bertumpu pada tangan dan kaki secara bergantian menyerupai putaran velg roda.",
+                    e: "Lompat kangkang melewati peti lompat dengan membuka kaki lebar."
+                }
+            },
+            // BAGIAN 7: BUDAYA HIDUP SEHAT
+            {
+                id: 30,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Dalam menerapkan budaya hidup sehat, pemenuhan nutrisi harian harus merujuk pada panduan gizi seimbang yang disebut \"Isi Piringku\". Konsep utama dari panduan tersebut adalah...",
+                opsi: [
+                    { key: "a", text: "Mengonsumsi porsi makanan pokok/nasi sebanyak mungkin agar tubuh berenergi" },
+                    { key: "b", text: "Membagi porsi piring makan menjadi seimbang antara makanan pokok, lauk-pauk, sayuran, dan buah-buahan", correct: true },
+                    { key: "c", text: "Menghilangkan komponen lemak sepenuhnya dari menu makanan harian" },
+                    { key: "d", text: "Mengganti semua jenis asupan karbohidrat dengan minuman suplemen" },
+                    { key: "e", text: "Mengonsumsi buah-buahan saja tanpa memerlukan asupan protein hewan" }
+                ],
+                penjelasan: {
+                    a: "Karbohidrat berlebih tanpa gizi lain memicu tumpukan kalori berujung obesitas.",
+                    b: "Isi Piringku menekankan porsi ideal sekali makan: setengah piring berisi sayur dan buah, setengah piring lainnya diisi makanan pokok dan lauk-pauk sumber protein.",
+                    c: "Lemak sehat tetap dibutuhkan tubuh untuk melarutkan vitamin (A, D, E, K) dan membentuk hormon.",
+                    d: "Suplemen tidak dapat menggantikan energi alami dari serat karbohidrat kompleks.",
+                    e: "Protein hewani/nabati mutlak diperlukan untuk proses regenerasi jaringan sel tubuh yang rusak."
+                }
+            },
+            {
+                id: 31,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Remaja usia sekolah membutuhkan waktu istirahat tidur malam yang cukup agar proses pertumbuhan tubuh dan pemulihan fungsi otak berjalan optimal. Durasi tidur malam yang ideal bagi remaja (usia 15-17 tahun) adalah...",
+                opsi: [
+                    { key: "a", text: "3 - 4 jam sehari" },
+                    { key: "b", text: "5 - 6 jam sehari" },
+                    { key: "c", text: "8 - 10 jam sehari", correct: true },
+                    { key: "d", text: "12 - 14 jam sehari" },
+                    { key: "e", text: "Cukup tidur siang tanpa perlu tidur malam" }
+                ],
+                penjelasan: {
+                    a: "Sangat kurang, memicu gangguan fokus belajar dan kelelahan kronis.",
+                    b: "Kurang mencukupi bagi fase tumbuh kembang aktif remaja usia sekolah.",
+                    c: "Organisasi kesehatan dunia menyepakati remaja membutuhkan waktu tidur malam sekitar 8 hingga 10 jam untuk memfasilitasi pelepasan hormon pertumbuhan secara maksimal.",
+                    d: "Kelebihan tidur dapat mengindikasikan gangguan lesu metabolisme tubuh.",
+                    e: "Ritme sirkadian biologi tubuh diprogram melakukan perbaikan organ terdalam secara maksimal di malam hari."
+                }
+            },
+            {
+                id: 32,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Aktivitas fisik secara berkala sangat dianjurkan untuk menjaga kebugaran jasmani jantung dan paru-paru. Frekuensi minimal melakukan olahraga intensitas sedang bagi seorang remaja dalam seminggu adalah...",
+                opsi: [
+                    { key: "a", text: "Cukup dilakukan 1 bulan sekali" },
+                    { key: "b", text: "Minimal akumulasi 60 menit setiap hari", correct: true },
+                    { key: "c", text: "Olahraga berat selama 6 jam nonstop dalam satu hari saja" },
+                    { key: "d", text: "Tidak perlu olahraga jika kondisi postur tubuh sudah kurus" },
+                    { key: "e", text: "Cukup berjalan kaki selama 2 menit dalam seminggu" }
+                ],
+                penjelasan: {
+                    a: "Terlalu jarang untuk memicu peningkatan fungsi kardiorespiratori.",
+                    b: "Rekomendasi global menetapkan anak dan remaja berusia 5-17 tahun harus melakukan aktivitas fisik intensitas sedang hingga berat minimal 60 menit per hari.",
+                    c: "Berolahraga ekstrem memicu overtraining dan merusak serat otot secara serius.",
+                    d: "Tubuh kurus tidak menjamin organ dalam dan pembuluh darah bugar dan bebas dari kolesterol.",
+                    e: "Durasi yang tidak berdampak signifikan terhadap kapasitas ketahanan fisik."
+                }
+            },
+            {
+                id: 33,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Perilaku sedentari (sedentary lifestyle) seperti terlalu lama duduk, rebahan, dan menonton gawai tanpa aktivitas fisik dapat memicu dampak negatif jangka panjang bagi remaja berupa...",
+                opsi: [
+                    { key: "a", text: "Meningkatnya kelenturan sendi" },
+                    { key: "b", text: "Menurunnya risiko terkena penyakit kronis" },
+                    { key: "c", text: "Meningkatnya risiko obesitas dan penyakit kardiovaskular", correct: true },
+                    { key: "d", text: "Menguatnya kepadatan tulang secara alami" },
+                    { key: "e", text: "Meningkatnya kapasitas vital paru-paru" }
+                ],
+                penjelasan: {
+                    a: "Kurang gerak justru menyebabkan sendi kaku dan otot memendek.",
+                    b: "Meningkatkan risiko berbagai penyakit kronis metabolik.",
+                    c: "Energi makanan tidak dibakar dengan baik, sehingga menumpuk menjadi lemak jahat yang berisiko menyumbat pembuluh darah jantung.",
+                    d: "Dapat memicu pengeroposan massa tulang karena minimnya rangsangan fisik.",
+                    e: "Kapasitas fungsional paru-paru justru menurun karena tidak terlatih napas dalam."
+                }
+            },
+            {
+                id: 34,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Salah satu pilar dalam menjaga kebersihan personal (personal hygiene) adalah kebiasaan mencuci tangan. Mengapa mencuci tangan harus menggunakan sabun di bawah air yang mengalir?",
+                opsi: [
+                    { key: "a", text: "Agar warna kulit tangan berubah menjadi putih cerah" },
+                    { key: "b", text: "Untuk meluruhkan lemak kosmetik dan menghaluskan permukaan kuku tangan" },
+                    { key: "c", text: "Agar zat kimia sabun meresap ke dalam pori-pori kulit dan menghentikan keringat" },
+                    { key: "d", text: "Untuk merusak dinding lipid kuman/virus dan menghanyutkannya dari permukaan kulit", correct: true },
+                    { key: "e", text: "Hanya sebagai formalitas sebelum melakukan aktivitas olahraga senam lantai" }
+                ],
+                penjelasan: {
+                    a: "Tujuan utama sabun adalah membunuh patogen penyakit, bukan mencerahkan kosmetik kulit.",
+                    b: "Bukan fungsi utama sabun dalam konteks pencegahan infeksi penyakit.",
+                    c: "Sabun tidak berfungsi menghentikan aktivitas kelenjar keringat.",
+                    d: "Molekul sabun mampu memecah pembungkus lemak (lipid) virus atau bakteri yang menempel di tangan, sementara air mengalir bertugas membilas kotoran hancur tersebut hingga bersih.",
+                    e: "Cuci tangan adalah kebiasaan hidup sehat krusial yang wajib diterapkan setiap waktu."
+                }
+            },
+            {
+                id: 35,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Stres yang dihadapi pelajar akibat tekanan tugas sekolah harus dikelola dengan manajemen stres yang sehat. Contoh pengelolaan stres yang positif bagi remaja adalah...",
+                opsi: [
+                    { key: "a", text: "Mengurung diri di kamar sembari mengonsumsi rokok secara berlebihan" },
+                    { key: "b", text: "Melakukan aktivitas hobi yang positif, meditasi, atau berolahraga secara rutin", correct: true },
+                    { key: "c", text: "Melampiaskan rasa kesal dengan memakan makanan cepat saji porsi besar" },
+                    { key: "d", text: "Mengonsumsi minuman beralkohol agar memicu rasa kantuk dan lupa masalah" },
+                    { key: "e", text: "Begadang bermain game online selama 24 jam penuh tanpa makan" }
+                ],
+                penjelasan: {
+                    a: "Rokok adalah zat beracun adiktif yang merusak paru-paru dan memicu kecanduan.",
+                    b: "Olahraga memicu hormon endorfin (hormon kebahagiaan), sedangkan meditasi serta hobi membantu menstabilkan denyut jantung dan merilekskan ketegangan mental.",
+                    c: "Meluapkan stres dengan makan berlebih (emotional eating) memicu diabetes dan obesitas.",
+                    d: "Alkohol merusak hati, otak, dan mengacaukan sistem kesadaran mental saraf.",
+                    e: "Begadang merusak ritme sirkadian tubuh, menurunkan imun, dan memicu stres kronis."
+                }
+            },
+            {
+                id: 36,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Air putih memiliki peran vital bagi metabolisme tubuh manusia. Dampak buruk yang langsung terjadi pada tubuh jika kita kekurangan konsumsi air putih (dehidrasi) adalah...",
+                opsi: [
+                    { key: "a", text: "Meningkatnya konsentrasi dan daya ingat secara tajam" },
+                    { key: "b", text: "Menurutnya volume cairan tubuh yang memicu pusing, lemas, dan penurunan fokus", correct: true },
+                    { key: "c", text: "Kulit wajah menjadi lebih lembap dan elastis" },
+                    { key: "d", text: "Urin berubah warna menjadi bening jernih" },
+                    { key: "e", text: "Kadar gula dalam darah menurun secara drastis" }
+                ],
+                penjelasan: {
+                    a: "Dehidrasi justru menurunkan konsentrasi dan kemampuan daya ingat otak.",
+                    b: "Pasokan air yang minim mengacaukan keseimbangan sirkulasi darah dan pasokan oksigen menuju jaringan otak, memicu sakit kepala dan lemas.",
+                    c: "Kulit menjadi kering, berkerut, dan kehilangan elastisitas alaminya.",
+                    d: "Urin penderita dehidrasi berwarna kuning pekat atau tua akibat konsentrasi zat sisa tinggi.",
+                    e: "Tidak berhubungan langsung dengan penurunan kadar glukosa secara drastis."
+                }
+            },
+            {
+                id: 37,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Remaja diimbau untuk membatasi konsumsi makanan cepat saji (fast food) dan minuman kemasan berkadar gula tinggi karena makanan tersebut mengandung...",
+                opsi: [
+                    { key: "a", text: "Serat alami tingkat tinggi yang sulit dicerna lambung" },
+                    { key: "b", text: "Vitamin dan mineral esensial melimpah yang merusak ginjal" },
+                    { key: "c", text: "Kalori kosong, lemak jenuh tinggi, dan gula berlebih yang memicu sindrom metabolik", correct: true },
+                    { key: "d", text: "Protein murni yang membuat otot tumbuh terlalu cepat" },
+                    { key: "e", text: "Kandungan air berlebih yang memicu kembung menahun" }
+                ],
+                penjelasan: {
+                    a: "Makanan cepat saji sangat miskin kandungan serat alami.",
+                    b: "Minuman manis berkadar gula tinggi tidak mengandung mikronutrien esensial murni.",
+                    c: "Istilah \"kalori kosong\" merujuk pada makanan tinggi energi kalori (gula/lemak jahat) tetapi tidak memberi pasokan nutrisi mikro (vitamin/mineral) yang bermutu untuk tubuh.",
+                    d: "Fast food didominasi karbohidrat sederhana dan lemak jenuh, bukan protein murni pembangun otot.",
+                    e: "Bukan kembung air, melainkan penumpukan simpanan lemak visceral yang berbahaya."
+                }
+            },
+            {
+                id: 38,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Zat gizi mikro (mikronutrien) yang memegang peranan penting dalam mengoptimalkan sistem kekebalan tubuh dari serangan infeksi patogen luar dan bertindak sebagai antioksidan kuat adalah...",
+                opsi: [
+                    { key: "a", text: "Vitamin C", correct: true },
+                    { key: "b", text: "Karbohidrat kompleks" },
+                    { key: "c", text: "Lemak jenuh" },
+                    { key: "d", text: "Protein hewani" },
+                    { key: "e", text: "Glukosa murni" }
+                ],
+                penjelasan: {
+                    a: "Vitamin C (asam askorbat) berperan penting menstimulasi aktivitas sel darah putih (leukosit) untuk menangkal radikal bebas dan infeksi penyakit.",
+                    b: "Karbohidrat kompleks adalah makronutrien utama sebagai penyuplai energi.",
+                    c: "Lemak jenuh adalah makronutrien cadangan energi yang memicu kolesterol jika berlebihan.",
+                    d: "Protein hewani adalah makronutrien pembangun struktur otot dan sel tubuh.",
+                    e: "Glukosa murni adalah gula sederhana penyedia energi kilat, bukan antioksidan."
+                }
+            },
+            {
+                id: 39,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Dalam menjaga kesehatan lingkungan rumah demi mencegah penyebaran penyakit Demam Berdarah Dengue (DBD), tindakan pembersihan sarang nyamuk yang paling tepat adalah...",
+                opsi: [
+                    { key: "a", text: "Membakar seluruh tumpukan sampah basah di depan pekarangan rumah setiap pagi" },
+                    { key: "b", text: "Menerapkan gerakan 3M Plus yaitu Menguras, Menutup penampungan air, dan Mendaur ulang barang bekas", correct: true },
+                    { key: "c", text: "Menutup rapat seluruh ventilasi udara dan jendela sepanjang hari agar rumah gelap" },
+                    { key: "d", text: "Menyemprotkan cairan pengharum ruangan beraroma bunga ke dalam kamar tidur" },
+                    { key: "e", text: "Mengisi semua bak mandi dengan air keruh dan dibiarkan menggenang berbulan-bulan" }
+                ],
+                penjelasan: {
+                    a: "Asap pembakaran sampah basah merusak sistem pernapasan paru warga.",
+                    b: "Jentik nyamuk Aedes aegypti berkembang biak di genangan air bersih, sehingga memutus siklus hidupnya wajib lewat cara menguras, menutup wadah air, serta mengeliminasi barang bekas penampung hujan.",
+                    c: "Rumah pengap dan gelap merupakan habitat yang paling disukai nyamuk dewasa untuk bertelur.",
+                    d: "Pengharum ruangan biasa tidak mengandung bahan aktif insektisida pelumpuh nyamuk.",
+                    e: "Genangan air keruh yang dibiarkan lama justru mengundang kuman penyakit berkembang biak."
+                }
+            },
+            // SOAL TAMBAHAN - BOLA VOLI
+            {
+                id: 40,
+                kategori: "BOLA VOLI",
+                pertanyaan: "Pergeseran posisi pemain bola voli setelah tim bertahan berhasil memenangkan reli (pindah bola) dilakukan dengan arah...",
+                opsi: [
+                    { key: "a", text: "Searah jarum jam", correct: true },
+                    { key: "b", text: "Berlawanan arah jarum jam" },
+                    { key: "c", text: "Diagonal menyilang lapangan" },
+                    { key: "d", text: "Bebas ditentukan kapten tim" },
+                    { key: "e", text: "Hanya posisi depan yang bergeser" }
+                ],
+                penjelasan: {
+                    a: "Aturan resmi FIVB mewajibkan perputaran posisi pemain searah jarum jam (posisi 1 ke 6, 6 ke 5, dan seterusnya) ketika terjadi pindah bola.",
+                    b: "Pergerakan berlawanan arah jarum jam menyalahi regulasi baku permainan bola voli.",
+                    c: "Arah pergeseran bersifat melingkar linier di area lapangan, bukan memotong secara diagonal.",
+                    d: "Pergeseran posisi mengikat secara hukum permainan dan tidak boleh diubah secara sepihak oleh kapten tim.",
+                    e: "Seluruh pemain yang berada di lapangan (baik lini depan maupun belakang) wajib melakukan rotasi posisi."
+                }
+            },
+            {
+                id: 41,
+                kategori: "BOLA VOLI",
+                pertanyaan: "Teknik menerima bola menggunakan permukaan kedua lengan bawah yang dirapatkan dan diluruskan ke depan bawah untuk mengantisipasi bola servis atau smash lawan yang meluncur rendah dinamakan...",
+                opsi: [
+                    { key: "a", text: "Passing atas" },
+                    { key: "b", text: "Spike" },
+                    { key: "c", text: "Blocking" },
+                    { key: "d", text: "Passing bawah", correct: true },
+                    { key: "e", text: "Set up" }
+                ],
+                penjelasan: {
+                    a: "Passing atas menggunakan jari-jari kedua tangan di atas kepala untuk menerima bola lambung.",
+                    b: "Spike atau smash adalah pukulan serangan keras menukik untuk mencetak poin di area lawan.",
+                    c: "Blocking adalah gerakan membendung bola langsung di atas net menggunakan telapak tangan.",
+                    d: "Passing bawah menggunakan permukaan lengan bawah yang dirapatkan untuk menyambut bola rendah atau bola keras.",
+                    e: "Set up atau tossing adalah operan umpan lambung yang ditargetkan untuk dieksekusi oleh smasher."
+                }
+            },
+            // SOAL TAMBAHAN - PENYALAHGUNAAN NARKOBA
+            {
+                id: 42,
+                kategori: "PENYALAHGUNAAN NARKOBA",
+                pertanyaan: "Zat adiktif dalam rokok yang bekerja memicu sistem saraf pusat, mempercepat detak jantung, dan menyebabkan efek ketergantungan yang kuat adalah...",
+                opsi: [
+                    { key: "a", text: "Tar" },
+                    { key: "b", text: "Karbon monoksida" },
+                    { key: "c", text: "Nikotin", correct: true },
+                    { key: "d", text: "Kafein" },
+                    { key: "e", text: "Metanol" }
+                ],
+                penjelasan: {
+                    a: "Tar merupakan partikel kimia pekat yang menumpuk dan merusak saluran pernapasan serta paru-paru, bukan zat pemicu kecanduan utama.",
+                    b: "Karbon monoksida adalah gas beracun yang mengikat hemoglobin darah sehingga menurunkan kadar oksigen dalam tubuh.",
+                    c: "Nikotin merupakan senyawa kimia stimulan yang merangsang otak, meningkatkan dopamin, dan memicu ketergantungan fisik yang kuat.",
+                    d: "Kafein adalah zat stimulan yang umum ditemukan pada kopi atau teh, bukan komponen adiktif utama rokok.",
+                    e: "Metanol adalah jenis alkohol industri beracun yang bukan merupakan komponen adiktif utama rokok."
+                }
+            },
+            // SOAL TAMBAHAN - BOLA BASKET
+            {
+                id: 43,
+                kategori: "BOLA BASKET",
+                pertanyaan: "Apabila seorang pemain penyerang membawa bola melangkah lebih dari dua langkah tanpa memantulkannya (dribble) ke lantai, pelanggaran tersebut dinamakan...",
+                opsi: [
+                    { key: "a", text: "Double dribble" },
+                    { key: "b", text: "Traveling", correct: true },
+                    { key: "c", text: "Back ball" },
+                    { key: "d", text: "Personal foul" },
+                    { key: "e", text: "Technical foul" }
+                ],
+                penjelasan: {
+                    a: "Double dribble terjadi saat pemain memegang bola kembali dengan kedua tangan setelah melakukan dribble lalu mendribble lagi.",
+                    b: "Traveling atau walking adalah pelanggaran melangkah lebih dari batas aturan dasar tanpa memantulkan bola ke lantai saat menguasai bola.",
+                    c: "Back ball atau backcourt violation adalah pelanggaran membawa bola kembali ke area pertahanan sendiri setelah melewati garis tengah.",
+                    d: "Personal foul merujuk pada pelanggaran fisik atau kontak ilegal antar pemain di lapangan.",
+                    e: "Technical foul adalah pelanggaran non-fisik terkait perilaku, etika, atau pelanggaran administratif."
+                }
+            },
+            {
+                id: 44,
+                kategori: "BOLA BASKET",
+                pertanyaan: "Teknik operan jarak pendek yang dilakukan dengan cara memantulkan bola ke lantai terlebih dahulu untuk mengecoh jangkauan tangan lawan dinamakan...",
+                opsi: [
+                    { key: "a", text: "Chest pass" },
+                    { key: "b", text: "Overhead pass" },
+                    { key: "c", text: "Baseball pass" },
+                    { key: "d", text: "Bounce pass", correct: true },
+                    { key: "e", text: "Hook pass" }
+                ],
+                penjelasan: {
+                    a: "Chest pass adalah operan sejajar dada yang meluncur lurus di udara tanpa menyentuh lantai.",
+                    b: "Overhead pass adalah operan dari atas kepala untuk melewati penjagaan tinggi dari bek lawan.",
+                    c: "Baseball pass adalah operan satu tangan jarak jauh menyerupai lemparan bola bisbol untuk serangan kilat.",
+                    d: "Bounce pass memanfaatkan pantulan lantai untuk menyalurkan bola di bawah jangkauan tangan bek lawan yang menjulur tinggi.",
+                    e: "Hook pass adalah teknik mengoper menggunakan gerakan lengan mengait dari samping atau belakang tubuh."
+                }
+            },
+            // SOAL TAMBAHAN - BULUTANGKIS
+            {
+                id: 45,
+                kategori: "BULUTANGKIS",
+                pertanyaan: "Jika dalam satu set permainan bulutangkis terjadi kejar-mengejar angka hingga kedudukan imbang terus-menerus di situasi deuce, maka skor maksimal batas mati kemenangan adalah...",
+                opsi: [
+                    { key: "a", text: "22 poin" },
+                    { key: "b", text: "25 poin" },
+                    { key: "c", text: "28 poin" },
+                    { key: "d", text: "30 poin", correct: true },
+                    { key: "e", text: "32 poin" }
+                ],
+                penjelasan: {
+                    a: "Bukan batas mutlak, deuce masih bisa berlanjut jika selisih belum mencapai 2 angka.",
+                    b: "Bukan batas akhir regulasi bulutangkis.",
+                    c: "Bukan merupakan angka batas final deuce.",
+                    d: "Aturan resmi BWF menyatakan jika skor mencapai kedudukan imbang 29-29, pemain yang berhasil meraih poin ke-30 terlebih dahulu langsung dinyatakan sebagai pemenang set.",
+                    e: "Sistem perhitungan skor bulutangkis tidak akan pernah berlanjut melebihi batas angka 30."
+                }
+            },
+            {
+                id: 46,
+                kategori: "BULUTANGKIS",
+                pertanyaan: "Jenis pukulan cepat, mendatar, dan searah horizontal di atas net yang sering digunakan dalam permainan nomor ganda untuk memaksa lawan bertahan dinamakan...",
+                opsi: [
+                    { key: "a", text: "Dropshot" },
+                    { key: "b", text: "Lob" },
+                    { key: "c", text: "Netting" },
+                    { key: "d", text: "Drive", correct: true },
+                    { key: "e", text: "Smash" }
+                ],
+                penjelasan: {
+                    a: "Dropshot adalah pukulan tipuan memotong dari belakang lapangan yang jatuh perlahan di dekat net musuh.",
+                    b: "Lob bertujuan melambungkan shuttlecock tinggi-tinggi ke arah garis belakang area pertahanan lawan.",
+                    c: "Netting adalah pukulan halus di dekat net agar shuttlecock bergulir tipis di bibir jaring.",
+                    d: "Pukulan drive menghasilkan lintasan bola yang datar, cepat, dan agresif untuk menekan pertahanan lawan secara horizontal.",
+                    e: "Smash merupakan pukulan overhead yang menukik tajam secara vertikal dengan kekuatan penuh ke lantai."
+                }
+            },
+            // SOAL TAMBAHAN - PENCAK SILAT
+            {
+                id: 47,
+                kategori: "PENCAK SILAT",
+                pertanyaan: "Wadah atau organisasi resmi yang mengoordinasikan seluruh kegiatan olahraga pencak silat pada tingkat internasional di dunia dinamakan...",
+                opsi: [
+                    { key: "a", text: "IPSI" },
+                    { key: "b", text: "PERSILAT", correct: true },
+                    { key: "c", text: "WKF" },
+                    { key: "d", text: "BWF" },
+                    { key: "e", text: "FIBA" }
+                ],
+                penjelasan: {
+                    a: "IPSI (Ikatan Pencak Silat Indonesia) merupakan organisasi yang menaungi pencak silat tingkat nasional di Indonesia saja.",
+                    b: "PERSILAT (Persekutuan Pencak Silat Antarbangsa) adalah induk organisasi resmi pencak silat skala dunia internasional.",
+                    c: "WKF (World Karate Federation) adalah induk organisasi dunia untuk cabang olahraga karate.",
+                    d: "BWF (Badminton World Federation) merupakan badan dunia olahraga bulutangkis.",
+                    e: "FIBA (Fédération Internationale de Basket-ball) adalah induk organisasi bola basket internasional."
+                }
+            },
+            // SOAL TAMBAHAN - SENAM LANTAI
+            {
+                id: 48,
+                kategori: "SENAM LANTAI",
+                pertanyaan: "Komponen kebugaran jasmani yang dominan dan mutlak diperlukan agar otot punggung serta persendian mampu menekuk membentuk lengkungan busur saat kayang adalah...",
+                opsi: [
+                    { key: "a", text: "Kecepatan" },
+                    { key: "b", text: "Kelincahan" },
+                    { key: "c", text: "Kelentukan", correct: true },
+                    { key: "d", text: "Daya tahan otot jantung" },
+                    { key: "e", text: "Ketepatan" }
+                ],
+                penjelasan: {
+                    a: "Gerakan kayang dilakukan secara statis dan terkontrol, tidak mengukur kecepatan laju perpindahan tubuh.",
+                    b: "Kelincahan mengatur kemampuan mengubah posisi tubuh dengan cepat di area horizontal tanpa kehilangan keseimbangan.",
+                    c: "Kelentukan (flexibility) adalah keleluasaan ruang gerak sendi dan elastisitas otot yang memungkinkan tubuh membusur tegak tanpa cedera.",
+                    d: "Daya tahan kardio berfokus pada efisiensi pasokan oksigen paru-jantung dalam durasi waktu aktivitas yang lama.",
+                    e: "Ketepatan merujuk pada akurasi mengarahkan gerakan ke suatu sasaran tertentu secara spasial."
+                }
+            },
+            // SOAL TAMBAHAN - BUDAYA HIDUP SEHAT
+            {
+                id: 49,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Penyakit tidak menular (PTM) yang ditandai dengan tingginya tekanan darah persisten pada dinding arteri dan sering disebut \"silent killer\" karena gejalanya kerap tidak disadari adalah...",
+                opsi: [
+                    { key: "a", text: "Diabetes melitus" },
+                    { key: "b", text: "Hipertensi", correct: true },
+                    { key: "c", text: "Stroke" },
+                    { key: "d", text: "Jantung koroner" },
+                    { key: "e", text: "Anemia" }
+                ],
+                penjelasan: {
+                    a: "Diabetes melitus dicirikan oleh gangguan regulasi kadar glukosa atau gula di dalam sirkulasi darah akibat masalah insulin.",
+                    b: "Hipertensi (tekanan darah tinggi) merusak pembuluh darah secara perlahan tanpa gejala klinis yang mencolok hingga memicu komplikasi fatal.",
+                    c: "Stroke adalah kondisi darurat akibat penyumbatan atau pecahnya pembuluh darah di otak, bukan nama gangguan tekanan darahnya.",
+                    d: "Penyakit jantung koroner merupakan kondisi penyempitan arteri koroner akibat penumpukan plak kolesterol.",
+                    e: "Anemia adalah kondisi kekurangan sel darah merah atau kadar hemoglobin dalam tubuh."
+                }
+            },
+            {
+                id: 50,
+                kategori: "BUDAYA HIDUP SEHAT",
+                pertanyaan: "Zat gizi makro yang memiliki fungsi utama sebagai zat pembangun, memfasilitasi regenerasi sel jaringan tubuh yang rusak, serta memproduksi enzim adalah...",
+                opsi: [
+                    { key: "a", text: "Karbohidrat kompleks" },
+                    { key: "b", text: "Lemak jenuh" },
+                    { key: "c", text: "Vitamin C" },
+                    { key: "d", text: "Protein", correct: true },
+                    { key: "e", text: "Mineral kalsium" }
+                ],
+                penjelasan: {
+                    a: "Fungsi utama dari karbohidrat adalah sebagai penyuplai sumber energi primer bagi tubuh untuk beraktivitas.",
+                    b: "Lemak jenuh berfungsi sebagai cadangan energi dan pelindung organ, namun berbahaya jika dikonsumsi berlebih.",
+                    c: "Vitamin C termasuk zat gizi mikro yang mengoptimalkan sistem kekebalan tubuh, bukan zat pembangun makro.",
+                    d: "Protein tersusun atas asam amino yang menjadi komponen struktural utama pembentuk sel, jaringan otot, dan perbaikan organ tubuh yang rusak.",
+                    e: "Kalsium adalah mineral mikro/makro yang berfungsi memperkokoh kepadatan struktur tulang dan gigi."
+                }
+            }
+        ];
+
+        // State Manager Aplikasi (dengan in-memory default)
+        let state = {
+            activeMainTab: "materi", // "materi" atau "soal"
+            activeMateriId: "voli",
+            activeQuestionIndex: 0,
+            userAnswers: {} // Map index soal -> { selectedKey, isCorrect }
+        };
+
+        // Kunci Caching LocalStorage berbasis App ID unik
+        const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'pjok-class10-asat-cache';
+        const STORAGE_KEY = `state_${APP_ID}`;
+
+        // 1. Initializer saat Dokumen Selesai Dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCachedState();
+            renderMateriTabs();
+            renderMateriContent();
+            renderQuestionNavGrid();
+            displayCurrentQuestion();
+            updateStatisticsDisplay();
+            applyActiveTabStyles();
+        });
+
+        // 2. Fungsi Caching Client-Side (Load & Save)
+        function saveStateToCache() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error("Gagal menyimpan progress ke localStorage:", e);
+            }
+        }
+
+        function loadCachedState() {
+            try {
+                const cached = localStorage.getItem(STORAGE_KEY);
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    // Validasi kecocokan struktur data untuk mencegah error data rusak
+                    if (parsed && typeof parsed === 'object') {
+                        state = { ...state, ...parsed };
+                    }
+                }
+            } catch (e) {
+                console.warn("Gagal membaca cache, menggunakan default state.", e);
+            }
+        }
+
+        // 3. Logika Navigasi Tab Utama (Materi vs Latihan Soal)
+        function switchMainTab(tabName) {
+            state.activeMainTab = tabName;
+            saveStateToCache();
+            applyActiveTabStyles();
+        }
+
+        function applyActiveTabStyles() {
+            const btnMateri = document.getElementById('btn-tab-materi');
+            const btnSoal = document.getElementById('btn-tab-soal');
+            const secMateri = document.getElementById('section-materi');
+            const secSoal = document.getElementById('section-soal');
+
+            if (state.activeMainTab === "materi") {
+                // Aktifkan tab materi
+                btnMateri.className = "px-4 py-2 rounded-lg text-sm font-bold transition-all duration-200 bg-white text-blue-700 shadow";
+                btnSoal.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white/10 hover:bg-white/20 text-white";
+                secMateri.classList.remove('hidden');
+                secSoal.classList.add('hidden');
+            } else {
+                // Aktifkan tab latihan soal
+                btnSoal.className = "px-4 py-2 rounded-lg text-sm font-bold transition-all duration-200 bg-white text-blue-700 shadow";
+                btnMateri.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white/10 hover:bg-white/20 text-white";
+                secSoal.classList.remove('hidden');
+                secMateri.classList.add('hidden');
+            }
+        }
+
+        // 4. Logika Tab Ringkasan Materi
+        function renderMateriTabs() {
+            const container = document.getElementById('materi-tabs-container');
+            container.innerHTML = "";
+
+            databaseMateri.forEach(item => {
+                const button = document.createElement('button');
+                button.innerText = item.title;
+                button.onclick = () => switchMateriTab(item.id);
+                
+                // Styling tombol tab materi
+                updateMateriTabButtonStyle(button, item.id === state.activeMateriId);
+                button.setAttribute('id', `tab-materi-${item.id}`);
+                container.appendChild(button);
+            });
+        }
+
+        function updateMateriTabButtonStyle(button, isActive) {
+            if (isActive) {
+                button.className = "px-4 py-2 text-xs sm:text-sm font-bold bg-blue-50 text-blue-700 border-b-2 border-blue-600 transition-all rounded-t-lg duration-150";
+            } else {
+                button.className = "px-4 py-2 text-xs sm:text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-50 rounded-lg transition-all duration-150";
+            }
+        }
+
+        function switchMateriTab(materiId) {
+            state.activeMateriId = materiId;
+            saveStateToCache();
+            
+            // Perbarui gaya semua tombol tab materi
+            databaseMateri.forEach(item => {
+                const btn = document.getElementById(`tab-materi-${item.id}`);
+                if (btn) {
+                    updateMateriTabButtonStyle(btn, item.id === materiId);
+                }
+            });
+
+            renderMateriContent();
+        }
+
+        function renderMateriContent() {
+            const container = document.getElementById('materi-content-card');
+            const materiObj = databaseMateri.find(m => m.id === state.activeMateriId);
+            if (materiObj) {
+                container.innerHTML = materiObj.content;
+            }
+        }
+
+        // 5. Logika Navigasi & Display Latihan Soal
+        function renderQuestionNavGrid() {
+            const grid = document.getElementById('grid-navigasi');
+            grid.innerHTML = "";
+
+            databaseSoal.forEach((soal, index) => {
+                const button = document.createElement('button');
+                button.innerText = index + 1;
+                button.onclick = () => jumpToQuestion(index);
+                button.setAttribute('id', `nav-btn-${index}`);
+                
+                applyNavButtonStyle(button, index);
+                grid.appendChild(button);
+            });
+        }
+
+        function applyNavButtonStyle(button, index) {
+            const answer = state.userAnswers[index];
+            const isActive = index === state.activeQuestionIndex;
+
+            let baseClasses = "h-10 w-full text-xs font-bold rounded-lg border flex items-center justify-center transition-all duration-150 shadow-sm ";
+            
+            if (isActive) {
+                baseClasses += "ring-2 ring-blue-600 scale-105 z-10 ";
+            }
+
+            if (!answer) {
+                // Belum dijawab
+                baseClasses += "bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+            } else if (answer.isCorrect) {
+                // Benar
+                baseClasses += "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100";
+            } else {
+                // Salah
+                baseClasses += "bg-red-50 text-red-700 border-red-300 hover:bg-red-100";
+            }
+
+            button.className = baseClasses;
+        }
+
+        function jumpToQuestion(index) {
+            if (index < 0 || index >= databaseSoal.length) return;
+            
+            const oldIndex = state.activeQuestionIndex;
+            state.activeQuestionIndex = index;
+            saveStateToCache();
+
+            // Perbarui tombol navigasi lama dan baru
+            const oldBtn = document.getElementById(`nav-btn-${oldIndex}`);
+            if (oldBtn) applyNavButtonStyle(oldBtn, oldIndex);
+
+            const newBtn = document.getElementById(`nav-btn-${index}`);
+            if (newBtn) applyNavButtonStyle(newBtn, index);
+
+            displayCurrentQuestion();
+        }
+
+        function navigateSoal(step) {
+            const newIndex = state.activeQuestionIndex + step;
+            if (newIndex >= 0 && newIndex < databaseSoal.length) {
+                jumpToQuestion(newIndex);
+            }
+        }
+
+        function displayCurrentQuestion() {
+            const questionIndex = state.activeQuestionIndex;
+            const soal = databaseSoal[questionIndex];
+
+            // Tampilkan Kategori & Nomor
+            document.getElementById('soal-kategori').innerText = soal.kategori;
+            document.getElementById('soal-nomor-display').innerText = `Soal ${questionIndex + 1} dari ${databaseSoal.length}`;
+            document.getElementById('soal-teks').innerText = soal.pertanyaan;
+
+            // Render Pilihan Jawaban
+            const opsiContainer = document.getElementById('opsi-container');
+            opsiContainer.innerHTML = "";
+
+            const existingAnswer = state.userAnswers[questionIndex];
+
+            soal.opsi.forEach(opt => {
+                const button = document.createElement('button');
+                button.className = "w-full text-left p-4 rounded-xl border font-medium text-sm flex items-start transition-all duration-150 ";
+                
+                // Tambahkan tanda huruf (A, B, C, D, E)
+                const letterSpan = document.createElement('span');
+                letterSpan.className = "font-bold mr-3 uppercase text-slate-400 min-w-[20px]";
+                letterSpan.innerText = `${opt.key}.`;
+                button.appendChild(letterSpan);
+
+                const textSpan = document.createElement('span');
+                textSpan.innerText = opt.text;
+                button.appendChild(textSpan);
+
+                if (!existingAnswer) {
+                    // Belum dijawab: Bisa diklik
+                    button.className += " bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50/30 text-slate-700";
+                    button.onclick = () => handleSelectOption(opt.key);
+                } else {
+                    // Sudah dijawab: Dikunci dan diwarnai sesuai kebenaran
+                    button.disabled = true;
+                    const isUserChoice = existingAnswer.selectedKey === opt.key;
+                    const isCorrectOption = opt.correct === true;
+
+                    if (isCorrectOption) {
+                        // Jawaban Benar (selalu hijau)
+                        button.className += " bg-emerald-50 border-emerald-400 text-emerald-800 font-semibold";
+                        letterSpan.className = "font-bold mr-3 uppercase text-emerald-600";
+                        
+                        // Tambahkan indikator visual
+                        const badge = document.createElement('span');
+                        badge.className = "ml-auto text-xs bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded font-extrabold";
+                        badge.innerText = "Benar";
+                        button.appendChild(badge);
+                    } else if (isUserChoice) {
+                        // Pilihan user tetapi salah
+                        button.className += " bg-red-50 border-red-400 text-red-800 font-semibold";
+                        letterSpan.className = "font-bold mr-3 uppercase text-red-600";
+
+                        const badge = document.createElement('span');
+                        badge.className = "ml-auto text-xs bg-red-200 text-red-800 px-2 py-0.5 rounded font-extrabold";
+                        badge.innerText = "Pilihan Anda";
+                        button.appendChild(badge);
+                    } else {
+                        // Opsi netral lainnya ketika sudah terkunci
+                        button.className += " bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                    }
+                }
+
+                opsiContainer.appendChild(button);
+            });
+
+            // Sembunyikan atau Tampilkan Box Penjelasan
+            const penjelasanContainer = document.getElementById('penjelasan-container');
+            const penjelasanList = document.getElementById('penjelasan-list');
+            const penjelasanTitle = document.getElementById('penjelasan-title');
+
+            if (existingAnswer) {
+                penjelasanContainer.classList.remove('hidden');
+                penjelasanList.innerHTML = "";
+
+                // Warnai pembungkus box penjelasan
+                if (existingAnswer.isCorrect) {
+                    penjelasanContainer.className = "mt-6 p-4 rounded-xl border bg-emerald-50/40 border-emerald-200 text-slate-700";
+                    penjelasanTitle.className = "font-bold text-sm text-emerald-800 mb-2";
+                    penjelasanTitle.innerText = "Benar! Simak Pembahasan Lengkap:";
+                } else {
+                    penjelasanContainer.className = "mt-6 p-4 rounded-xl border bg-red-50/40 border-red-200 text-slate-700";
+                    penjelasanTitle.className = "font-bold text-sm text-red-800 mb-2";
+                    penjelasanTitle.innerText = "Kurang Tepat! Simak Pembahasan Lengkap:";
+                }
+
+                // Masukkan butir penjelasan eksplisit per opsi
+                Object.keys(soal.penjelasan).forEach(key => {
+                    const li = document.createElement('li');
+                    
+                    // Highlight penunjuk opsi
+                    const keySpan = document.createElement('strong');
+                    keySpan.className = "uppercase text-slate-700 mr-1";
+                    keySpan.innerText = `Opsi ${key}:`;
+                    
+                    li.appendChild(keySpan);
+                    
+                    const textNode = document.createTextNode(` ${soal.penjelasan[key]}`);
+                    li.appendChild(textNode);
+                    
+                    penjelasanList.appendChild(li);
+                });
+            } else {
+                penjelasanContainer.classList.add('hidden');
+            }
+
+            // Atur Disabled State untuk Tombol Sebelumnya / Selanjutnya
+            document.getElementById('btn-prev-soal').disabled = questionIndex === 0;
+            document.getElementById('btn-next-soal').disabled = questionIndex === databaseSoal.length - 1;
+        }
+
+        // 6. Logika Evaluasi Jawaban Langsung
+        function handleSelectOption(selectedKey) {
+            const questionIndex = state.activeQuestionIndex;
+            const soal = databaseSoal[questionIndex];
+
+            // Cari tahu apakah opsi yang dipilih benar
+            const selectedOption = soal.opsi.find(opt => opt.key === selectedKey);
+            const isCorrect = selectedOption ? selectedOption.correct === true : false;
+
+            // Simpan jawaban siswa
+            state.userAnswers[questionIndex] = {
+                selectedKey: selectedKey,
+                isCorrect: isCorrect
+            };
+
+            saveStateToCache();
+
+            // Perbarui visual tombol navigasi soal saat ini
+            const navBtn = document.getElementById(`nav-btn-${questionIndex}`);
+            if (navBtn) applyNavButtonStyle(navBtn, questionIndex);
+
+            // Redraw tampilan soal saat ini
+            displayCurrentQuestion();
+            updateStatisticsDisplay();
+        }
+
+        // 7. Kalkulator Statistik & Progress Bar
+        function updateStatisticsDisplay() {
+            const totalSoal = databaseSoal.length;
+            const answeredKeys = Object.keys(state.userAnswers);
+            const totalTerjawab = answeredKeys.length;
+
+            let totalBenar = 0;
+            answeredKeys.forEach(key => {
+                if (state.userAnswers[key].isCorrect) {
+                    totalBenar++;
+                }
+            });
+
+            // Hitung akurasi
+            const akurasiPersen = totalTerjawab > 0 ? Math.round((totalBenar / totalTerjawab) * 100) : 0;
+            const sisaSoal = totalSoal - totalTerjawab;
+
+            // Hitung persentase bar progress pengerjaan keseluruhan
+            const progressPersen = Math.round((totalTerjawab / totalSoal) * 100);
+
+            // Terapkan ke HTML
+            document.getElementById('stat-terjawab').innerText = totalTerjawab;
+            document.getElementById('stat-benar').innerText = totalBenar;
+            document.getElementById('stat-persentase').innerText = `${akurasiPersen}% Akurasi`;
+            document.getElementById('stat-sisa').innerText = `Belum dijawab: ${sisaSoal}`;
+            document.getElementById('progress-bar-fill').style.width = `${progressPersen}%`;
+        }
+
+        // 8. Logika Reset Progress Latihan (Modal & Action)
+        function confirmReset() {
+            const modal = document.getElementById('modal-reset');
+            const content = document.getElementById('modal-reset-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('modal-reset');
+            const content = document.getElementById('modal-reset-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        function resetLatihan() {
+            // Hapus isi state
+            state.userAnswers = {};
+            state.activeQuestionIndex = 0;
+            saveStateToCache();
+
+            // Redraw komponen yang terpengaruh
+            renderQuestionNavGrid();
+            displayCurrentQuestion();
+            updateStatisticsDisplay();
+
+            closeResetModal();
+        }
+    </script>
+</body>
+</html>
