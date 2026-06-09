@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persiapan ASAT Sejarah - Kelas 10</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-btn:hover {
+            background: #f1f5f9;
+        }
+
+        /* Content */
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Materi Styles */
+        .materi-section {
+            background: var(--card);
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .materi-header {
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .materi-header:hover {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+        }
+
+        .materi-header h3 {
+            font-size: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .materi-header .arrow {
+            transition: transform 0.3s;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .materi-section.open .materi-header .arrow {
+            transform: rotate(180deg);
+        }
+
+        .materi-body {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .materi-section.open .materi-body {
+            padding: 1.5rem;
+            max-height: 5000px;
+        }
+
+        .materi-body h4 {
+            color: var(--primary-dark);
+            margin: 1rem 0 0.5rem;
+            font-size: 1rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .materi-body h4:first-child {
+            margin-top: 0;
+        }
+
+        .materi-body h5 {
+            color: #0f766e;
+            margin: 0.8rem 0 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .materi-body p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .materi-body ul, .materi-body ol {
+            margin-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .materi-body li {
+            margin-bottom: 0.4rem;
+            font-size: 0.88rem;
+        }
+
+        .materi-body strong {
+            color: var(--primary-dark);
+        }
+
+        .materi-body .highlight-box {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.85rem;
+        }
+
+        .materi-body .info-box {
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.85rem;
+        }
+
+        /* Soal Styles */
+        .soal-container {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .soal-progress {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .soal-progress .progress-text {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            margin: 0 1rem;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .soal-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .soal-question {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .soal-options {
+            list-style: none;
+        }
+
+        .soal-option {
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 0.6rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .soal-option:hover:not(.disabled) {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+
+        .soal-option.disabled {
+            cursor: default;
+        }
+
+        .soal-option.correct {
+            border-color: var(--success);
+            background: #f0fdf4;
+        }
+
+        .soal-option.wrong {
+            border-color: var(--danger);
+            background: #fef2f2;
+        }
+
+        .soal-option.show-correct {
+            border-color: var(--success);
+            background: #f0fdf4;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            background: var(--border);
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .soal-option.correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .soal-option.wrong .option-letter {
+            background: var(--danger);
+            color: white;
+        }
+
+        .soal-option.show-correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            color: #166534;
+        }
+
+        .feedback.wrong {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .feedback-icon {
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Navigation */
+        .soal-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn.prev {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        .nav-btn.next {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Question Navigator Grid */
+        .question-grid {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .question-grid h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .grid-numbers {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+            gap: 0.4rem;
+        }
+
+        .grid-num {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .grid-num:hover {
+            border-color: var(--primary);
+        }
+
+        .grid-num.current {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .grid-num.answered-correct {
+            border-color: var(--success);
+            background: #dcfce7;
+            color: var(--success);
+        }
+
+        .grid-num.answered-wrong {
+            border-color: var(--danger);
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .grid-legend {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+        }
+
+        .legend-dot.unanswered {
+            border: 2px solid var(--border);
+            background: white;
+        }
+
+        .legend-dot.correct {
+            background: #dcfce7;
+            border: 2px solid var(--success);
+        }
+
+        .legend-dot.wrong {
+            background: #fee2e2;
+            border: 2px solid var(--danger);
+        }
+
+        .legend-dot.current-dot {
+            background: var(--primary);
+        }
+
+        /* Reset Button */
+        .reset-btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            margin-top: 1rem;
+            border: 2px solid var(--danger);
+            background: transparent;
+            color: var(--danger);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Score Summary */
+        .score-summary {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            border: 1px solid #bae6fd;
+        }
+
+        .score-summary .score-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .score-summary .score-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .score-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .score-detail {
+            text-align: center;
+        }
+
+        .score-detail .num {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .score-detail .label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .score-detail.correct-detail .num {
+            color: var(--success);
+        }
+
+        .score-detail.wrong-detail .num {
+            color: var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.1rem;
+            }
+
+            .content {
+                padding: 0.75rem;
+            }
+
+            .soal-container {
+                padding: 1rem;
+            }
+
+            .soal-option {
+                padding: 0.75rem 1rem;
+            }
+
+            .grid-numbers {
+                grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+            }
+
+            .grid-num {
+                width: 34px;
+                height: 34px;
+                font-size: 0.7rem;
+            }
+
+            .score-details {
+                gap: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .batch-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .batch-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-light);
+        }
+
+        .batch-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .batch-btn:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>📚 Persiapan ASAT Sejarah</h1>
+        <p>Islamisasi & Kerajaan Islam di Nusantara • Kelas 10</p>
+    </header>
+
+    <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="materi" onclick="switchTab('materi')">📖 Materi</button>
+        <button class="tab-btn" data-tab="soal" onclick="switchTab('soal')">✏️ Latihan Soal</button>
+    </nav>
+
+    <main class="content">
+        <!-- MATERI TAB -->
+        <div class="tab-content active" id="tab-materi">
+            
+            <!-- Section A -->
+            <div class="materi-section">
+                <div class="materi-header" onclick="toggleMateri(this)">
+                    <h3>A. Proses Masuk & Berkembangnya Islam di Indonesia</h3>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="materi-body">
+                    <h4>🔹 Tiga Teori Utama Masuknya Islam ke Nusantara</h4>
+                    
+                    <h5>1. Teori Gujarat</h5>
+                    <ul>
+                        <li><strong>Inti Teori:</strong> Agama Islam yang ada di Indonesia berasal dari <strong>Gujarat, India</strong></li>
+                        <li><strong>Bukti Pendukung:</strong> Ditemukannya batu nisan <strong>Sultan Malik al-Saleh</strong> (Sultan pertama Kesultanan Samudra Pasai) yang bercorak khas Gujarat</li>
+                        <li><strong>Tokoh Pendukung:</strong> <strong>Snouck Hurgronje</strong></li>
+                    </ul>
+
+                    <h5>2. Teori Mekkah</h5>
+                    <ul>
+                        <li><strong>Inti Teori:</strong> Pengaruh Islam telah masuk ke Nusantara sekitar <strong>abad VII M (abad ke-7)</strong>, dibawa langsung oleh para pedagang Arab</li>
+                        <li><strong>Bukti Pendukung:</strong>
+                            <ul>
+                                <li>Catatan <strong>Dinasti Tang</strong> mengenai permukiman Islam tahun 674 M di <strong>Baros</strong>, pantai barat Sumatra</li>
+                                <li>Berdirinya kerajaan Pasai yang menganut <strong>Mazhab Syafii</strong></li>
+                                <li>Penggunaan gelar <strong>Al-Malik</strong> pada raja-raja Samudra Pasai</li>
+                            </ul>
+                        </li>
+                        <li><strong>Tokoh Pendukung:</strong> <strong>Hamka</strong></li>
+                    </ul>
+
+                    <h5>3. Teori Persia</h5>
+                    <ul>
+                        <li><strong>Inti Teori:</strong> Agama Islam dibawa masuk oleh orang-orang Persia sekitar <strong>abad XIII M</strong></li>
+                        <li><strong>Bukti Pendukung:</strong> Adanya tradisi upacara <strong>Tabot</strong> di Bengkulu dan upacara <strong>Tabuik</strong> di Sumatra Barat yang memiliki kemiripan dengan tradisi memperingati <strong>10 Muharram/Asyura</strong> di Persia</li>
+                        <li><strong>Tokoh Pendukung:</strong> <strong>Hoesen Djajadiningrat</strong></li>
+                    </ul>
+
+                    <h5>4. Teori Cina (Teori Tambahan)</h5>
+                    <ul>
+                        <li><strong>Inti Teori:</strong> Islam dibawa oleh imigran Muslim dari <strong>Cina</strong> ke Nusantara</li>
+                        <li><strong>Bukti Pendukung:</strong> Raden Patah (raja Demak) merupakan keturunan Cina, masjid-masjid tua di Jawa memiliki arsitektur Cina, dan gelar raja-raja Demak tercatat dalam istilah Cina</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        ⚡ <strong>Ingat!</strong> Yang <strong>BUKAN</strong> teori masuknya Islam ke Indonesia adalah: <strong>Teori Ksatria</strong> (ini adalah teori masuknya Hindu-Buddha, bukan Islam).
+                    </div>
+
+                    <h4>🔹 Jalur-Jalur (Saluran) Penyebaran Islam</h4>
+                    <ol>
+                        <li><strong>Perdagangan:</strong> Hubungan dagang abad ke-7 hingga ke-16 M di daerah pesisir. Para pedagang Muslim mendirikan perkampungan muslim bernama <strong>Pekojan</strong>, menjalin kontak dengan penguasa.</li>
+                        <li><strong>Perkawinan:</strong> Para pedagang Muslim yang menetap menikah dengan perempuan pribumi, putri bangsawan (adipati), hingga anggota keluarga kerajaan.</li>
+                        <li><strong>Pendidikan:</strong> Para ulama, mubalig, dan guru agama mendirikan <strong>pondok pesantren</strong> untuk mendidik santri dari berbagai daerah.</li>
+                        <li><strong>Tasawuf:</strong> Ajaran mistisisme Islam yang mudah berkembang karena disesuaikan dengan pola pikir masyarakat setempat yang masih berorientasi pada mistisisme Hindu-Buddha. Kata <strong>tasawuf</strong> berasal dari kata <strong>Sufi</strong> yang artinya <strong>bulu domba</strong>.</li>
+                        <li><strong>Dakwah:</strong> Penyebaran agama secara aktif di masyarakat, salah satunya dipelopori secara terstruktur oleh <strong>Walisongo</strong> di Pulau Jawa.</li>
+                        <li><strong>Kesenian:</strong> Memanfaatkan media pertunjukan, sastra, dan musik tradisional yang diubah isinya dengan nilai keislaman.</li>
+                    </ol>
+
+                    <div class="info-box">
+                        ❌ <strong>Peperangan BUKAN</strong> saluran Islamisasi di Indonesia. Islam disebarkan secara damai.
+                    </div>
+
+                    <h4>🔹 Faktor Pendorong Islam Mudah Diterima di Nusantara</h4>
+                    <ul>
+                        <li>Syarat masuk Islam sangat mudah (cukup mengucapkan <strong>kalimat Syahadat</strong>)</li>
+                        <li>Upacara-upacara keagamaan dalam Islam sifatnya <strong>sederhana</strong></li>
+                        <li>Agama Islam <strong>tidak mengenal pembagian kasta</strong> atau penggolongan masyarakat</li>
+                        <li>Penyebaran dilakukan secara <strong>damai</strong> melalui pendekatan budaya dan <strong>toleransi tinggi</strong>, bukan dengan paksaan atau kekerasan militer</li>
+                    </ul>
+
+                    <h4>🔹 Pengaruh Islam dalam Berbagai Bidang</h4>
+                    <ul>
+                        <li><strong>Seni Ukir:</strong> Berupa <strong>kaligrafi</strong> (karena Islam melarang penggambaran makhluk hidup secara nyata)</li>
+                        <li><strong>Sastra:</strong> Banyak berkembang di <strong>Sumatera</strong> (bentuk: Hikayat, Babad, Suluk, Syair)</li>
+                        <li><strong>Seni Pertunjukan:</strong> <strong>Debus</strong> (pertunjukan kekebalan tubuh yang diawali pembacaan ayat Al-Qur'an)</li>
+                        <li><strong>Arsitektur:</strong> Masjid-masjid tua memiliki atap tumpang/berundak (mirip Meru Hindu)</li>
+                    </ul>
+
+                    <h4>🔹 Karya Sastra Islam</h4>
+                    <ul>
+                        <li><strong>Hikayat:</strong> Cerita/dongeng berpangkal dari peristiwa atau tokoh sejarah, penuh keajaiban</li>
+                        <li><strong>Babad:</strong> Cerita sejarah yang ditulis pujangga istana</li>
+                        <li><strong>Suluk:</strong> Kitab tasawuf/mistisisme. Contoh: <strong>Suluk Malang Sumirang</strong> (berisi penghormatan terhadap orang yang mencapai kesempurnaan)</li>
+                        <li><strong>Syair:</strong> Puisi lama. Contoh: Karya <strong>Hamzah Fansuri</strong> dari Aceh</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section B -->
+            <div class="materi-section">
+                <div class="materi-header" onclick="toggleMateri(this)">
+                    <h3>B. Peranan Walisongo dalam Dakwah Islam di Jawa</h3>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="materi-body">
+                    <div class="info-box">
+                        🌟 <strong>Walisongo</strong> = sembilan tokoh ulama yang menjadi pilar utama Islamisasi di Pulau Jawa.
+                    </div>
+
+                    <h5>1. Sunan Gresik (Maulana Malik Ibrahim)</h5>
+                    <ul>
+                        <li><strong>Asal:</strong> Samarkand, Asia Tengah</li>
+                        <li><strong>Kedatangan:</strong> 1404 M (awal abad ke-14), dianggap <strong>wali pertama</strong> yang menyebarkan Islam di Jawa</li>
+                        <li><strong>Metode Dakwah:</strong> Mengajarkan cara <strong>bercocok tanam</strong>, merangkul rakyat kebanyakan, mengembangkan perdagangan dan pengelolaan beras</li>
+                    </ul>
+
+                    <h5>2. Sunan Ampel (Raden Rahmat)</h5>
+                    <ul>
+                        <li><strong>Asal:</strong> Campa (putra Ibrahim Zainuddin Al-Akbar dan putri Champa, Dewi Condro Wulan)</li>
+                        <li><strong>Wilayah Dakwah:</strong> Surabaya, Jawa Timur</li>
+                        <li><strong>Metode Dakwah:</strong>
+                            <ul>
+                                <li>Mendirikan <strong>Pondok Pesantren Ampel Denta</strong> di Surabaya</li>
+                                <li>Memprakarsai pembangunan <strong>Masjid Agung Demak</strong></li>
+                                <li>Falsafah <strong>"Moh Limo"</strong> (Lima Larangan): Moh Main, Moh Ngombe, Moh Maling, Moh Madat, Moh Madon</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h5>3. Sunan Bonang (Raden Maulana Makdum Ibrahim)</h5>
+                    <ul>
+                        <li><strong>Asal:</strong> Putra Sunan Ampel, dari <strong>Adipati Tuban</strong></li>
+                        <li><strong>Wilayah Dakwah:</strong> Tuban dan Rembang, Jawa Timur</li>
+                        <li><strong>Metode Dakwah:</strong> Menggunakan media <strong>kesenian musik tradisional</strong>, menggubah tembang <strong>"Tamba Ati"</strong> dan Durma</li>
+                    </ul>
+
+                    <h5>4. Sunan Kalijaga (Raden Said / Raden Syahid)</h5>
+                    <ul>
+                        <li><strong>Asal:</strong> Putra Adipati Tuban (<strong>Tumenggung Wilatikta</strong>)</li>
+                        <li><strong>Wilayah Dakwah:</strong> Demak, Cirebon, hingga pedalaman Jawa</li>
+                        <li><strong>Metode Dakwah:</strong>
+                            <ul>
+                                <li>Menggunakan <strong>Wayang Kulit</strong> sebagai media dakwah utama</li>
+                                <li>Menggubah tembang <strong>"Ilir-ilir"</strong></li>
+                                <li>Menyisipkan nilai tauhid (Jimat Kalimasada = Kalimat Syahadat)</li>
+                                <li>Mengajarkan Tasawuf</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h5>5. Sunan Drajat (Raden Kosim)</h5>
+                    <ul>
+                        <li><strong>Asal:</strong> Putra Sunan Ampel, saudara Sunan Bonang</li>
+                        <li><strong>Wilayah Dakwah:</strong> Paciran, Lamongan</li>
+                        <li><strong>Metode Dakwah:</strong> Menekankan <strong>kedermawanan, kerja keras</strong>, dan peningkatan kemakmuran masyarakat (peduli kaum miskin dan duafa)</li>
+                    </ul>
+
+                    <h5>6. Sunan Giri (Raden Paku / Muhammad Ainul Yakin)</h5>
+                    <ul>
+                        <li><strong>Asal:</strong> Blambangan, Banyuwangi (murid Sunan Ampel)</li>
+                        <li><strong>Wilayah Dakwah:</strong> Giri, Gresik, hingga <strong>Indonesia Timur</strong> (Maluku)</li>
+                        <li><strong>Metode Dakwah:</strong> Mendirikan pemerintahan mandiri di <strong>Giri Kedaton</strong>, jalur perdagangan transito dan pendidikan</li>
+                    </ul>
+
+                    <h5>7. Sunan Kudus (Raden Ja'far Shadiq)</h5>
+                    <ul>
+                        <li><strong>Wilayah Dakwah:</strong> Kudus, Jawa Tengah</li>
+                        <li><strong>Metode Dakwah:</strong>
+                            <ul>
+                                <li>Pendekatan <strong>toleransi budaya</strong> tinggi (melarang menyembelih sapi saat Iduladha untuk menghormati Hindu)</li>
+                                <li>Membangun <strong>Menara Kudus</strong> berbentuk seperti candi</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h5>8. Sunan Muria (Raden Umar Said)</h5>
+                    <ul>
+                        <li><strong>Asal:</strong> Putra Sunan Kalijaga</li>
+                        <li><strong>Wilayah Dakwah:</strong> Lereng Gunung Muria, Kudus (daerah pelosok/pedesaan)</li>
+                        <li><strong>Metode Dakwah:</strong> Kursus keterampilan bagi nelayan dan rakyat jelata</li>
+                    </ul>
+
+                    <h5>9. Sunan Gunung Jati (Syarif Hidayatullah)</h5>
+                    <ul>
+                        <li><strong>Wilayah Dakwah:</strong> Cirebon, Banten, dan Sunda Kelapa</li>
+                        <li><strong>Metode Dakwah:</strong> Memadukan jalur <strong>dakwah keluarga, kesenian, dan politik formal</strong>. Menjadi pemimpin pemerintahan sekaligus panglima perang Demak</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        🎭 <strong>Wali yang aktif berdakwah melalui kesenian:</strong> Sunan Giri, Sunan Bonang, dan Sunan Kalijaga
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section C -->
+            <div class="materi-section">
+                <div class="materi-header" onclick="toggleMateri(this)">
+                    <h3>C. Kerajaan-Kerajaan Islam di Nusantara</h3>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="materi-body">
+                    <h4>1. Kesultanan Samudra Pasai</h4>
+                    <ul>
+                        <li><strong>Status:</strong> Kerajaan <strong>PERTAMA</strong> di Nusantara yang resmi bercorak Islam</li>
+                        <li><strong>Lokasi:</strong> Pantai utara Pulau Sumatra (Lhokseumawe, Aceh)</li>
+                        <li><strong>Pendiri:</strong> <strong>Meurah Silu</strong> bergelar <strong>Sultan Malik al-Saleh</strong> (±1267)</li>
+                        <li><strong>Corak:</strong> <strong>Maritim</strong> (kerajaan pelabuhan)</li>
+                        <li><strong>Puncak Kejayaan:</strong> Masa pemerintahan Mahmud Malik az-Zahir (1326–1345)</li>
+                        <li><strong>Julukan:</strong> <strong>"Serambi Mekkah"</strong> karena kehidupan diatur menggunakan <strong>Hukum Islam</strong> sebagaimana di Arab</li>
+                        <li><strong>Bukti keberadaan:</strong> Kitab <strong>Idharatul Haq fi Mamlakatil Ferlah wal Fasi</strong> (untuk Kerajaan Perlak sebagai kerajaan Islam tertua)</li>
+                        <li><strong>Keruntuhan:</strong> Konflik internal, diserang Majapahit, ditaklukkan Portugis (1521), dianeksasi Aceh (1524)</li>
+                    </ul>
+
+                    <h4>2. Kesultanan Aceh (1507–1903)</h4>
+                    <ul>
+                        <li><strong>Lokasi:</strong> Ujung utara Pulau Sumatra</li>
+                        <li><strong>Pendiri:</strong> <strong>Sultan Ali Mughayat Syah</strong> (1496 M)</li>
+                        <li><strong>Puncak Kejayaan:</strong> Masa <strong>Sultan Iskandar Muda</strong> (1607–1636)</li>
+                        <li><strong>Kekuatan:</strong> Maritim raksasa <strong>anti-monopoli Portugis</strong></li>
+                        <li><strong>Bahasa Kesusastraan:</strong> <strong>Bahasa Melayu</strong></li>
+                        <li><strong>Pujangga terkenal:</strong> <strong>Hamzah Fansuri</strong> (karya berbentuk <strong>syair</strong>)</li>
+                        <li><strong>Komoditas dagang:</strong> Lada, emas, perak, sutra, dll. (<strong>Kecuali beras</strong> — bukan komoditas utama Aceh)</li>
+                        <li><strong>Kemunduran:</strong> Sepeninggal Sultan Iskandar Tsani, konflik suksesi, tekanan VOC</li>
+                    </ul>
+
+                    <h4>3. Kesultanan Demak (1500–1568)</h4>
+                    <ul>
+                        <li><strong>Status:</strong> Kerajaan Islam <strong>PERTAMA di Pulau Jawa</strong></li>
+                        <li><strong>Pendiri:</strong> <strong>Raden Patah</strong> (didukung penuh Walisongo)</li>
+                        <li><strong>Hubungan dengan Majapahit:</strong> Raden Patah adalah <strong>putra Raja Majapahit Terakhir</strong></li>
+                        <li><strong>Perekonomian:</strong> Berfokus pada <strong>maritim perdagangan transito</strong> dan <strong>pertanian beras</strong></li>
+                        <li><strong>Raja-raja penting:</strong>
+                            <ul>
+                                <li><strong>Raden Patah:</strong> Pernah mengirim pasukan menyerang Malaka untuk <strong>mengusir Portugis</strong></li>
+                                <li><strong>Adipati Unus (Pati Unus):</strong> Dijuluki "Pangeran Sabrang Lor", ikut berperang melawan Portugis di Malaka</li>
+                                <li><strong>Sultan Trenggono:</strong> Membawa Demak ke puncak kejayaan</li>
+                            </ul>
+                        </li>
+                        <li><strong>Peninggalan:</strong> Masjid Demak dengan tiang <strong>Soko Tatal</strong> (pecahan kayu yang dibangun Sunan Kalijaga)</li>
+                        <li><strong>Akhir:</strong> Konflik Arya Penangsang, Jaka Tingkir memindahkan ibu kota ke <strong>Pajang</strong> (1568)</li>
+                    </ul>
+
+                    <h4>4. Kesultanan Pajang</h4>
+                    <ul>
+                        <li><strong>Pendiri:</strong> <strong>Hadiwijaya</strong> (Jaka Tingkir)</li>
+                        <li><strong>Status:</strong> Kerajaan bercorak Islam yang didirikan setelah Demak</li>
+                    </ul>
+
+                    <h4>5. Kesultanan Mataram Islam (1586–1755)</h4>
+                    <ul>
+                        <li><strong>Pendiri:</strong> <strong>Sutawijaya</strong> bergelar <strong>Panembahan Senapati Ing Alaga Sayidin Panatagama</strong></li>
+                        <li><strong>Puncak Kejayaan:</strong> Masa <strong>Sultan Agung</strong> (1613–1645)</li>
+                        <li><strong>Corak:</strong> <strong>Agraris</strong> (komoditas: beras, gula, kapas)</li>
+                        <li><strong>Kebudayaan:</strong> <strong>Aksara Jawa, Kalender Jawa, dan Tradisi Sekaten</strong></li>
+                        <li><strong>Kalender Jawa:</strong> Diciptakan Sultan Agung, perpaduan Tahun Saka (Hindu) dan Tahun Hijriah (Islam)</li>
+                        <li><strong>Penyerangan ke Batavia:</strong> 1628 dan 1629 melawan VOC</li>
+                        <li><strong>Perpecahan:</strong>
+                            <ul>
+                                <li>Faktor utama: <strong>Perebutan takhta internal</strong> yang dimanfaatkan melalui <strong>politik adu domba VOC</strong></li>
+                                <li><strong>Perjanjian Giyanti (1755):</strong> Memecah Mataram menjadi <strong>Kasunanan Surakarta</strong> dan <strong>Kesultanan Ngayogyakarta</strong></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h4>6. Kesultanan Banten (1526–1813)</h4>
+                    <ul>
+                        <li><strong>Pendiri:</strong> Syarif Hidayatullah</li>
+                        <li><strong>Puncak Kejayaan:</strong> Masa <strong>Sultan Ageng Tirtayasa</strong> (1651–1682)</li>
+                        <li><strong>Kemunduran:</strong> Adu domba VOC. Sultan Haji (putranya) <strong>lebih memihak Belanda</strong> dan berkhianat. Sultan Ageng ditangkap 1683</li>
+                    </ul>
+
+                    <h4>7. Kesultanan Gowa-Tallo (Makassar)</h4>
+                    <ul>
+                        <li><strong>Lokasi:</strong> Sulawesi Selatan</li>
+                        <li><strong>Puncak Kejayaan:</strong> <strong>Sultan Hasanuddin</strong> ("Ayam Jantan dari Timur")</li>
+                        <li><strong>Hukum Laut:</strong> <strong>Ade Alloping-loping Bicaranna Pabbahie</strong> (hukum perdagangan internasional)</li>
+                        <li><strong>Keruntuhan:</strong> Kalah dalam Perang Makassar, <strong>Perjanjian Bongaya (1667)</strong> — Makassar mengakui kemenangan Belanda</li>
+                    </ul>
+
+                    <h4>8. Kesultanan Malaka</h4>
+                    <ul>
+                        <li><strong>Pendiri:</strong> Parameswara (diislamkan oleh <strong>Sidi Abdul Aziz</strong> menurut kronik Malaka)</li>
+                        <li><strong>Perluasan:</strong> Muhammad Iskandar Syah memperluas hingga Semenanjung Malaya melalui <strong>perkawinan politik</strong> dengan putri Samudra Pasai</li>
+                        <li><strong>Jatuh ke Portugis:</strong> Tahun <strong>1511</strong> dipimpin <strong>Alfonso de Albuquerque</strong></li>
+                    </ul>
+
+                    <h4>9. Kesultanan Ternate & Tidore (Maluku)</h4>
+                    <ul>
+                        <li><strong>Ternate:</strong> Memimpin persekutuan <strong>Uli Lima</strong>. Raja terkenal: <strong>Sultan Baabullah</strong> (mengusir Portugis)</li>
+                        <li><strong>Tidore:</strong> Memimpin persekutuan <strong>Uli Siwa</strong>. Raja terkenal: <strong>Sultan Nuku</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section D -->
+            <div class="materi-section">
+                <div class="materi-header" onclick="toggleMateri(this)">
+                    <h3>D. Akulturasi Budaya Islam dengan Nusantara</h3>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="materi-body">
+                    <h4>🔹 Definisi Akulturasi</h4>
+                    <p>Proses sosial bercampurnya unsur budaya asing (Islam) dengan budaya lokal (asli Nusantara, Hindu, Buddha) <strong>tanpa menghilangkan kepribadian lokal</strong>.</p>
+                    
+                    <div class="info-box">
+                        💡 <strong>Karakter:</strong> Inklusif, damai, adaptif, fleksibel. Sikap <strong>toleran terhadap budaya yang telah ada</strong> mempermudah proses masuk dan berkembangnya agama Islam.
+                    </div>
+
+                    <h4>🔹 Wujud Akulturasi</h4>
+
+                    <h5>1. Seni Bangunan (Arsitektur)</h5>
+                    <ul>
+                        <li><strong>Masjid Kuno:</strong> Atap tumpang/berundak (mirip Meru Hindu), tidak pakai kubah bulat, ada serambi dan kolam. Contoh: Masjid Agung Demak, Masjid Menara Kudus</li>
+                        <li><strong>Makam:</strong> Kompleks di atas bukit tinggi (konsep punden berundak), dilengkapi jirat, nisan, gapura berpola candi bentar</li>
+                    </ul>
+
+                    <h5>2. Seni Ukir/Pahat</h5>
+                    <p>Larangan Islam menggambarkan makhluk hidup disiasati dengan <strong>teknik stilir</strong> (sulur daun, bunga, geometris) → menghasilkan <strong>kaligrafi</strong>.</p>
+
+                    <h5>3. Sistem Penanggalan</h5>
+                    <p><strong>Kalender Jawa</strong> oleh Sultan Agung = perpaduan <strong>Tahun Saka</strong> (matahari/Hindu) + <strong>Tahun Hijriah</strong> (bulan/Islam).</p>
+
+                    <h5>4. Perayaan Tradisi</h5>
+                    <ul>
+                        <li><strong>Sekaten:</strong> Upacara menyambut Maulid Nabi di keraton dengan gamelan pusaka</li>
+                        <li><strong>Grebeg Maulud:</strong> Perpaduan kebudayaan <strong>asli Indonesia, Hindu, dan Buddha</strong></li>
+                        <li><strong>Tahlilan/Selamatan:</strong> Modifikasi upacara kumpul komunal pra-Islam dengan pembacaan zikir, tahlil, doa</li>
+                    </ul>
+
+                    <h5>5. Seni Pertunjukan</h5>
+                    <ul>
+                        <li><strong>Wayang Kulit:</strong> Dimodifikasi Sunan Kalijaga, pakem Hindu dipertahankan tapi disisipi nilai tauhid</li>
+                        <li><strong>Debus:</strong> Seni pertunjukan kekebalan tubuh, diawali pembacaan ayat Al-Qur'an</li>
+                    </ul>
+
+                    <h5>6. Aksara</h5>
+                    <p><strong>Aksara Pegon:</strong> Modifikasi huruf Arab-Gundul tanpa harakat untuk menuliskan bahasa Melayu, Sunda, atau Jawa.</p>
+
+                    <h4>🔹 Sistem Feodal Kerajaan Islam</h4>
+                    <p>Struktur sosial-politik di mana <strong>raja dan bangsawan memegang kendali atas tanah dan rakyat</strong>.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SOAL TAB -->
+        <div class="tab-content" id="tab-soal">
+            <div class="score-summary" id="score-summary">
+                <div class="score-label">Skor Kamu</div>
+                <div class="score-number" id="score-display">0/0</div>
+                <div class="score-details">
+                    <div class="score-detail correct-detail">
+                        <div class="num" id="correct-count">0</div>
+                        <div class="label">Benar</div>
+                    </div>
+                    <div class="score-detail wrong-detail">
+                        <div class="num" id="wrong-count">0</div>
+                        <div class="label">Salah</div>
+                    </div>
+                    <div class="score-detail">
+                        <div class="num" id="remaining-count">0</div>
+                        <div class="label">Belum Dijawab</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="batch-selector">
+                <button class="batch-btn active" data-batch="all" onclick="switchBatch('all')">Semua (72 Soal)</button>
+                <button class="batch-btn" data-batch="1" onclick="switchBatch('1')">Paket 1 (1-15)</button>
+                <button class="batch-btn" data-batch="2" onclick="switchBatch('2')">Paket 2 (1-10)</button>
+                <button class="batch-btn" data-batch="3" onclick="switchBatch('3')">Paket 3 (1-47)</button>
+            </div>
+
+            <div class="question-grid">
+                <h4>📋 Navigasi Soal</h4>
+                <div class="grid-numbers" id="question-grid"></div>
+                <div class="grid-legend">
+                    <div class="legend-item"><div class="legend-dot current-dot"></div> Sekarang</div>
+                    <div class="legend-item"><div class="legend-dot correct"></div> Benar</div>
+                    <div class="legend-item"><div class="legend-dot wrong"></div> Salah</div>
+                    <div class="legend-item"><div class="legend-dot unanswered"></div> Belum</div>
+                </div>
+            </div>
+
+            <div class="soal-container" id="soal-container">
+                <div class="soal-progress">
+                    <span class="progress-text" id="progress-text">Soal 1/72</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="soal-number" id="soal-number">Soal 1</div>
+                <div class="soal-question" id="soal-question"></div>
+                <ul class="soal-options" id="soal-options"></ul>
+                <div class="feedback" id="feedback"></div>
+
+                <div class="soal-nav">
+                    <button class="nav-btn prev" id="btn-prev" onclick="prevQuestion()">← Sebelumnya</button>
+                    <button class="nav-btn next" id="btn-next" onclick="nextQuestion()">Selanjutnya →</button>
+                </div>
+            </div>
+
+            <button class="reset-btn" onclick="resetProgress()">🗑️ Reset Semua Jawaban</button>
+        </div>
+    </main>
+
+    <script>
+        // ============ DATA SOAL ============
+        const allQuestions = [
+            // PAKET 1 (1-15)
+            { batch: 1, num: 1, question: "Hal-hal berikut ini yang bukan merupakan faktor pendukung munculnya Samudra Pasai menjadi Kerajaan Islam pertama di Indonesia adalah ....", options: ["Lokasi kerajaan yang strategis", "Dibukanya pelabuhan Pasai yang banyak dikunjungi oleh pedagang Islam", "Keramahan penduduk dan penguasa Kerajaan Pasai", "Adanya hubungan keluarga dengan penguasa Gujarat", "Penyebaran agama Islam dilakukan dengan damai"], correct: 3, explanation: "Yang BUKAN faktor pendukung adalah adanya hubungan keluarga dengan penguasa Gujarat. Faktor utama Samudra Pasai menjadi kerajaan Islam pertama adalah lokasi strategis, pelabuhan ramai, keramahan penduduk, dan penyebaran Islam secara damai." },
+            { batch: 1, num: 2, question: "Pada masa pemerintahan Raden Patah pernah mengirim pasukan untuk menyerang Malaka. Tujuan penyerangan ini adalah untuk ....", options: ["Melaksanakan politik ekspansi Raden Patah", "Solidaritas antarkerajaan Islam", "Melaksanakan penyebaran agama Islam", "Mengislamkan Kerajaan Malaka", "Untuk mengusir Portugis dari Malaka"], correct: 4, explanation: "Tujuan utama penyerangan Demak ke Malaka adalah untuk mengusir Portugis yang telah menguasai Malaka sejak 1511. Portugis mengancam perdagangan Muslim di Selat Malaka." },
+            { batch: 1, num: 3, question: "Berikut ini merupakan komoditas dagang Kerajaan Aceh, kecuali ....", options: ["Timah", "Perak", "Sutra", "Emas", "Beras"], correct: 4, explanation: "Beras BUKAN komoditas dagang utama Kerajaan Aceh. Komoditas utama Aceh meliputi lada, timah, perak, emas, sutra, dan rempah-rempah lainnya. Aceh lebih berfokus pada perdagangan maritim." },
+            { batch: 1, num: 4, question: "Panembahan Senapati Ing Alaga Sayidin Panatagama adalah gelar yang dipakai oleh Raja Mataram Islam yang bernama ....", options: ["Sutawijaya", "Hadiwijaya", "Arya Penangsang", "Karebet", "Jaka Tingkir"], correct: 0, explanation: "Sutawijaya adalah pendiri Kesultanan Mataram Islam yang bergelar Panembahan Senapati Ing Alaga Sayidin Panatagama. Beliau adalah putra Ki Ageng Pemanahan." },
+            { batch: 1, num: 5, question: "Raja Demak yang ikut berperang dalam menyerang Portugis di Malaka adalah ....", options: ["Raden Patah", "Adipati Unus", "Sultan Trenggana", "Mas Jolang", "Sultan Agung"], correct: 1, explanation: "Adipati Unus (Pati Unus) dijuluki 'Pangeran Sabrang Lor' karena memimpin armada Demak menyerang Portugis di Malaka pada tahun 1513 dan 1521." },
+            { batch: 1, num: 6, question: "Kerajaan Aceh mengalami masa kejayaannya pada masa pemerintahan raja ....", options: ["Sultan Ali Mughayat Syah", "Sultan Salahudin", "Sultan Alauddin Riayat Syah al Kahar", "Sultan Iskandar Muda", "Sultan Iskandar Tsani"], correct: 3, explanation: "Kerajaan Aceh mencapai puncak kejayaan pada masa Sultan Iskandar Muda (1607-1636). Wilayah kekuasaannya meluas dari Deli hingga Semenanjung Malaya, menjadi kekuatan maritim raksasa anti-Portugis." },
+            { batch: 1, num: 7, question: "Kerajaan Samudra Pasai merupakan kerajaan yang bercorak ....", options: ["Agraris", "Hindu", "Maritim", "Monarki", "Buddha"], correct: 2, explanation: "Samudra Pasai adalah kerajaan bercorak MARITIM karena mengandalkan pajak pelabuhan dan perdagangan lada serta komoditas selat. Lokasinya di pantai utara Sumatra menjadikannya pusat transit perdagangan internasional." },
+            { batch: 1, num: 8, question: "Hasil kesusastraan dari Kerajaan Aceh ditulis dengan bahasa ....", options: ["Arab", "Sanskerta", "Indonesia", "Melayu", "Sunda"], correct: 3, explanation: "Karya sastra dari Kerajaan Aceh ditulis dalam bahasa Melayu. Bahasa Melayu menjadi lingua franca (bahasa pengantar) perdagangan dan intelektual di Asia Tenggara pada masa itu." },
+            { batch: 1, num: 9, question: "Perjanjian yang memecah Kerajaan Mataram menjadi Kesultanan Ngayogyakarta dan Kasunanan Surakarta adalah ....", options: ["Bongoya", "Giyanti", "Linggajati", "Renville", "Roem-Roen"], correct: 1, explanation: "Perjanjian Giyanti (13 Februari 1755) membagi Mataram menjadi dua: Kasunanan Surakarta (Pakubuwana III) dan Kesultanan Ngayogyakarta (Mangkubumi/Hamengkubuwana I)." },
+            { batch: 1, num: 10, question: "Pada masa Kerajaan Aceh hidup seorang pujangga yang bernama Hamzah Fansuri, karyanya ditulis dalam bahasa Arab dan berbentuk ....", options: ["Puisi", "Prosa", "Gurindam", "Syair", "Cerpen"], correct: 3, explanation: "Hamzah Fansuri adalah pujangga besar Aceh yang menulis karya-karya tasawuf dalam bentuk SYAIR. Karyanya yang terkenal antara lain Syair Perahu, Syair Dagang, dan Syair Si Burung Pingai." },
+            { batch: 1, num: 11, question: "Mengapa Kerajaan Demak sering dikaitkan erat dengan Kerajaan Majapahit dalam sejarah perkembangannya?", options: ["Karena Demak merupakan pusat perdagangan pengganti pelabuhan Majapahit", "Karena Raden Patah pendiri Demak adalah putra dari Raja Majapahit Terakhir", "Karena seluruh wilayah kekuasaan Demak dibeli dari Kerajaan Majapahit", "Karena struktur arsitektur Masjid Agung Demak meniru candi-candi Majapahit", "Karena Demak memenangi perang terbuka melawan pasukan utama Majapahit"], correct: 1, explanation: "Raden Patah, pendiri Demak, adalah putra dari Raja Majapahit Terakhir (Brawijaya V) dengan putri Campa. Hubungan darah inilah yang membuat Demak sering dikaitkan erat dengan Majapahit." },
+            { batch: 1, num: 12, question: "Bagaimana kondisi perekonomian Kerajaan Demak yang paling utama selama masa kejayaannya?", options: ["Sepenuhnya bergantung pada sektor pertambangan emas dan perak", "Berfokus pada sektor maritim perdagangan transito dan pertanian beras", "Berpusat pada industri pembuatan kapal perang terbesar di Asia Tenggara", "Mengandalkan hasil penangkapan ikan dan budidaya mutiara laut", "Menjadi produsen utama rempah-rempah pala dari wilayah pedalaman"], correct: 1, explanation: "Demak memadukan fungsi kerajaan AGRARIS (penghasil beras utama) dan MARITIM (pemegang kendali pelabuhan utara Jawa). Perdagangan transito dan pertanian beras menjadi tulang punggung ekonomi." },
+            { batch: 1, num: 13, question: "Apa faktor utama yang menyebabkan Kerajaan Mataram Islam akhirnya terpecah menjadi dua wilayah kekuasaan?", options: ["Serangan militer mendadak dari pasukan Kerajaan VOC Belanda", "Perebutan takhta internal yang dimanfaatkan melalui politik adu domba VOC", "Bencana alam meletusnya Gunung Merapi yang membelah wilayah kerajaan", "Kesepakatan para wali untuk membagi wilayah secara adil sejak awal berdiri", "Desakan ekonomi akibat hilangnya pelabuhan dagang utama di pantai utara"], correct: 1, explanation: "Faktor utama perpecahan Mataram adalah perebutan takhta INTERNAL yang dimanfaatkan VOC melalui politik DEVIDE ET IMPERA (adu domba). Hasilnya adalah Perjanjian Giyanti (1755)." },
+            { batch: 1, num: 14, question: "Berikut ini yang merupakan hasil produk kebudayaan dan tradisi dari Kerajaan Mataram Islam adalah ....", options: ["Kitab Sutasoma dan Candi Prambanan", "Aksara Jawa, Kalender Jawa, dan Tradisi Sekaten", "Hikayat Raja-Raja Pasai dan Tari Seudati", "Kitab Sanghyang Siksakanda ng Karesian", "Upacara Larung Sesaji dan Hikayat Hang Tuah"], correct: 1, explanation: "Mataram Islam menghasilkan Aksara Jawa, Kalender Jawa (ciptaan Sultan Agung, perpaduan Saka-Hijriah), dan Tradisi Sekaten (upacara menyambut Maulid Nabi)." },
+            { batch: 1, num: 15, question: "Apa yang dimaksud dengan penerapan sistem feodal yang berjalan pada masa kerajaan-kerajaan Islam di Nusantara?", options: ["Sistem pemerintahan di mana rakyat memiliki hak penuh atas kepemilikan tanah", "Struktur sosial-politik di mana raja dan bangsawan memegang kendali atas tanah dan rakyat", "Sistem perdagangan bebas tanpa adanya campur tangan dan pajak dari pihak penguasa", "Bentuk pemilihan pemimpin kerajaan berdasarkan suara terbanyak dari kepala suku", "Kebijakan militer yang mewajibkan seluruh rakyat menjadi pasukan barisan depan"], correct: 1, explanation: "Sistem feodal pada kerajaan Islam Nusantara adalah struktur sosial-politik di mana raja dan bangsawan (priyayi) memegang kendali atas tanah dan rakyat. Rakyat jelata (kawulo) bekerja untuk bangsawan." },
+
+            // PAKET 2 (1-10)
+            { batch: 2, num: 1, question: "Kerajaan Aceh mencapai puncak kejayaan pada masa pemerintahan?", options: ["Sultan Iskandar Muda", "Sultan Iskandar Thani", "Sultan Zainal Abidin"], correct: 0, explanation: "Kerajaan Aceh mencapai puncak kejayaan pada masa Sultan Iskandar Muda (1607-1636). Wilayah kekuasaannya meluas dari Deli hingga Semenanjung Malaya." },
+            { batch: 2, num: 2, question: "Kerajaan Demak yang merupakan kerajaan Islam pertama di Jawa didirikan oleh?", options: ["Jaka Tingkir", "Raden Patah", "Sutawijaya"], correct: 1, explanation: "Kerajaan Demak didirikan oleh Raden Patah pada tahun 1500, didukung penuh oleh para ulama Walisongo. Demak merupakan kerajaan Islam PERTAMA di Pulau Jawa." },
+            { batch: 2, num: 3, question: "Dibawah ini yang bukan merupakan saluran Islamisasi adalah", options: ["Perdagangan", "Perkawinan", "Peperangan"], correct: 2, explanation: "PEPERANGAN BUKAN saluran Islamisasi di Indonesia. Saluran-saluran Islamisasi meliputi: perdagangan, perkawinan, pendidikan (pesantren), tasawuf, dakwah, dan kesenian. Islam masuk secara damai." },
+            { batch: 2, num: 4, question: "Bukti bahwa Islam masuk ke Indonesia berasal dari Persia adalah", options: ["Makam Sultan Malik al-Saleh", "Peringatan 10 Muharram atau Asyura", "Adanya perkampungan Arab di Indonesia"], correct: 1, explanation: "Bukti Teori Persia: adanya tradisi upacara Tabot (Bengkulu) dan Tabuik (Sumatra Barat) yang mirip tradisi 10 Muharram/Asyura di Persia. Tokoh pendukung: Hoesen Djajadiningrat." },
+            { batch: 2, num: 5, question: "Kerajaan Samudra Pasai didirikan oleh?", options: ["Sultan Malik al Saleh", "Sultan Iskandar Muda", "Sultan Iskandar Thani"], correct: 0, explanation: "Samudra Pasai didirikan oleh Meurah Silu yang kemudian bergelar Sultan Malik al-Saleh sekitar tahun 1267. Beliau adalah raja pertama sekaligus pendiri kerajaan Islam pertama di Nusantara." },
+            { batch: 2, num: 6, question: "Wayang kulit digunakan oleh wali untuk menyebarkan Islam dilakukan oleh", options: ["Sunan Ampel", "Sunan Kalijaga", "Sunan Bonang"], correct: 1, explanation: "Sunan Kalijaga (Raden Said) sangat mahir memanfaatkan wayang kulit sebagai media dakwah. Beliau mengubah cerita Hindu (Mahabharata & Ramayana) dengan menyisipkan nilai tauhid Islam." },
+            { batch: 2, num: 7, question: "Kerajaan Islam pertama di Pulau Jawa adalah", options: ["Kerajaan Mataram", "Kerajaan Banten", "Kerajaan Demak"], correct: 2, explanation: "Kerajaan Demak (didirikan 1500) adalah kerajaan Islam PERTAMA di Pulau Jawa. Didirikan oleh Raden Patah dengan dukungan Walisongo." },
+            { batch: 2, num: 8, question: "Pada abad ke-7 M sudah ada pemukiman orang Arab di Barus menurut catatan?", options: ["Marcopolo", "Dinasti Tang", "Tome Pires"], correct: 1, explanation: "Catatan Dinasti Tang (Cina) menyebutkan adanya permukiman Islam pada tahun 674 M di Baros, pantai barat Sumatra. Ini menjadi bukti pendukung Teori Mekkah." },
+            { batch: 2, num: 9, question: "Kerajaan bercorak Islam yang didirikan oleh Hadiwijaya adalah kerajaan?", options: ["Demak", "Mataram", "Pajang"], correct: 2, explanation: "Hadiwijaya (Jaka Tingkir) mendirikan Kerajaan Pajang pada tahun 1568 setelah berhasil meredam konflik Arya Penangsang dan memindahkan ibu kota dari Demak ke pedalaman Pajang." },
+            { batch: 2, num: 10, question: "Makassar harus mengakui kemenangan Belanda melalui perjanjian yang ditandatangani tahun 1667 yaitu perjanjian?", options: ["Bongaya", "Sao Paulo", "Giyanti"], correct: 0, explanation: "Perjanjian Bongaya (18 November 1667) ditandatangani setelah Perang Makassar. Sultan Hasanuddin dipaksa mengakui kemenangan VOC-Belanda akibat pengkhianatan Arung Palakka (Bone)." },
+
+            // PAKET 3 (1-47)
+            { batch: 3, num: 1, question: "Agama Islam masuk ke Indonesia, dengan beberapa teori, diantaranya teori Persia. Pendukung Teori Persia adalah....", options: ["Van Leur", "Hoesen Djajadiningrat", "T.W. Arnold", "Hamka", "Snouck Hurgronje"], correct: 1, explanation: "Tokoh pendukung Teori Persia adalah Hoesen Djajadiningrat. Bukti: tradisi upacara Tabot/Tabuik mirip 10 Muharram (Asyura) di Persia." },
+            { batch: 3, num: 2, question: "Ada 4 Teori masuknya Agama Islam. Berikut ini yang bukan teori masuknya Islam ke Indonesia adalah....", options: ["Cina", "Mekah", "Gujarat", "Persia", "Ksatria"], correct: 4, explanation: "Teori Ksatria BUKAN teori masuknya Islam, melainkan teori masuknya HINDU-BUDDHA ke Indonesia (bahwa agama Hindu dibawa oleh kaum ksatria/perwira dari India)." },
+            { batch: 3, num: 3, question: "Proses Islamisasi bidang Pendidikan di Indonesia dilakukan melalui....", options: ["Pertunjukan wayang", "Pertunjukan tarian", "Pertunjukan gamelan", "Pengajian", "Pondok pesantren"], correct: 4, explanation: "Islamisasi bidang pendidikan dilakukan melalui pondok pesantren. Para ulama mendirikan pesantren untuk mendidik santri dari berbagai daerah, yang kemudian pulang dan menyebarkan Islam di daerah masing-masing." },
+            { batch: 3, num: 4, question: "Pengaruh agama Islam dalam Masyarakat dikenal juga, Kata tasawuf berasal dari kata....", options: ["Mekah", "Arab", "Mesir", "Sufi", "Iran"], correct: 3, explanation: "Kata 'tasawuf' berasal dari kata 'Sufi'. Tasawuf adalah ajaran mistisisme Islam yang mudah berkembang karena disesuaikan dengan pola pikir masyarakat Nusantara yang masih berorientasi mistisisme Hindu-Buddha." },
+            { batch: 3, num: 5, question: "Kata Sufi memiliki arti....", options: ["Bulu unta", "Bulu domba", "Bulu kucing", "Bulu ayam", "Bulu kambing"], correct: 1, explanation: "Kata 'Sufi' memiliki arti 'bulu domba'. Istilah ini merujuk pada pakaian kasar dari bulu domba yang dikenakan oleh para pertapa Muslim sebagai simbol kesederhanaan dan kezuhudan." },
+            { batch: 3, num: 6, question: "Perhatikan pernyataan berikut!\n1) Raden Patah merupakan raja Islam pertama di Jawa yang merupakan keturunan Cina\n2) Masjid-masjid tua di berbagai tempat di pulau Jawa memiliki arsitektur Cina\n3) Gelar dari raja-raja Demak dituliskan dengan istilah Cina\nPernyataan diatas merupakan dasar teori ....", options: ["Mekah", "Cina", "Gujarat", "Persia", "Brahmana"], correct: 1, explanation: "Pernyataan tersebut merupakan dasar Teori CINA. Islam dibawa oleh imigran Muslim dari Cina ke Nusantara. Raden Patah memiliki keturunan Cina dan arsitektur masjid Jawa bergaya Cina." },
+            { batch: 3, num: 7, question: "Pada zaman Islam, pengaruh seni ukir berbentuk ....", options: ["Masjid", "Makam", "Kaligrafi", "Hikayat", "Babad"], correct: 2, explanation: "Pengaruh seni ukir pada zaman Islam berbentuk KALIGRAFI. Karena Islam melarang penggambaran makhluk hidup (manusia/hewan) secara visual nyata, seniman menyiasati dengan ukiran kaligrafi (tulisan Arab indah) dan pola sulur-suluran." },
+            { batch: 3, num: 8, question: "Cerita atau dongeng yang berpangkal dari peristiwa atau tokoh Sejarah adalah ....", options: ["Babad", "Hikayat", "Suluk", "Primbon", "Kali"], correct: 1, explanation: "HIKAYAT adalah cerita atau dongeng yang berpangkal dari peristiwa atau tokoh sejarah, penuh keajaiban dan hal-hal yang kadang tidak masuk akal. Contoh: Hikayat Amir Hamzah, Hikayat 1001 Malam." },
+            { batch: 3, num: 9, question: "Bukti pengaruh Islam pada bidang Kesusastraan pada zaman Islam banyak berkembang di....", options: ["Jawa", "Kalimantan", "Sumatera", "Maluku", "Sulawesi"], correct: 2, explanation: "Karya sastra Islam banyak berkembang di SUMATERA, terutama di Aceh dan Samudra Pasai. Tokoh terkenal: Hamzah Fansuri. Bentuk karya: syair, hikayat, suluk." },
+            { batch: 3, num: 10, question: "Teori Mekah berpendapat bahwa proses masuknya Islam ke Indonesia merupakan langsung dari Arab/Mekah yang berlangsung pada ....", options: ["Abad ke-10", "Abad ke-9", "Abad ke-8", "Abad ke-7", "Abad ke-13"], correct: 3, explanation: "Teori Mekah menyatakan Islam masuk langsung dari Arab/Mekah pada ABAD KE-7 M (sekitar tahun 674 M). Bukti: catatan Dinasti Tang tentang permukiman Islam di Baros, Sumatra." },
+            { batch: 3, num: 11, question: "Dasar Teori masuknya agama Islam dari Mekkah/Arab adalah....", options: ["Ditemukannya makam Fatimah di Leran", "Berdirinya pondok pesantren", "Berdirinya kerajaan Pasai yang menganut Mashab Syafii", "Terdapat jalur perdagangan dengan Arab", "Munculnya tokoh dari Arab bergelar Sunan"], correct: 2, explanation: "Dasar Teori Mekkah: berdirinya kerajaan Pasai yang menganut Mazhab SYAFII (mazhab yang dominan di Arab/Mekkah). Bukti lain: catatan Dinasti Tang, penggunaan gelar Al-Malik." },
+            { batch: 3, num: 12, question: "Masuknya agama Islam dari Gujarat/India menurut teori yang didukung oleh....", options: ["Van Leur", "Hamka", "Hang Tuah", "Snouck Hurgronje", "Abdul Rauf"], correct: 3, explanation: "Teori Gujarat didukung oleh SNOUCK HURGRONJE. Bukti: batu nisan Sultan Malik al-Saleh bercorak khas Gujarat (India)." },
+            { batch: 3, num: 13, question: "Salah satu bukti keberadaan Kerajaan Perlak sebagai Kerajaan Islam Tertua di Indonesia adalah....", options: ["Prasasti Kota Perlak", "Kitab Idharatul Haq fi Mamlakatil Ferlah wal Fasi", "Kitab Babad tanah Jawi", "Masjid Kota Perlak", "Hikayat-Hikayat Raja Perlak"], correct: 1, explanation: "Bukti keberadaan Kerajaan Perlak sebagai kerajaan Islam tertua adalah Kitab 'Idharatul Haq fi Mamlakatil Ferlah wal Fasi' yang menceritakan sejarah Kesultanan Perlak." },
+            { batch: 3, num: 14, question: "Faktor pendorong proses Islamisasi berjalan dengan baik di kalangan Masyarakat Indonesia adalah....", options: ["Islam terdapat penggolongan Masyarakat", "Pendekatan budaya yang dilakukan dalam penyebaran agama Islam", "Aliran sufisme yang melembaga", "Pembawanya adalah pedagang", "Dilakukan dengan Paksaan"], correct: 1, explanation: "Faktor utama Islamisasi berjalan baik adalah PENDEKATAN BUDAYA yang dilakukan dalam penyebaran Islam. Para penyebar menggunakan akulturasi budaya, toleransi, dan cara damai—bukan paksaan." },
+            { batch: 3, num: 15, question: "Kerajaan Samudera Pasai merupakan salah satu Kerajaan yang muncul pada awal perkembangan Islam. Kerajaan ini mendapatkan julukan Serambi Mekkah karena....", options: ["Samudera Pasai menjadi satu-satunya Kerajaan yang telah menjalin hubungan politik dengan penguasa Timur Tengah", "Samudera Pasai dan Arab merupakan Pelabuhan transit yang saling menghubungkan", "Samudera Pasai merupakan persinggahan pedagang Arab yang berlayar menuju Jawa", "Banyak pedagang Arab yang berdagang dan menetap di Samudera Pasai", "Kehidupan Samudera Pasai diatur menggunakan Hukum Islam sebagaimana di Arab"], correct: 4, explanation: "Samudera Pasai mendapat julukan 'Serambi Mekkah' karena kehidupan masyarakatnya diatur menggunakan HUKUM ISLAM sebagaimana di Arab/Mekkah. Ini menunjukkan kuatnya penerapan syariat Islam." },
+            { batch: 3, num: 16, question: "Akulturasi budaya yang diperingati Masyarakat adanya Grebeg Maulud Nabi Muhammad SAW merupakan perpaduan antara ....", options: ["Kebudayaan asli Hindu dan Islam", "Kebudayaan Islam dan Buddha", "Kebudayaan asli Indonesia, Hindu dan Buddha", "Kebudayaan Islam dan Kristen", "Kebudayaan Hindu dan Nasrani"], correct: 2, explanation: "Grebeg Maulud merupakan perpaduan kebudayaan ASLI INDONESIA, HINDU, dan BUDDHA dengan Islam. Upacara ini menggabungkan tradisi lokal (sesaji/gunungan), konsep Hindu (perayaan kelahiran), dan substansi Islam (Maulid Nabi)." },
+            { batch: 3, num: 17, question: "Pedagang-pedagang Arab, Gujarat, Cina, dan Persia, memegang peranan penting dalam perdagangan yang dimulai sejak abad ke-7 sampai ke-16 M, melakukan perdagangan di daerah pesisir dan akhirnya mendirikan perkampungan muslim yang diberi nama....", options: ["Pekojan", "Pekan", "Pasar", "Pakuwon", "Kota muslim"], correct: 0, explanation: "Perkampungan muslim yang didirikan para pedagang Muslim di pesisir disebut PEKOJAN. Kata ini berasal dari kata 'Kojo' yang merujuk pada pedagang-pedagang Muslim dari Gujarat/India." },
+            { batch: 3, num: 18, question: "Lahir di Samarkand di Asia Tengah, pada awal abad ke-14 dianggap sebagai wali pertama yang menyebarkan Islam di Pulau Jawa, ia mengajarkan cara bercocok tanam dan merangkul rakyat kebanyakan yaitu....", options: ["Sunan Ampel", "Sunan Gunung Jati", "Sunan Drajat", "Sunan Gresik", "Sunan Kudus"], correct: 3, explanation: "Sunan Gresik (Maulana Malik Ibrahim) lahir di Samarkand, Asia Tengah. Datang ke Jawa tahun 1404 M dan dianggap WALI PERTAMA yang menyebarkan Islam di Jawa. Beliau mengajarkan bercocok tanam dan merangkul rakyat kebanyakan." },
+            { batch: 3, num: 19, question: "Menurut riwayat ia adalah putra Ibrahim Zainuddin Al-Akbar dan seorang putri Champa yang bernama Dewi Condro Wulan binti Champa, yaitu Sunan Ampel nama aslinya adalah....", options: ["Rahmad As Sidiq", "Raden Rahmat", "Maulana Malik Ibrahim", "Jafar Sodiq", "Raden Umar Said"], correct: 1, explanation: "Sunan Ampel memiliki nama asli RADEN RAHMAT. Beliau lahir tahun 1401 M di Campa, putra Ibrahim Zainuddin Al-Akbar dan putri Champa bernama Dewi Condro Wulan." },
+            { batch: 3, num: 20, question: "Sunan Bonang dalam berdakwah melalui kesenian untuk menarik penduduk Jawa agar memeluk agama Islam. Lagu yang sangat disukai rakyat sampai sekarang merupakan gubahan dari Sunan Bonang adalah....", options: ["Mocopat", "Tamba Ati", "Pangkur", "Wijil", "Gambuh"], correct: 1, explanation: "Sunan Bonang menggubah tembang 'TAMBA ATI' (Obat Hati) yang berisi lima perkara untuk menenangkan hati: membaca Al-Qur'an, shalat, berpuasa, berdzikir, dan bersedekah. Tembang ini masih digemari hingga kini." },
+            { batch: 3, num: 21, question: "Ajaran agama Islam diajarkan dengan Tasawuf, yang banyak diajarkan dengan media ini adalah ajaran dari....", options: ["Sunan Bonang", "Sunan Giri", "Sunan Drajat", "Sunan Gunung Jati", "Sunan Kalijaga"], correct: 4, explanation: "Sunan Kalijaga banyak mengajarkan Islam melalui TASAWUF. Beliau menggunakan pendekatan mistis yang cocok dengan pola pikir masyarakat Jawa yang masih berorientasi pada mistisisme Hindu-Buddha." },
+            { batch: 3, num: 22, question: "Mengajarkan dengan menekankan pada kedermawanan, kerja keras dan berusaha meningkatkan kemakmuran masyarakatnya, ini adalah ajaran yang ditekankan oleh Wali Songo yaitu ....", options: ["Sunan Giri", "Sunan Kudus", "Sunan Drajat", "Sunan Muria", "Sunan Gresik"], correct: 2, explanation: "Sunan Drajat menekankan ajaran KEDEMAWANAN, KERJA KERAS, dan meningkatkan kemakmuran masyarakat. Beliau peduli terhadap kaum miskin dan duafa melalui pendekatan sosial langsung." },
+            { batch: 3, num: 23, question: "Sunan Giri adalah murid dari Sunan Ampel dan saudara seperguruan Sunan Bonang. Ia mendirikan pemerintahan mandiri di Giri dan Gresik sebagai pusat tempat berdakwah agama Islam, yaitu di wilayah....", options: ["Jawa dan Indonesia Timur", "Kalimantan dan Irian", "Jawa dan Sumatra", "Jawa dan Bali", "Kalimantan dan Jawa Timur"], correct: 0, explanation: "Sunan Giri berdakwah di Jawa dan INDONESIA TIMUR (Maluku dan sekitarnya). Pesantren Giri menjadi pusat kaderisasi mubalig yang mengirim dai ke berbagai wilayah timur Nusantara." },
+            { batch: 3, num: 24, question: "Diantara Wali Songo yang berdakwah dengan mendirikan pondok pesantren yang diberi nama Pondok pesantren Ampel Denta adalah ....", options: ["Sunan Kalijaga", "Sunan Ampel", "Sunan Gunung Jati", "Sunan Muria", "Sunan Giri"], correct: 1, explanation: "Sunan Ampel (Raden Rahmat) mendirikan Pondok Pesantren AMPEL DENTA di Surabaya. Pesantren ini menjadi pusat pendidikan Islam dan melahirkan banyak ulama besar termasuk Walisongo lainnya." },
+            { batch: 3, num: 25, question: "Sunan Bonang merupakan putra dari Adipati....", options: ["Cirebon", "Pajajaran", "Tuban", "Gresik", "Giri"], correct: 2, explanation: "Sunan Bonang (Raden Maulana Makdum Ibrahim) adalah putra dari Sunan Ampel dan Nyai Ageng Manila, putri dari ADIPATI TUBAN. Wilayah dakwahnya meliputi Tuban dan Rembang." },
+            { batch: 3, num: 26, question: "Peninggalan Sunan Kudus yang sangat dikagumi dan merupakan bangunan megah terdapat di Jawa Tengah adalah sebuah....", options: ["Masjid Demak", "Masjid Kudus", "Masjid Agung", "Menara Kudus", "Menara Demak"], correct: 3, explanation: "Peninggalan Sunan Kudus yang terkenal adalah MENARA KUDUS. Menara ini berbentuk seperti candi Hindu, menunjukkan toleransi tinggi Sunan Kudus terhadap budaya lokal dan akulturasi arsitektur Islam-Hindu." },
+            { batch: 3, num: 27, question: "Merupakan putra dari adipati Tuban yang bernama Wilatikta, dan berdakwah menggunakan Wayang, Sunan Kalijaga terkenal tembang Jawa yang sangat digemari Masyarakat yaitu tembang....", options: ["Gundhul-gundhul Pacul", "Tamba Ati", "Wijil", "Suluk", "Ilir-ilir"], correct: 4, explanation: "Sunan Kalijaga (putra Tumenggung Wilatikta, Adipati Tuban) terkenal dengan tembang 'ILIR-ILIR'. Tembang ini berisi filosofi kehidupan dan ajakan untuk mempersiapkan diri menghadapi akhirat, menggunakan metafora pertanian." },
+            { batch: 3, num: 28, question: "Manakah yang bukan bukti bahwa Islam berasal dari Mekkah? Agama Islam masuk ke Indonesia secara langsung dibawa dari Arab, berdasarkan dasar teori ....", options: ["Berdirinya Kerajaan Samudera Pasai yang menganut mazhab Syafii", "Banyak saudagar dari Gujarat", "Adanya makam Fatimah binti Maimun", "Nisan bertuliskan Arab", "Penggunaan gelar Al-Malik"], correct: 1, explanation: "'Banyak saudagar dari Gujarat' BUKAN bukti Teori Mekkah, melainkan bukti Teori Gujarat. Bukti Teori Mekkah: Mazhab Syafii, makam Fatimah binti Maimun, nisan bertuliskan Arab, dan gelar Al-Malik." },
+            { batch: 3, num: 29, question: "Bukti pengaruh Agama Islam masuk ke Indonesia dalam bidang seni pertunjukan yang menunjukkan kekebalan tubuh, dan sebelum dimulai pertunjukan dibacakan Ayat-ayat Al-Qur'an adalah....", options: ["Debus", "Tari Saman", "Tari Seudati", "Tari Gambyong", "Dakon"], correct: 0, explanation: "DEBUS adalah seni pertunjukan yang menunjukkan kekebalan tubuh (seperti kebal senjata tajam) yang berasal dari Banten. Sebelum dimulai, selalu dibacakan ayat-ayat Al-Qur'an sebagai bentuk doa dan perlindungan." },
+            { batch: 3, num: 30, question: "Kerajaan Samudera Pasai adalah Kerajaan pertama di Indonesia bercorak Islam dengan raja pertamanya adalah....", options: ["Mudzaffar Syah", "Mughayat Syah", "Sultan Malikul Mansur", "Sultan Malik Al-Saleh", "Sultan Malikul Thahir"], correct: 3, explanation: "Raja pertama Samudra Pasai adalah SULTAN MALIK AL-SALEH (nama asli: Meurah Silu). Beliau mendirikan kerajaan sekitar tahun 1267 dan menjadikannya kerajaan Islam pertama di Nusantara." },
+            { batch: 3, num: 31, question: "Pada masa pemerintahan Muhammad Iskandar Syah Kerajaan Malaka diperluas hingga mencapai wilayah Semenanjung Malaya. Untuk mencapai hal tersebut, Iskandar Syah menempuh jalan ....", options: ["Menguasai perdagangan di selat Malaka", "Dengan menguasai Kerajaan Samudera Pasai", "Menyerang Kerajaan Samudera Pasai", "Perkawinan politik dan menikah dengan puteri Kerajaan Samudera Pasai", "Menakhlukkan raja Siam"], correct: 3, explanation: "Iskandar Syah memperluas Malaka melalui PERKAWINAN POLITIK dengan putri Kerajaan Samudera Pasai. Strategi ini memperkuat aliansi politik dan memperluas pengaruh Malaka di Semenanjung Malaya." },
+            { batch: 3, num: 32, question: "Kerajaan Malaka dikuasai Portugis pada tahun 1511 dipimpin oleh....", options: ["Cornelis de Houtman", "Alfonso de Albuquerque", "Amerigo Vespucci", "Marco Polo", "Bartolomeus Diaz"], correct: 1, explanation: "Malaka jatuh ke tangan Portugis pada tahun 1511 dipimpin oleh ALFONSO DE ALBUQUERQUE. Penaklukan ini memicu serangan balasan dari Demak dan berkembangnya pelabuhan-pelabuhan Islam lainnya." },
+            { batch: 3, num: 33, question: "Munculnya Kesultanan Demak dengan raja pertamanya Raden Patah banyak dipengaruhi oleh .... Salah satu bukti peninggalan kebudayaan Kerajaan Demak adalah masjid Demak. Masjid ini terkenal karena salah satu tiang utamanya terbuat dari pecahan-pecahan kayu yang dibangun oleh sunan Kalijaga yang disebut ....", options: ["Soko Guru", "Soko tiang", "Soko tatal", "Usuk", "Gedek"], correct: 2, explanation: "Tiang Masjid Demak yang terbuat dari pecahan-pecahan kayu disebut SOKO TATAL. Tiang ini dibangun oleh Sunan Kalijaga dari serpihan-serpihan kayu (tatal) yang disatukan, melambangkan persatuan dan gotong royong." },
+            { batch: 3, num: 34, question: "Munculnya Kesultanan Demak dengan raja pertamanya Raden Patah banyak dipengaruhi oleh ....", options: ["Adanya peran Wali Songo", "Hancurnya Samudera Pasai", "Malaka dikuasai Portugis", "Pembagian wilayah Majapahit", "Sunda Kelapa dikuasai Portugis"], correct: 0, explanation: "Kesultanan Demak banyak dipengaruhi oleh ADANYA PERAN WALI SONGO. Para wali memberikan dukungan spiritual, politik, dan pendidikan kepada Raden Patah dalam mendirikan kerajaan Islam pertama di Jawa." },
+            { batch: 3, num: 35, question: "Perjanjian yang memecah Kerajaan Mataram menjadi dua, Kerajaan Surakarta dan Kerajaan Yogyakarta pada tahun 1755 adalah perjanjian....", options: ["London", "Tuntang", "Linggarjati", "Ambarawa", "Giyanti"], correct: 4, explanation: "PERJANJIAN GIYANTI (13 Februari 1755) memecah Mataram menjadi Kasunanan Surakarta (Pakubuwana III) dan Kesultanan Ngayogyakarta (Mangkubumi/Hamengkubuwana I)." },
+            { batch: 3, num: 36, question: "Proses akulturasi Islam dengan kebudayaan Jawa menghasilkan antara lain upacara....", options: ["Sekaten", "Kesada", "Galungan", "Ngaben", "Tedak siten"], correct: 0, explanation: "SEKATEN adalah upacara akulturasi Islam-Jawa yang diadakan untuk menyambut Maulid Nabi Muhammad SAW. Upacara ini dilaksanakan di keraton Solo dan Yogyakarta dengan membunyikan gamelan pusaka." },
+            { batch: 3, num: 37, question: "Karya sastra yang berisi cerita Sejarah yang menarik, penuh keajaiban, atau hal-hal yang kadang-kadang tidak masuk akal berupa ....", options: ["Babad", "Hikayat", "Tambo", "Wijil", "Suluk"], correct: 1, explanation: "HIKAYAT adalah karya sastra berisi cerita sejarah yang menarik, penuh keajaiban, dan hal-hal yang kadang tidak masuk akal. Berbeda dengan Babad yang lebih kronologis dan ditulis untuk legitimasi politik raja." },
+            { batch: 3, num: 38, question: "Suluk yang berisi penghormatan dan pujian terhadap seseorang yang telah mencapai kesempurnaan, mendekatkan diri dan menyatu dengan Tuhan, adalah....", options: ["Suluk Wujil", "Suluk Sukarsa", "Suluk Panji Sumirang", "Suluk Malang Sumirang", "Suluk Mijil"], correct: 3, explanation: "SULUK MALANG SUMIRANG berisi penghormatan dan pujian terhadap seseorang yang telah mencapai kesempurnaan spiritual, mendekatkan diri dan menyatu dengan Tuhan (konsep manunggal dalam tasawuf)." },
+            { batch: 3, num: 39, question: "Kerajaan Banten, Sultan Ageng Tirtayasa adalah sultan Banten yang telah berhasil membawa kesultanan ini mencapai masa kejayaannya, namun, masa itu berakhir karena pengkhianatan yang telah dilakukan oleh putranya sendiri Sultan Haji dalam bentuk....", options: ["Menangkap dan menyerahkan ayahnya ke pihak Belanda", "Senang memerintah tanpa pengawasan", "Mempertahankan tahta", "Lebih memihak Belanda", "Berambisi merebut kekuasaan dari ayahnya"], correct: 3, explanation: "Sultan Haji berkhianat dengan LEBIH MEMIHAK BELANDA (VOC) daripada ayahnya sendiri. Akibat adu domba VOC, terjadi perang saudara yang mengakhiri kejayaan Banten. Sultan Ageng ditangkap tahun 1683." },
+            { batch: 3, num: 40, question: "Kesultanan Mataram berhasil dikuasai Belanda. Wilayah kekuasaannya kemudian dibagi menjadi dua yaitu Kesultanan Ngayogyakarta dan Kasunanan Surakarta. Hal ini merupakan hasil dari Perjanjian....", options: ["Ambarawa", "Kartasura", "Giyanti", "Bongaya", "Ungaran"], correct: 2, explanation: "Pembagian Mataram menjadi Ngayogyakarta dan Surakarta adalah hasil PERJANJIAN GIYANTI (1755). Perjanjian ini merupakan puncak dari politik adu domba VOC terhadap kerajaan-kerajaan Islam di Jawa." },
+            { batch: 3, num: 41, question: "Sejak jatuhnya Malaka ke tangan Portugis pada tahun 1511, Makassar berkembang menjadi Pelabuhan Internasional yang ramai. Langkah yang dilakukan Makassar untuk menjaga dan mengatur perdagangan di Makassar adalah....", options: ["Menerapkan hukum tawan karang bagi siapapun tanpa kecuali", "Mengeluarkan undang-undang dan hukum perdagangan Ade Allopiloping Bacanna Pabalve", "Menerapkan cukai bagi kapal-kapal asing yang singgah dan pedagang-pedagang asing yang menetap", "Membatasi pedagang-pedagang asing terutama Portugis, dan Belanda untuk berdagang di Pelabuhan Makassar", "Menerapkan kebijakan monopoli rempah-rempah"], correct: 1, explanation: "Makassar mengatur perdagangan internasional melalui undang-undang hukum laut 'ADE ALLOPILOPING BACANNA PABALVE'. Hukum ini mengatur tata niaga laut secara teratur dan adil bagi semua pedagang asing." },
+            { batch: 3, num: 42, question: "Proses akulturasi berpengaruh besar terhadap keberhasilan penyebaran agama Islam. Hal tersebut dikarenakan....", options: ["Masyarakat Nusantara amat terbuka dengan kebudayaan baru", "Masyarakat Nusantara tidak mudah menerima kebudayaan-kebudayaan baru", "Akulturasi dibutuhkan untuk menggantikan kebudayaan yang tidak sesuai dengan ajaran Islam", "Sikap toleran terhadap budaya yang telah ada mempermudah proses masuk dan berkembangnya agama Islam", "Akulturasi budaya sudah seharusnya terjadi dalam setiap penyebaran atau pengenalan kebudayaan tertentu."], correct: 3, explanation: "Akulturasi berpengaruh besar karena SIKAP TOLERAN terhadap budaya yang telah ada MEMPERMUDAH proses masuk dan berkembangnya Islam. Para penyebar tidak menghapus budaya lokal, tetapi mengisinya dengan nilai-nilai Islam." },
+            { batch: 3, num: 43, question: "Berdasarkan informasi mengenai bukti-bukti teori masuknya Islam ke Nusantara, pilih pernyataan yang benar!\n1) Pemukiman Islam di Baros, Pantai Barat Sumatra\n2) Makam Fatimah binti Maimun di Gresik, Jawa Timur\n3) Kompleks makam Islam Tralaya di Trowulan, Jawa Timur\n4) Batu Nisan Sultan Malik al-Saleh\n5) Berita Marco Polo, pedagang Venesia yang singgah di Perlak\nManakah yang merupakan bukti pendukung Teori Mekkah?", options: ["1, 2, dan 3", "2, 3, dan 4", "2, 4, dan 5", "3, 4, dan 5", "1, 4, dan 5"], correct: 0, explanation: "Bukti Teori Mekkah (Islam langsung dari Arab, abad ke-7): 1) Pemukiman Islam di Baros (674 M, catatan Dinasti Tang), 2) Makam Fatimah binti Maimun di Leran, Gresik, 3) Kompleks makam Islam Tralaya di Trowulan. Sedangkan no.4 (batu nisan Gujarat) adalah bukti Teori Gujarat." },
+            { batch: 3, num: 44, question: "Wali Songo yang terkenal aktif berdakwah melalui saluran kesenian adalah....", options: ["Sunan Giri, Sunan Bonang dan Sunan Kalijaga", "Sunan Ampel, Sunan Bonang, dan Sunan Muria", "Sunan Gunungjati, Sunan Kudus, dan Sunan Ampel", "Sunan Muria, Sunan Kalijaga, dan Sunan Gunungjati", "Sunan Kudus, Sunan Ampel, dan Sunan Bonang"], correct: 0, explanation: "Wali yang aktif berdakwah melalui KESENIAN: Sunan Giri (gending Jawa kuno), Sunan Bonang (tembang Tamba Ati, gamelan bonang), dan Sunan Kalijaga (wayang kulit, tembang Ilir-ilir)." },
+            { batch: 3, num: 45, question: "Penyebaran agama Islam dilakukan dengan cara....", options: ["Damai", "Perekrutan", "Pemilu", "Santai", "Dipaksakan"], correct: 0, explanation: "Penyebaran Islam di Nusantara dilakukan secara DAMAI melalui pendekatan budaya, toleransi, perdagangan, perkawinan, pendidikan, dan kesenian. Tidak ada paksaan atau kekerasan militer." },
+            { batch: 3, num: 46, question: "Agama Islam mulai berkembang pesat di Indonesia pada abad ....", options: ["Abad ke-19", "Abad ke-18", "Abad ke-17", "Abad ke-16", "Abad ke-15"], correct: 4, explanation: "Islam mulai berkembang PESAT di Indonesia pada ABAD KE-15. Pada masa ini berdirinya kerajaan-kerajaan Islam besar seperti Demak (1500), Aceh (1507), dan semakin luasnya pengaruh Walisongo di Jawa." },
+            { batch: 3, num: 47, question: "Kemunduran Kerajaan Samudera Pasai diikuti perkembangan Malaka sebagai Pelabuhan, pusat perdagangan, dan perkembangan Islam. Parameswara dalam pelarian sampai di Malaka dan bertemu dengan Seseorang sehingga Parameswara masuk Islam dan dijadikan Raja Kerajaan Malaka. Siapakah tokoh agama yang menemui dan mengislamkan Parameswara menurut kronik Malaka?", options: ["Malik as-Saleh", "Sidi Abdul Aziz", "Sunan Gunung Jati", "Maulana Malik Ibrahim", "Syech Siti Jenar"], correct: 1, explanation: "Menurut kronik Malaka, Parameswara diislamkan oleh SIDI ABDUL AZIZ. Setelah masuk Islam, Parameswara berganti nama dan menjadi Raja pertama Kerajaan Malaka, menjadikan Malaka sebagai pusat perdagangan dan penyebaran Islam." }
+        ];
+
+        // ============ STATE MANAGEMENT ============
+        let currentBatch = 'all';
+        let currentIndex = 0;
+        let userAnswers = {};
+
+        const STORAGE_KEY = 'asat_sejarah_progress';
+
+        function getFilteredQuestions() {
+            if (currentBatch === 'all') return allQuestions;
+            return allQuestions.filter(q => q.batch === parseInt(currentBatch));
+        }
+
+        function getStorageKey(batch, num) {
+            return `batch_${batch}_q_${num}`;
+        }
+
+        // ============ LOCAL STORAGE ============
+        function saveProgress() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                userAnswers = JSON.parse(saved);
+            }
+        }
+
+        function resetProgress() {
+            if (confirm('⚠️ Yakin ingin menghapus semua jawaban? Progress akan hilang.')) {
+                userAnswers = {};
+                localStorage.removeItem(STORAGE_KEY);
+                renderQuestion();
+                renderQuestionGrid();
+                updateScore();
+            }
+        }
+
+        // ============ TAB SWITCHING ============
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+        }
+
+        // ============ MATERI TOGGLE ============
+        function toggleMateri(header) {
+            const section = header.parentElement;
+            section.classList.toggle('open');
+        }
+
+        // ============ BATCH SWITCHING ============
+        function switchBatch(batch) {
+            currentBatch = batch;
+            currentIndex = 0;
+            
+            document.querySelectorAll('.batch-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-batch="${batch}"]`).classList.add('active');
+            
+            renderQuestion();
+            renderQuestionGrid();
+            updateScore();
+        }
+
+        // ============ QUESTION RENDERING ============
+        function renderQuestion() {
+            const questions = getFilteredQuestions();
+            if (questions.length === 0) return;
+
+            const q = questions[currentIndex];
+            const answerKey = getStorageKey(q.batch, q.num);
+            const userAnswer = userAnswers[answerKey];
+
+            // Update progress text
+            document.getElementById('progress-text').textContent = `Soal ${currentIndex + 1}/${questions.length}`;
+            document.getElementById('soal-number').textContent = `Paket ${q.batch} • Soal ${q.num}`;
+            
+            // Update progress bar
+            const answered = questions.filter(qq => userAnswers[getStorageKey(qq.batch, qq.num)] !== undefined).length;
+            const progressPercent = (answered / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progressPercent + '%';
+
+            // Question text
+            document.getElementById('soal-question').innerHTML = q.question.replace(/\n/g, '<br>');
+
+            // Options
+            const optionsContainer = document.getElementById('soal-options');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            
+            q.options.forEach((opt, idx) => {
+                const li = document.createElement('li');
+                li.className = 'soal-option';
+                
+                if (userAnswer !== undefined) {
+                    li.classList.add('disabled');
+                    if (idx === q.correct) {
+                        li.classList.add('show-correct');
+                        if (userAnswer === idx) {
+                            li.classList.add('correct');
+                        }
+                    } else if (idx === userAnswer && userAnswer !== q.correct) {
+                        li.classList.add('wrong');
+                    }
+                }
+                
+                li.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt}</span>`;
+                
+                if (userAnswer === undefined) {
+                    li.addEventListener('click', () => selectAnswer(idx));
+                }
+                
+                optionsContainer.appendChild(li);
+            });
+
+            // Feedback
+            const feedbackEl = document.getElementById('feedback');
+            if (userAnswer !== undefined) {
+                feedbackEl.classList.add('show');
+                if (userAnswer === q.correct) {
+                    feedbackEl.className = 'feedback show correct';
+                    feedbackEl.innerHTML = `<span class="feedback-icon">✅</span> <strong>Benar!</strong><br>${q.explanation}`;
+                } else {
+                    feedbackEl.className = 'feedback show wrong';
+                    feedbackEl.innerHTML = `<span class="feedback-icon">❌</span> <strong>Salah.</strong> Jawaban yang benar adalah <strong>${letters[q.correct]}. ${q.options[q.correct]}</strong><br><br>${q.explanation}`;
+                }
+            } else {
+                feedbackEl.className = 'feedback';
+                feedbackEl.innerHTML = '';
+            }
+
+            // Navigation buttons
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === questions.length - 1;
+
+            // Update grid
+            renderQuestionGrid();
+        }
+
+        // ============ ANSWER SELECTION ============
+        function selectAnswer(selectedIdx) {
+            const questions = getFilteredQuestions();
+            const q = questions[currentIndex];
+            const answerKey = getStorageKey(q.batch, q.num);
+
+            userAnswers[answerKey] = selectedIdx;
+            saveProgress();
+            
+            renderQuestion();
+            updateScore();
+        }
+
+        // ============ NAVIGATION ============
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const questions = getFilteredQuestions();
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function goToQuestion(index) {
+            currentIndex = index;
+            renderQuestion();
+        }
+
+        // ============ QUESTION GRID ============
+        function renderQuestionGrid() {
+            const questions = getFilteredQuestions();
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const answerKey = getStorageKey(q.batch, q.num);
+                const userAnswer = userAnswers[answerKey];
+                
+                const numEl = document.createElement('div');
+                numEl.className = 'grid-num';
+                numEl.textContent = idx + 1;
+                
+                if (idx === currentIndex) {
+                    numEl.classList.add('current');
+                }
+                
+                if (userAnswer !== undefined) {
+                    if (userAnswer === q.correct) {
+                        numEl.classList.add('answered-correct');
+                    } else {
+                        numEl.classList.add('answered-wrong');
+                    }
+                }
+                
+                numEl.addEventListener('click', () => goToQuestion(idx));
+                grid.appendChild(numEl);
+            });
+        }
+
+        // ============ SCORE UPDATE ============
+        function updateScore() {
+            const questions = getFilteredQuestions();
+            let correct = 0;
+            let wrong = 0;
+            let answered = 0;
+
+            questions.forEach(q => {
+                const answerKey = getStorageKey(q.batch, q.num);
+                const userAnswer = userAnswers[answerKey];
+                if (userAnswer !== undefined) {
+                    answered++;
+                    if (userAnswer === q.correct) {
+                        correct++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            });
+
+            const remaining = questions.length - answered;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            document.getElementById('remaining-count').textContent = remaining;
+            document.getElementById('score-display').textContent = answered > 0 ? `${correct}/${answered}` : '0/0';
+        }
+
+        // ============ KEYBOARD NAVIGATION ============
+        document.addEventListener('keydown', (e) => {
+            const soalTab = document.getElementById('tab-soal');
+            if (soalTab.classList.contains('active')) {
+                if (e.key === 'ArrowLeft') prevQuestion();
+                if (e.key === 'ArrowRight') nextQuestion();
+            }
+        });
+
+        // ============ INITIALIZATION ============
+        function init() {
+            loadProgress();
+            renderQuestion();
+            renderQuestionGrid();
+            updateScore();
+        }
+
+        init();
+    </script>
+</body>
+</html>
