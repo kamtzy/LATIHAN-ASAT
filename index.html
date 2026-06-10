@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persiapan ASAT Sosiologi Kelas 10</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --warning: #d97706;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.08);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.08);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 32px 0;
+    box-shadow: var(--shadow-lg);
+  }
+
+  header h1 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    opacity: 0.9;
+    font-size: 0.95rem;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .tabs {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+
+  .tab {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-muted);
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .tab:hover { color: var(--primary); background: var(--surface-alt); }
+
+  .tab.active {
+    color: var(--primary);
+  }
+
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 3px 3px 0 0;
+  }
+
+  main {
+    padding: 24px 0 80px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* MATERI */
+  .bab {
+    background: var(--surface);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .bab-header {
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.2s;
+  }
+
+  .bab-header:hover { background: linear-gradient(135deg, #e0e7ff, #c7d2fe); }
+
+  .bab-header h2 {
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+  }
+
+  .bab-header .toggle-icon {
+    transition: transform 0.3s;
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+  }
+
+  .bab-header.collapsed .toggle-icon { transform: rotate(-90deg); }
+
+  .bab-content {
+    padding: 24px 20px;
+  }
+
+  .bab-content.collapsed { display: none; }
+
+  .sub-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 20px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .sub-title:first-child { margin-top: 0; }
+
+  .materi-point {
+    margin: 10px 0 10px 20px;
+    padding-left: 4px;
+  }
+
+  .materi-point li {
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .materi-point li::marker {
+    color: var(--primary);
+    font-weight: bold;
+  }
+
+  .highlight {
+    background: linear-gradient(120deg, #fef3c7 0%, #fef3c7 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 40%;
+    background-position: 0 90%;
+    font-weight: 600;
+    padding: 0 2px;
+  }
+
+  .keyword {
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+
+  .example {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--warning);
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .example strong { color: var(--warning); }
+
+  /* SOAL */
+  .soal-controls {
+    background: var(--surface);
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .progress-info {
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .progress-bar-wrap {
+    flex: 1;
+    min-width: 150px;
+    background: var(--surface-alt);
+    border-radius: 20px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #3b82f6);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--border); }
+
+  .nav-grid {
+    background: var(--surface);
+    padding: 16px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .nav-item {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .nav-item:hover { background: var(--border); color: var(--text); }
+  .nav-item.active { background: var(--primary); color: white; }
+  .nav-item.correct { background: var(--success-light); color: var(--success); border-color: var(--success); }
+  .nav-item.wrong { background: var(--danger-light); color: var(--danger); border-color: var(--danger); }
+
+  .soal-container {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .soal-nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .soal-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+  }
+
+  .badge.status-correct { background: var(--success-light); color: var(--success); }
+  .badge.status-wrong { background: var(--danger-light); color: var(--danger); }
+
+  .soal-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .option {
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface);
+  }
+
+  .option:hover:not(.disabled) {
+    border-color: var(--primary);
+    background: var(--surface-alt);
+    transform: translateX(2px);
+  }
+
+  .option.disabled { cursor: default; }
+
+  .option-letter {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+
+  .option-text { flex: 1; font-size: 0.98rem; }
+
+  .option.selected-correct {
+    border-color: var(--success);
+    background: var(--success-light);
+  }
+
+  .option.selected-correct .option-letter {
+    background: var(--success);
+    color: white;
+  }
+
+  .option.selected-wrong {
+    border-color: var(--danger);
+    background: var(--danger-light);
+  }
+
+  .option.selected-wrong .option-letter {
+    background: var(--danger);
+    color: white;
+  }
+
+  .option.actual-correct {
+    border-color: var(--success);
+    background: var(--success-light);
+  }
+
+  .option.actual-correct .option-letter {
+    background: var(--success);
+    color: white;
+  }
+
+  .explanation {
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin-top: 16px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  .explanation.correct {
+    background: var(--success-light);
+    border-left: 4px solid var(--success);
+  }
+
+  .explanation.wrong {
+    background: var(--danger-light);
+    border-left: 4px solid var(--danger);
+  }
+
+  .explanation h4 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .explanation.correct h4 { color: var(--success); }
+  .explanation.wrong h4 { color: var(--danger); }
+
+  .explanation ul {
+    margin-left: 20px;
+    margin-top: 8px;
+  }
+
+  .explanation li {
+    margin-bottom: 6px;
+  }
+
+  .filter-bar {
+    background: var(--surface);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover { background: var(--surface-alt); }
+  .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 24px 0; }
+    .tab { padding: 14px 8px; font-size: 0.9rem; }
+    .soal-container { padding: 16px; }
+    .bab-content { padding: 18px 16px; }
+    .nav-grid { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); }
+    .option { padding: 12px; }
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--surface-alt); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Persiapan ASAT Sosiologi Kelas 10</h1>
+    <p>Materi lengkap dan latihan soal interaktif untuk Asesmen Sumatif Akhir Tahun</p>
+    <div class="stats-bar">
+      <div class="stat-chip" id="statTotal">Total Soal: -</div>
+      <div class="stat-chip" id="statDone">Dijawab: 0</div>
+      <div class="stat-chip" id="statCorrect">Benar: 0</div>
+      <div class="stat-chip" id="statWrong">Salah: 0</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="materi">Materi</button>
+  <button class="tab" data-view="soal">Latihan Soal</button>
+</nav>
+
+<main class="container">
+  <!-- MATERI VIEW -->
+  <section class="view active" id="view-materi"></section>
+
+  <!-- SOAL VIEW -->
+  <section class="view" id="view-soal">
+    <div class="soal-controls">
+      <div class="progress-info">
+        <span id="progressText">0 / 0 soal dijawab</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <button class="btn btn-danger" id="resetBtn">Reset Progress</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="unanswered">Belum Dijawab</button>
+      <button class="filter-btn" data-filter="correct">Benar</button>
+      <button class="filter-btn" data-filter="wrong">Salah</button>
+    </div>
+
+    <div class="nav-grid" id="navGrid"></div>
+
+    <div class="soal-container" id="soalContainer"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Persiapan ASAT Sosiologi Kelas 10 &mdash; Belajar dengan Giat, Raih Hasil Terbaik</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================
+   DATA MATERI
+========================================= */
+const MATERI = [
+  {
+    bab: "BAB 1",
+    title: "Sosialisasi, Pola Sosialisasi, dan Pembentukan Kepribadian",
+    sections: [
+      {
+        title: "1. Pengertian Sosialisasi",
+        points: [
+          "Sosialisasi adalah sebuah <span class='keyword'>proses seumur hidup</span> di mana individu mempelajari <span class='highlight'>nilai, norma, dan peran sosial</span> yang berlaku dalam masyarakatnya.",
+          "Tujuan utama proses ini adalah agar individu dapat tumbuh menjadi pribadi yang <span class='keyword'>selaras dengan nilai-nilai kelompoknya</span> dan mampu berpartisipasi aktif dalam kehidupan bermasyarakat."
+        ]
+      },
+      {
+        title: "2. Proses dan Agen Sosialisasi",
+        points: [
+          "<strong>Proses Sosialisasi:</strong> Berlangsung secara bertahap melalui interaksi sosial yang dilakukan individu sejak lahir hingga akhir hayatnya.",
+          "<strong>Agen Sosialisasi Utama</strong> (Pihak yang melaksanakan sosialisasi):",
+          "<ul class='materi-point'><li><span class='keyword'>Keluarga (Agen Primer)</span>: Lingkungan pertama tempat anak mengenal kasih sayang, moral dasar, dan pembentukan watak awal.</li><li><span class='keyword'>Sekolah (Agen Sekunder)</span>: Mengenalkan kemandirian, prestasi, serta nilai-nilai akademis dan kedisiplinan yang tidak diajarkan di rumah.</li><li><span class='keyword'>Kelompok Sepermainan (Peer Group)</span>: Tempat individu belajar tentang kesetaraan, negosiasi, solidaritas, kebebasan, dan kerja sama antarteman.</li><li><span class='keyword'>Media Massa</span>: Cetak maupun elektronik (termasuk internet), menyebarkan informasi, tren, gaya hidup, serta nilai-nilai baru secara luas ke masyarakat.</li></ul>"
+        ]
+      },
+      {
+        title: "3. Tahapan Sosialisasi menurut George Herbert Mead",
+        points: [
+          "<span class='keyword'>Preparatory Stage (Tahap Persiapan)</span>:<ul class='materi-point'><li>Terjadi sejak manusia dilahirkan.</li><li>Anak mulai melakukan kegiatan meniru meskipun belum sempurna.</li></ul><div class='example'><strong>Contoh:</strong> Bayi mencoba menirukan kata 'mamah' atau 'papah'.</div>",
+          "<span class='keyword'>Play Stage (Tahap Meniru)</span>:<ul class='materi-point'><li>Anak mulai meniru peran orang-orang di sekitarnya dengan kesadaran yang meningkat.</li><li>Anak sudah memahami apa yang dilakukannya, tetapi belum memahami sepenuhnya makna dan aturan dari peran tersebut.</li></ul><div class='example'><strong>Contoh:</strong> Anak kecil bermain menjadi polisi-polisian atau dokter-dokteran.</div>",
+          "<span class='keyword'>Game Stage (Tahap Siap Bertindak)</span>:<ul class='materi-point'><li>Anak mengetahui peran yang harus dijalankannya sendiri sekaligus memahami peran yang dijalankan oleh orang lain yang berinteraksi dengannya.</li><li>Anak mulai memahami aturan permainan secara objektif.</li></ul><div class='example'><strong>Contoh:</strong> Bertanding sepak bola secara tim, di mana ia tahu tugasnya sebagai kiper dan tugas temannya sebagai penyerang.</div>",
+          "<span class='keyword'>Generalized Other (Tahap Penerimaan Norma Kolektif)</span>:<ul class='materi-point'><li>Individu telah mampu mengambil peran-peran yang dijalankan oleh masyarakat luas.</li><li>Individu telah memahami nilai, norma, hak, dan kewajibannya sebagai warga masyarakat secara matang dan penuh kesadaran.</li></ul>"
+        ]
+      },
+      {
+        title: "4. Pola Sosialisasi",
+        points: [
+          "<span class='keyword'>Sosialisasi Represif (Repressive Socialization)</span>:<ul class='materi-point'><li>Menekankan pada <span class='highlight'>penggunaan hukuman fisik</span> jika anak melakukan kesalahan.</li><li>Penekanan utama ada pada <span class='highlight'>kepatuhan anak kepada orang tua</span> (bersifat otoriter).</li><li>Komunikasi cenderung <span class='highlight'>satu arah</span> (perintah dari orang tua) dan orientasinya tertuju pada keinginan orang tua.</li></ul>",
+          "<span class='keyword'>Sosialisasi Partisipatoris (Participatory Socialization)</span>:<ul class='materi-point'><li>Menekankan pada <span class='highlight'>pemberian imbalan (reward)</span>, pujian, atau hadiah ketika anak berperilaku baik.</li><li>Anak menjadi <span class='highlight'>pusat dari sosialisasi</span>, di mana kebutuhan dan pendapat anak diperhatikan.</li><li>Komunikasi berlangsung <span class='highlight'>dua arah secara demokratis</span>, penuh interaksi, dan kekeluargaan.</li></ul>"
+        ]
+      },
+      {
+        title: "5. Pembentukan Kepribadian",
+        points: [
+          "<strong>Pengertian Unsur Kepribadian:</strong> Susunan unsur-unsur akal dan jiwa yang menentukan tingkah laku atau tindakan seorang individu yang bersifat <span class='highlight'>unik dan relatif menetap</span>.",
+          "<strong>Faktor-Faktor Pembentuk Kepribadian:</strong><ul class='materi-point'><li><span class='keyword'>Warisan Biologis (Karakteristik Fisik)</span>: Menyediakan bahan baku fisik seperti postur tubuh atau struktur saraf, namun bukan penentu mutlak watak.</li><li><span class='keyword'>Lingkungan Fisik (Geografis)</span>: Perbedaan iklim, topografi, dan sumber daya alam membentuk karakter masyarakat yang berbeda.</li><li><span class='keyword'>Kebudayaan</span>: Nilai dan norma kebudayaan kelompok membentuk pola perilaku individu di dalamnya.</li><li><span class='keyword'>Pengalaman Kelompok</span>: Kelompok sosial tempat individu bergabung menyodorkan model perilaku tertentu.</li><li><span class='keyword'>Pengalaman Unik</span>: Riwayat hidup pribadi yang tidak pernah sama persis antar-individu.</li></ul>",
+          "<strong>Teori Pembentukan Kepribadian:</strong><div class='example'><strong>Teori 'Looking Glass Self' (Cermin Diri)</strong> oleh <span class='keyword'>Charles H. Cooley</span>: Kepribadian seseorang berkembang melalui bayangan kita tentang bagaimana orang lain menilai kita. Prosesnya: (1) kita membayangkan bagaimana kita tampak di depan orang lain, (2) membayangkan penilaian mereka, dan (3) mengembangkan perasaan diri (bangga atau malu) atas dasar penilaian tersebut.</div>"
+        ]
+      }
+    ]
+  },
+  {
+    bab: "BAB 2",
+    title: "Nilai dan Norma Sosial",
+    sections: [
+      {
+        title: "1. Nilai Sosial",
+        points: [
+          "<strong>Pengertian Nilai Sosial:</strong> Ide, gagasan, atau konsekuensi abstrak dalam pikiran masyarakat mengenai apa yang dianggap <span class='highlight'>baik, benar, pantas, indah, dan berharga</span> untuk dikejar dalam kehidupan sehari-hari.",
+          "<strong>Pengaruh Nilai terhadap Perilaku Individu:</strong> Nilai sosial berfungsi sebagai <span class='keyword'>pedoman tertinggi, pendorong, pembatas, dan penentu</span> dalam setiap tindakan yang diambil individu agar diakui oleh kelompoknya.",
+          "<strong>Penyimpangan terhadap Nilai Sosial:</strong> Terjadi ketika individu atau kelompok bertindak bertentangan dengan apa yang dianggap ideal dan berharga oleh masyarakat setempat.",
+          "<strong>Jenis-Jenis Nilai Sosial (Menurut Prof. Dr. Notonagoro):</strong>",
+          "<span class='keyword'>Nilai Material</span>: Segala sesuatu yang berguna bagi unsur fisik atau jasmani manusia.<div class='example'><strong>Contoh:</strong> pakaian, makanan, obat-obatan.</div>",
+          "<span class='keyword'>Nilai Vital</span>: Segala sesuatu yang berguna bagi manusia untuk dapat mengadakan kegiatan atau aktivitas.<div class='example'><strong>Contoh:</strong> cangkul bagi petani, laptop bagi programmer.</div>",
+          "<span class='keyword'>Nilai Kerohanian</span>: Segala sesuatu yang berguna bagi pemenuhan kebutuhan batiniah/jiwa manusia. Dibagi menjadi empat:<ul class='materi-point'><li><span class='keyword'>Nilai Kebenaran/Kenyataan</span>: Bersumber dari akal dan rasio manusia (ilmu pengetahuan).</li><li><span class='keyword'>Nilai Keindahan (Estetika)</span>: Bersumber dari perasaan dan rasa keindahan manusia (seni).</li><li><span class='keyword'>Nilai Kebaikan/Moral (Etika)</span>: Bersumber dari kehendak, karsa, dan hati nurani manusia.</li><li><span class='keyword'>Nilai Religius</span>: Nilai ketuhanan yang tertinggi dan mutlak, bersumber dari wahyu Tuhan dan kitab suci.</li></ul>"
+        ]
+      },
+      {
+        title: "2. Norma Sosial",
+        points: [
+          "<strong>Pengertian Norma Sosial:</strong> Aturan, pedoman, atau ketentuan nyata yang dilengkapi dengan <span class='highlight'>sanksi (penghargaan/hukuman)</span> untuk mengatur hubungan antarmanusia di masyarakat agar tercipta ketertiban. Nilai adalah konsepnya, sedangkan norma adalah aturan konkretnya.",
+          "<strong>Jenis Norma Berdasarkan Tingkatan Daya Ikatnya (Dari yang terlemah ke terkuat):</strong>",
+          "<span class='keyword'>Cara (Usage)</span>: Penyimpangan hanya mendapat celaan kecil.<div class='example'><strong>Contoh:</strong> bersendawa keras saat makan.</div>",
+          "<span class='keyword'>Kebiasaan (Folkways)</span>: Perbuatan berulang-ulang yang disukai masyarakat.<div class='example'><strong>Contoh:</strong> memberi salam, menghormati orang tua.</div>",
+          "<span class='keyword'>Tata Kelakuan (Mores)</span>: Aturan yang dijadikan alat pengawas perilaku masyarakat, jika melanggar mendapat sanksi moral berat.<div class='example'><strong>Contoh:</strong> larangan berzina.</div>",
+          "<span class='keyword'>Adat Istiadat (Customs)</span>: Aturan adat tertulis/tidak tertulis yang menyatu dengan kuat, pelanggar mendapat sanksi adat yang keras.<div class='example'><strong>Contoh:</strong> dikucilkan dari desa adat.</div>",
+          "<span class='keyword'>Norma Hukum (Legal Norms)</span>: Aturan tertulis yang dibuat secara resmi oleh lembaga negara yang berwenang. Sanksinya bersifat tegas, memaksa, mengikat, dan nyata.<div class='example'><strong>Contoh:</strong> denda atau penjara bagi pelanggar lalu lintas.</div>"
+        ]
+      }
+    ]
+  },
+  {
+    bab: "BAB 3",
+    title: "Perilaku Menyimpang dan Pengendalian Sosial",
+    sections: [
+      {
+        title: "1. Penyimpangan Sosial",
+        points: [
+          "<strong>Pengertian:</strong> Setiap perilaku individu atau kelompok yang <span class='highlight'>tidak sesuai, melanggar, atau bertentangan</span> dengan nilai dan norma yang disepakati bersama dalam masyarakat.",
+          "<strong>Bentuk-Bentuk Penyimpangan Sosial:</strong>",
+          "<span class='keyword'>Penyimpangan Primer (Primary Deviance)</span>: Bersifat <span class='highlight'>sementara</span>, tidak dilakukan terus-menerus, dan pelakunya masih bisa diterima oleh masyarakat.<div class='example'><strong>Contoh:</strong> menunda membayar pajak, terlambat sekolah sekali waktu.</div>",
+          "<span class='keyword'>Penyimpangan Sekunder (Secondary Deviance)</span>: Dilakukan secara <span class='highlight'>konsisten dan berulang</span>, sudah menjadi gaya hidup/identitas diri, dan ditolak keras oleh masyarakat.<div class='example'><strong>Contoh:</strong> perampokan, kecanduan narkoba, pembunuhan.</div>",
+          "<strong>Faktor Penyebab Penyimpangan Sosial:</strong><ul class='materi-point'><li><span class='keyword'>Sosialisasi Tidak Sempurna</span>: Terjadi karena agen sosialisasi gagal menyampaikan nilai dan norma yang benar, atau ada pesan yang bertolak belakang antar-agen (misalnya broken home).</li><li><span class='keyword'>Subkebudayaan Menyimpang (Differential Association)</span>: Individu mempelajari perilaku menyimpang melalui interaksi intensif dengan kelompok pertemanan yang sudah menyimpang.</li><li><span class='keyword'>Bentuk Kejahatan Sosial</span>: Kejahatan tanpa korban (misal judi), kejahatan terorganisasi (mafia), kejahatan kerah putih/white collar crime (korupsi oleh pejabat), dan kejahatan korporasi.</li></ul>"
+        ]
+      },
+      {
+        title: "2. Teori-Teori Penyimpangan Sosial",
+        points: [
+          "<span class='keyword'>Teori Labelling (Edwin M. Lemert)</span>: Penyimpangan muncul karena pemberian julukan/cap/etiket negatif (label) oleh masyarakat kepada seseorang. Label tersebut memicu orang itu untuk melakukan <span class='highlight'>penyimpangan sekunder</span> karena merasa sudah terlanjur dicap buruk.",
+          "<span class='keyword'>Teori Anomie (Robert K. Merton)</span>: Penyimpangan terjadi karena adanya <span class='highlight'>ketidakharmonisan atau ketegangan (strain)</span> antara tujuan-tujuan budaya yang dicita-citakan dengan cara-cara legal/terstruktur yang tersedia untuk mencapai tujuan tersebut.",
+          "<span class='keyword'>Teori Differential Association (Edwin H. Sutherland)</span>: Penyimpangan adalah perilaku yang <span class='highlight'>dipelajari melalui proses komunikasi</span> dengan orang-orang yang menyimpang dalam kelompok yang intim."
+        ]
+      },
+      {
+        title: "3. Pengendalian Sosial",
+        points: [
+          "<strong>Pengertian:</strong> Berbagai cara, mekanisme, atau proses yang digunakan oleh masyarakat untuk <span class='highlight'>mengarahkan, mengajak, atau memaksa</span> anggotanya agar bertindak selaras dengan nilai dan norma sosial yang berlaku.",
+          "<strong>Bentuk-Bentuk Pengendalian Sosial:</strong>",
+          "<span class='keyword'>Preventif</span>: Tindakan pencegahan yang dilakukan <span class='highlight'>sebelum pelanggaran terjadi</span>.<div class='example'><strong>Contoh:</strong> sosialisasi antinarkoba di sekolah, nasihat ibu sebelum anak pergi.</div>",
+          "<span class='keyword'>Represif</span>: Tindakan pemulihan situasi yang dilakukan <span class='highlight'>setelah pelanggaran terjadi</span> agar keadaan kembali tertib.<div class='example'><strong>Contoh:</strong> pemberian skorsing bagi siswa yang ketahuan menyontek, penangkapan pencuri.</div>",
+          "<span class='keyword'>Persuasif</span>: Pengendalian tanpa kekerasan, berupa ajakan, bimbingan, atau nasihat.",
+          "<span class='keyword'>Koersif</span>: Pengendalian menggunakan <span class='highlight'>paksaan, ancaman, atau kekerasan fisik</span> jika cara halus tidak berhasil."
+        ]
+      }
+    ]
+  },
+  {
+    bab: "BAB 4",
+    title: "Masyarakat Multikultural dan Gejala Sosial",
+    sections: [
+      {
+        title: "1. Gejala Sosial dan Lembaga Sosial",
+        points: [
+          "<strong>Analisis Gejala Sosial:</strong> Peristiwa atau fenomena sosial yang terjadi di tengah-tengah masyarakat (seperti kemiskinan, pengangguran, atau perubahan gaya hidup) yang mencerminkan hubungan antarmanusia dan memerlukan <span class='highlight'>analisis kritis</span> untuk mengetahui akar masalahnya.",
+          "<strong>Fungsi Lembaga Sosial:</strong> Lembaga sosial (Keluarga, Agama, Ekonomi, Pendidikan, Politik) dibentuk untuk <span class='highlight'>mengatur pemenuhan kebutuhan pokok hidup manusia</span> agar berjalan tertib, menyediakan pedoman bertingkah laku, dan menjaga keutuhan masyarakat."
+        ]
+      },
+      {
+        title: "2. Karakteristik dan Dinamika Masyarakat Multikultural",
+        points: [
+          "<strong>Karakteristik Masyarakat Multikultural:</strong> Masyarakat yang terdiri atas <span class='highlight'>beragam kelompok suku bangsa, budaya, ras, dan agama</span> yang hidup berdampingan secara setara, tetapi sering kali mengalami segmentasi ke dalam kelompok-kelompok kecil.",
+          "<strong>Manfaat Keberagaman Sosial:</strong> Memperkaya khazanah kebudayaan nasional, meningkatkan <span class='highlight'>integrasi sosial</span> melalui toleransi, serta memupuk sikap saling menghargai perbedaan.",
+          "<strong>Sikap yang Diperlukan:</strong> <span class='keyword'>Toleransi</span> (sikap menghargai dan membiarkan orang lain memeluk keyakinan atau menjalankan budayanya tanpa gangguan).",
+          "<strong>Bentuk Akulturasi Budaya:</strong> Proses perpaduan dua kebudayaan atau lebih yang berbeda, di mana kebudayaan asing diterima dan diolah <span class='highlight'>tanpa menghilangkan kepribadian atau ciri khas kebudayaan asli setempat</span>.",
+          "<strong>Hambatan dalam Masyarakat Multikultural:</strong>",
+          "<ul class='materi-point'><li><span class='keyword'>Etnosentrisme</span>: Sikap atau kecenderungan menilai kebudayaan masyarakat lain menggunakan ukuran dan standar kebudayaannya sendiri, sehingga menganggap budayanya jauh lebih unggul dan merendahkan budaya lain. Dampaknya bisa memicu konflik antarsuku.</li><li><span class='keyword'>Stereotip Sosial</span>: Penilaian atau prasangka yang kaku terhadap seseorang hanya berdasarkan kelompok atau suku asalnya.<div class='example'><strong>Contoh:</strong> menganggap suku X kasar, suku Y pelit.</div></li><li><span class='keyword'>Diskriminasi Sosial</span>: Tindakan pembedaan perlakuan yang tidak adil terhadap individu atau kelompok tertentu berdasarkan ras, agama, suku, atau kelas sosialnya.</li></ul>"
+        ]
+      }
+    ]
+  },
+  {
+    bab: "BAB 5",
+    title: "Konflik, Integrasi, dan Perubahan Sosial",
+    sections: [
+      {
+        title: "1. Upaya Penyelesaian Konflik (Akomodasi)",
+        points: [
+          "Penyelesaian konflik dilakukan melalui berbagai bentuk akomodasi, antara lain:",
+          "<span class='keyword'>Mediasi</span>: Penyelesaian konflik melalui bantuan <span class='highlight'>pihak ketiga yang netral</span>, namun pihak ketiga tersebut hanya bertindak sebagai penasihat dan <span class='highlight'>tidak berwenang mengambil keputusan</span>.",
+          "<span class='keyword'>Arbitrasi</span>: Penyelesaian konflik melalui pihak ketiga yang memiliki kedudukan lebih tinggi, di mana <span class='highlight'>keputusan yang diambil bersifat mengikat</span> kedua pihak yang berkonflik.",
+          "<span class='keyword'>Konsiliasi</span>: Pertemuan lembaga-lembaga tertentu untuk mempertemukan keinginan pihak yang berselisih demi mencapai kesepakatan bersama."
+        ]
+      },
+      {
+        title: "2. Integrasi Sosial",
+        points: [
+          "<strong>Pengertian:</strong> Proses penyesuaian unsur-unsur yang berbeda dalam masyarakat sehingga menghasilkan <span class='highlight'>keserasian fungsi dan kesatuan yang utuh</span>.",
+          "<strong>Pentingnya Integrasi Sosial:</strong> Mencegah terjadinya disintegrasi (perpecahan), menjaga stabilitas keamanan negara, serta menjamin kelangsungan hidup bermasyarakat dalam bingkai kedamaian.",
+          "<strong>Bentuk-Bentuk Integrasi:</strong><ul class='materi-point'><li><span class='keyword'>Integrasi normatif</span>: karena ikatan norma bersama.</li><li><span class='keyword'>Integrasi fungsional</span>: karena ketergantungan fungsi kerja.</li><li><span class='keyword'>Integrasi koersif</span>: karena kekuasaan penguasa.</li></ul>"
+        ]
+      },
+      {
+        title: "3. Dampak Perubahan Sosial",
+        points: [
+          "<strong>Perubahan sosial</strong> adalah pergeseran nilai, norma, pola perilaku, dan struktur lembaga di masyarakat seiring berjalannya waktu.",
+          "<strong>Dampak Positif:</strong> Modernisasi, efisiensi aktivitas lewat teknologi, perluasan wawasan global, dan penegasan kesetaraan gender.",
+          "<strong>Dampak Negatif:</strong> Terjadinya disorganisasi sosial, <span class='keyword'>culture shock</span> (kegagapan budaya), <span class='keyword'>culture lag</span> (ketertinggalan budaya), serta meningkatnya sikap individualisme yang melonggarkan ikatan sosial tradisional."
+        ]
+      }
+    ]
+  },
+  {
+    bab: "PANDUAN",
+    title: "Teori Sosiologi untuk Soal Analisis (C4)",
+    sections: [
+      {
+        title: "A. Kelompok Teori Perilaku Menyimpang",
+        points: [
+          "<span class='keyword'>1. Teori Anomie / Ketegangan Struktur Sosial (Robert K. Merton)</span>:<ul class='materi-point'><li>Soal biasanya menceritakan seseorang yang ingin mencapai <span class='highlight'>kesuksesan materi</span> tetapi tidak memiliki sarana yang sah, sehingga ia memilih jalan pintas yang melanggar hukum.</li><li>Indikator Struktur Teori (5 bentuk adaptasi):<ul><li><strong>Konformitas</strong>: Menerima tujuan budaya dan menggunakan cara yang sah. (Bukan penyimpangan).</li><li><strong>Inovasi</strong>: Menerima tujuan budaya (ingin kaya), tetapi menolak cara yang sah sehingga memakai cara ilegal. <em>Contoh: korupsi demi gaya hidup mewah, mencuri untuk membayar biaya sekolah.</em></li><li><strong>Ritualisme</strong>: Menolak tujuan budaya, tetapi tetap mematuhi cara-cara yang sah secara kaku. <em>Contoh: pegawai yang bekerja malas dan tidak ingin naik jabatan.</em></li><li><strong>Retretisme</strong>: Menolak tujuan budaya sekaligus menolak cara yang sah. Individu menarik diri dari masyarakat. <em>Contoh: gelandangan, pecandu narkoba.</em></li><li><strong>Pemberontakan</strong>: Menolak tujuan dan cara yang ada, lalu berusaha menggantinya dengan yang baru. <em>Contoh: gerakan revolusioner.</em></li></ul></li></ul>",
+          "<span class='keyword'>2. Teori Labelling / Pemberian Cap (Edwin M. Lemert)</span>:<ul class='materi-point'><li>Dimulai dari seseorang yang melakukan kesalahan kecil (<span class='highlight'>Penyimpangan Primer</span>), lalu masyarakat memberikan julukan/cap buruk.</li><li>Akibat cap tersebut, individu itu dijauhi dan akhirnya kembali melakukan kejahatan yang lebih besar karena merasa telanjur basah (<span class='highlight'>Penyimpangan Sekunder</span>).</li><li>Kata Kunci: Pemberian julukan, stigma masyarakat, pembentukan identitas menyimpang baru.</li></ul>",
+          "<span class='keyword'>3. Teori Asosiasi Diferensial (Edwin H. Sutherland)</span>:<ul class='materi-point'><li>Soal menggambarkan proses belajar atau penularan perilaku. Seseorang yang awalnya baik, berubah menjadi menyimpang setelah bergaul intensif dengan kelompok yang salah.</li><li>Kata Kunci: Proses alih generasi nilai menyimpang, pengaruh lingkungan pergaulan (peer group).</li></ul>",
+          "<span class='keyword'>4. Teori Sosialisasi Tidak Sempurna</span>:<ul class='materi-point'><li>Mengangkat latar belakang keluarga retak (broken home), orang tua sibuk, atau konflik antar-agen sosialisasi.</li><li>Kata Kunci: Ketidakseimbangan pesan moral, disfungsi keluarga, kegagalan internalisasi nilai norma.</li></ul>"
+        ]
+      },
+      {
+        title: "B. Kelompok Teori Pembentukan Kepribadian dan Sosialisasi",
+        points: [
+          "<span class='keyword'>1. Teori Cermin Diri / Looking Glass Self (Charles H. Cooley)</span>:<ul class='materi-point'><li>Seseorang merasa dirinya tidak menarik atau tidak pintar karena ia menafsirkan reaksi orang lain merendahkan dirinya.</li><li>Tiga Tahap: (1) <strong>Persepsi</strong>: bagaimana kita tampak di depan orang lain. (2) <strong>Interpretasi</strong>: penilaian orang lain terhadap tampilan kita. (3) <strong>Respons Diri</strong>: perasaan diri (bangga, minder, malu).</li></ul>",
+          "<span class='keyword'>2. Teori Pertumbuhan Diri / Role-Taking (George Herbert Mead)</span>:<ul class='materi-point'><li><strong>Preparatory Stage</strong>: anak hanya meniru bunyi atau gerakan tanpa tahu maksudnya.</li><li><strong>Play Stage</strong>: anak memakai baju ibu dan pura-pura memasak (tahu peran tetapi belum tahu aturan main kolektif).</li><li><strong>Game Stage</strong>: anak ikut lomba dan paham posisinya serta posisi lawan.</li><li><strong>Generalized Other</strong>: remaja/dewasa sadar hukum, memakai helm karena tahu itu kewajiban.</li></ul>"
+        ]
+      },
+      {
+        title: "C. Kelompok Teori Struktur dan Dinamika Sosial",
+        points: [
+          "<span class='keyword'>1. Teori Interseksi vs Konsolidasi</span>:<ul class='materi-point'><li><strong>Interseksi (Persilangan Keanggotaan)</strong>: suku, agama, ras berbeda saling bersilang karena adanya kesamaan lain (profesi, hobi). <span class='highlight'>Memperkecil konflik</span>.</li><li><strong>Konsolidasi (Penguatan Keanggotaan)</strong>: pengelompokan tumpang tindih dan kaku, perbedaan dipertegas. <span class='highlight'>Memperbesar potensi konflik</span>.</li></ul>",
+          "<span class='keyword'>2. Teori Konflik Realistis (Lewis A. Coser)</span>:<ul class='materi-point'><li>Konflik eksternal (ancaman dari luar kelompok) justru akan <span class='highlight'>meningkatkan solidaritas dan integrasi internal</span> di dalam kelompok itu sendiri.</li><li>Contoh: dua desa berselisih, warga di dalam desa yang awalnya bertengkar justru bersatu menghadapi desa tetangga.</li></ul>"
+        ]
+      }
+    ]
+  }
+];
+
+/* =========================================
+   DATA SOAL
+========================================= */
+const SOAL_DATA = [
+  {soal:"Di sebuah lingkungan perkampungan, warga terbiasa mengantre dengan tertib saat mengambil bantuan sosial. Awalnya, kebiasaan ini muncul karena kesepakatan tidak tertulis antarwarga agar tidak terjadi keributan. Seiring waktu, aturan tersebut dipahami, ditaati, dan pelanggarnya mendapat teguran sosial. Berdasarkan ilustrasi tersebut, kebiasaan mengantre berkembang menjadi lembaga sosial karena norma telah...",option:["diketahui, dipahami, ditaati, dan dihargai","dipaksakan oleh aparat pemerintah","ditetapkan melalui aturan hukum formal","diwariskan secara biologis","ditentukan sepihak oleh pemimpin wilayah"],answer:0,penjelasan:"Opsi A benar karena proses institusionalisasi (pelembagaan) suatu norma terjadi ketika norma tersebut melalui tahapan dikenal (diketahui), dimengerti (dipahami), dipatuhi (ditaati), dan dijunjung tinggi (dihargai) oleh masyarakat luas.|Opsi B salah karena ilustrasi menceritakan kesepakatan murni dari kesadaran antarwarga, bukan pemaksaan aparat.|Opsi C salah karena aturan tersebut ditegaskan sebagai kesepakatan tidak tertulis, bukan hukum formal resmi negara.|Opsi D salah karena norma sosial diwariskan melalui proses belajar atau sosialisasi, bukan secara genetik/biologis.|Opsi E salah karena aturan muncul dari kesepakatan bersama antarwarga, bukan keputusan sepihak pemimpin."},
+  {soal:"Dalam kehidupan bermasyarakat, tidak semua aturan memiliki kekuatan yang sama. Ada aturan yang jika dilanggar hanya mendapat teguran ringan, namun ada pula yang jika dilanggar menimbulkan kecaman sosial yang kuat dan berkepanjangan. Perbedaan tersebut menunjukkan bahwa norma sosial memiliki...",option:["tujuan yang bersifat individual","bentuk sanksi yang seragam","pengaruh yang terbatas","tingkat daya ikat yang berbeda","fungsi yang selalu sama"],answer:3,penjelasan:"Opsi D benar karena tingkatan norma (usage, folkways, mores, customs) dibedakan berdasarkan kekuatan daya ikat dan berat ringannya sanksi yang diterima oleh si pelanggar.|Opsi A salah karena norma sosial dibuat untuk tujuan kemaslahatan kolektif masyarakat, bukan kepentingan individual.|Opsi B salah karena sanksi sangat bervariasi dari sekadar celaan ringan hingga hukuman fisik/adat berat.|Opsi C salah karena pengaruh norma mencakup seluruh aspek integrasi perilaku kelompok secara luas.|Opsi E salah karena fungsi norma bermacam-macam bergantung pada jenis lembaganya."},
+  {soal:"Sekolah memberikan sosialisasi tata tertib kepada siswa baru, memasang spanduk peraturan, serta mengingatkan secara rutin melalui wali kelas. Langkah ini dilakukan agar siswa memahami konsekuensi sebelum melakukan pelanggaran. Bentuk pengendalian sosial pada kasus tersebut bersifat...",option:["represif","kuratif","rehabilitatif","koersif","preventif"],answer:4,penjelasan:"Opsi E benar karena sosialisasi aturan, rambu, dan imbauan yang diberikan di awal (sebelum pelanggaran terjadi) merupakan wujud nyata pengendalian preventif (pencegahan).|Opsi A salah karena represif dilakukan setelah pelanggaran terjadi untuk mengembalikan tatanan.|Opsi B salah karena kuratif berorientasi menyembuhkan atau memulihkan dampak dari pelanggaran yang sudah terlanjur mewabah.|Opsi C salah karena rehabilitatif adalah upaya pemulihan perilaku penyimpang kronis agar bisa kembali normal.|Opsi D salah karena koersif melibatkan unsur paksaan, ancaman keras, atau kekerasan fisik."},
+  {soal:"Ketika seorang warga melanggar kesepakatan bersama, masyarakat memberikan sanksi sosial berupa teguran keras agar pelanggaran tersebut tidak terulang dan tidak ditiru oleh warga lain. Fungsi utama dari tindakan tersebut adalah...",option:["memberikan tekanan agar aturan dipatuhi","mempercepat perubahan sosial","meniadakan konflik sosial","memperkuat dominasi kelompok tertentu","membentuk keseragaman budaya"],answer:0,penjelasan:"Opsi A benar karena sanksi atau teguran keras berfungsi sebagai alat kontrol sosial untuk memberikan tekanan psikologis/sosial agar warga menaati aturan yang ada.|Opsi B salah karena sanksi sosial cenderung bertujuan mempertahankan status quo (kemapanan nilai lama), bukan mempercepat perubahan.|Opsi C salah karena pemberian sanksi justru terkadang memicu ketegangan konflik jangka pendek meskipun tujuannya tertib sosial.|Opsi D salah karena fungsi umum sanksi untuk keadilan bersama, bukan mendominasi kelompok.|Opsi E salah karena tujuannya keteraturan perilaku, bukan penyeragaman kebudayaan."},
+  {soal:"Lembaga sosial tidak berdiri sendiri, melainkan saling berkaitan dalam kehidupan masyarakat. Jika salah satu lembaga tidak berfungsi dengan baik, maka dapat memengaruhi keteraturan sosial secara keseluruhan. Pernyataan tersebut menunjukkan bahwa lembaga sosial berfungsi untuk...",option:["menyeragamkan perilaku","menghambat perubahan sosial","menciptakan konflik laten","membatasi kebebasan individu","menjaga keseimbangan masyarakat"],answer:4,penjelasan:"Opsi E benar karena berdasarkan perspektif fungsionalisme struktural, setiap lembaga sosial saling terikat membentuk suatu sistem untuk menjaga stabilitas dan keseimbangan (ekulibrium) masyarakat.|Opsi A salah karena lembaga sosial mewadahi peran yang berbeda-beda, bukan penyeragaman mutlak.|Opsi B salah karena lembaga sosial juga berfungsi sebagai agen pengarah perubahan yang teratur.|Opsi C salah karena fungsi lembaga adalah meredam konflik latent menjadi manifest yang konstruktif.|Opsi D salah karena pembatasan dilakukan demi ketertiban bersama, bukan sekadar mengekang kebebasan."},
+  {soal:"Dalam keluarga, orang tua tidak hanya memenuhi kebutuhan ekonomi, tetapi juga menanamkan nilai, norma, dan sikap kepada anak sejak dini melalui interaksi sehari-hari. Fungsi utama lembaga keluarga berdasarkan ilustrasi tersebut adalah...",option:["pengaturan produksi","pembentukan kelas sosial","distribusi kekuasaan","pewarisan nilai dan norma","pengendalian politik"],answer:3,penjelasan:"Opsi D benar karena penanaman nilai, norma, dan pembentukan sikap sejak dini merupakan bagian mendasar dari fungsi sosialisasi atau pewarisan budaya dalam lembaga keluarga.|Opsi A salah karena pemenuhan materi adalah aspek fungsi ekonomi keluarga, bukan penanaman nilai.|Opsi B salah karena institusi keluarga mewariskan kedudukan sosial secara otomatis, bukan bentukan kelas sengaja.|Opsi C dan E salah karena hal tersebut merupakan fungsi manifes dari lembaga politik."},
+  {soal:"Aturan mengenai pernikahan, hak dan kewajiban suami istri, serta pembagian warisan berfungsi mengatur hubungan antaranggota keluarga agar tidak menimbulkan konflik berkepanjangan. Fungsi aturan tersebut dalam lembaga keluarga adalah...",option:["menciptakan keteraturan sosial","memperluas jaringan ekonomi","memperkuat stratifikasi","meningkatkan mobilitas vertikal","membentuk diferensiasi sosial"],answer:0,penjelasan:"Opsi A benar karena keberadaan aturan formal dan nonformal dalam keluarga dibuat agar masing-masing anggota memahami hak-kewajibannya sehingga tercapai integrasi dan keteraturan sosial.|Opsi B salah karena aturan internal pernikahan tidak serta merta didesain khusus memperluas pasar/ekonomi.|Opsi C salah karena aturan tersebut ditujukan demi keharmonisan internal, bukan menajamkan kasta/lapisan.|Opsi D dan E salah karena tidak relevan dengan konteks minimalisasi konflik internal keluarga."},
+  {soal:"Negara melalui lembaga tertentu menetapkan kebijakan yang mengikat seluruh warga untuk mengatur kehidupan bersama, termasuk menentukan arah pembangunan dan pengambilan keputusan publik. Ilustrasi tersebut menunjukkan peran lembaga...",option:["pendidikan","ekonomi","agama","politik","keluarga"],answer:3,penjelasan:"Opsi D benar karena pembuatan kebijakan mengikat, tata kelola pembangunan, pengaturan kekuasaan, dan keputusan publik merupakan domain utama dari lembaga politik.|Opsi A salah karena pendidikan berfokus pada transmisi ilmu pengetahuan dan keterampilan.|Opsi B salah karena lembaga ekonomi bertugas mengelola produksi, distribusi, dan konsumsi kebutuhan materi.|Opsi C salah karena lembaga agama berurusan dengan pemenuhan kebutuhan batin dengan Tuhan.|Opsi E salah karena lembaga keluarga berurusan dengan lingkaran domestik/reproduksi."},
+  {soal:"Sekolah tidak hanya berperan menyampaikan materi pelajaran, tetapi juga membentuk sikap disiplin, tanggung jawab, dan kerja sama antar peserta didik. Peran tersebut menunjukkan lembaga pendidikan sebagai...",option:["media kontrol represif","pengatur kekuasaan","sarana pewarisan budaya","alat distribusi kekayaan","pembentuk kelas sosial"],answer:2,penjelasan:"Opsi C benar karena pembentukan karakter, sikap kedisiplinan, nilai moral, dan kemampuan kerja sama kelompok merupakan manifestasi dari transmisi nilai sosial budaya (sarana pewarisan budaya).|Opsi A salah karena penanaman karakter di sekolah bersifat formatif/preventif, bukan represif.|Opsi B salah karena kekuasaan diatur dalam lembaga politik.|Opsi D salah karena kekayaan dikelola oleh lembaga ekonomi.|Opsi E salah karena fungsi manifes sekolah adalah memberikan kesempatan mobilitas, bukan sengaja membuat kasta kelas."},
+  {soal:"Dalam kehidupan bermasyarakat, ajaran agama menjadi pedoman perilaku individu dalam menentukan mana yang dianggap baik dan buruk, pantas dan tidak pantas. Dampak utama keberadaan lembaga agama adalah...",option:["membatasi interaksi sosial","meniadakan norma lain","meningkatkan kompetisi sosial","menghilangkan perbedaan budaya","menciptakan standar moral bersama"],answer:4,penjelasan:"Opsi E benar karena fungsi fundamental dari lembaga agama adalah menyediakan sebuah sistem keyakinan mutlak yang menjadi basis penentuan moralitas standar (baik-buruk) bagi para pemeluknya.|Opsi A salah karena ajaran agama justru menganjurkan interaksi sosial yang harmonis dan tolong-menolong.|Opsi B salah karena lembaga agama justru berjalan beriringan dengan norma hukum dan adat.|Opsi C salah karena agama menekankan solidaritas dan kedamaian, bukan persaingan destruktif.|Opsi D salah karena agama dapat berasimilasi dengan kebudayaan tanpa harus memusnahkannya."},
+  {soal:"Perusahaan mengatur kegiatan produksi, distribution, dan konsumsi barang agar kebutuhan masyarakat dapat terpenuhi secara berkelanjutan. Aktivitas tersebut mencerminkan fungsi lembaga ekonomi dalam...",option:["mengatur stratifikasi sosial","menjaga stabilitas politik","membentuk identitas budaya","mengendalikan moral masyarakat","memenuhi kebutuhan hidup"],answer:4,penjelasan:"Opsi E benar karena fungsi pokok dari eksistensi lembaga ekonomi di mana pun adalah mengatur produksi dan distribusi sumber daya guna pemenuhan materi kebutuhan hidup sehari-hari manusia.|Opsi A salah karena pelapisan sosial terbentuk secara alamiah/struktural akibat kelangkaan barang berharga, bukan fungsi operasional inti perusahaan.|Opsi B, C, dan D salah karena masing-masing merupakan fungsi utama dari lembaga politik, agama/pendidikan."},
+  {soal:"Sekolah secara tidak langsung mengurangi intensitas pengawasan orang tua karena anak menghabiskan sebagian besar waktunya di lingkungan sekolah. Fenomena tersebut merupakan contoh dari...",option:["fungsi normatif","fungsi laten","fungsi struktural","fungsi manifes","fungsi instrumental"],answer:1,penjelasan:"Opsi B benar karena fungsi laten adalah dampak tersembunyi, tidak disadari, atau tidak menjadi tujuan utama dari pendirian suatu lembaga sosial (pengalihan pengawasan anak dari orang tua ke guru).|Opsi D salah karena fungsi manifes sekolah adalah fungsi yang disadari dan nyata tertulis (seperti memberikan ilmu dan keterampilan kerja).|Opsi A, C, dan E bukan pembagian klasifikasi utama dampak fungsi lembaga dalam sosiologi."},
+  {soal:"Tujuan utama sekolah mencetak peserta didik agar memiliki pengetahuan dan keterampilan yang dibutuhkan masyarakat. Tujuan tersebut menunjukkan fungsi lembaga pendidikan yang bersifat...",option:["simbolik","laten","integratif","kultural","manifes"],answer:4,penjelasan:"Opsi E benar karena mencetak generasi berwawasan, cerdas, berketerampilan, dan siap kerja merupakan fungsi manifes (fungsi utama, disadari, dan dikehendaki) dari lembaga pendidikan.|Opsi B salah karena fungsi laten bersifat tidak disadari (contoh: memperpanjang masa remaja atau menunda pernikahan).|Opsi A, C, dan D bukan jenis fungsi primer dalam kategorisasi lembaga pendidikan sosiologis."},
+  {soal:"Lembaga sosial memberikan pedoman bertindak agar individu mengetahui cara bersikap ketika menghadapi berbagai situasi dalam kehidupan bermasyarakat. Fungsi umum lembaga sosial berdasarkan pernyataan tersebut adalah...",option:["mempercepat konflik","meniadakan perbedaan","menghambat integrasi","memberikan pedoman perilaku","membatasi kreativitas"],answer:3,penjelasan:"Opsi D benar karena secara eksplisit teks soal menyatakan bahwa lembaga sosial berfungsi memberikan arahan, tata cara, atau pedoman perilaku bagi individu dalam berinteraksi.|Opsi A dan C salah karena lembaga sosial dirancang untuk meredam konflik dan menyokong integrasi.|Opsi B salah karena fungsi lembaga adalah menyelaraskan perbedaan, bukan menghilangkan keberagaman.|Opsi E salah karena aturan ada untuk ketertiban, bukan membunuh kreativitas positif."},
+  {soal:"Ketika masyarakat menaati norma dan aturan yang berlaku sehingga kehidupan berjalan teratur, kondisi tersebut disebut...",option:["konflik sosial","penyimpangan sosial","disorganisasi sosial","diferensiasi sosial","tertib sosial"],answer:4,penjelasan:"Opsi E benar karena tertib sosial (social order) adalah suatu kondisi kehidupan masyarakat yang aman, dinamis, dan teratur sebagai hasil dari kepatuhan warga terhadap penerapan nilai dan norma secara konsisten.|Opsi A salah karena konflik berarti pertentangan.|Opsi B salah karena penyimpangan adalah bentuk pelanggaran norma.|Opsi C salah karena disorganisasi berarti pudarnya nilai/norma sehingga memicu kekacauan."},
+  {soal:"Dalam kehidupan sekolah, peraturan dibuat untuk menciptakan ketertiban bersama. Ketika seorang siswa terbukti melanggar aturan sekolah, pihak sekolah memberikan sanksi tegas agar pelanggaran serupa tidak terulang kembali dan menjadi pelajaran bagi siswa lainnya. Tindakan tersebut menunjukkan fungsi sanksi sosial sebagai...",option:["sarana pemberian penghargaan","alat pembentukan mobilitas sosial","bentuk sosialisasi primer","alat kontrol represif","wujud adaptasi sosial"],answer:3,penjelasan:"Opsi D benar karena sanksi tegas yang dijatuhkan pasca-pelanggaran terjadi agar kondisi tertib tegak kembali digolongkan sebagai tindakan kontrol atau pengendalian sosial represif.|Opsi A salah karena sanksi di atas bersifat hukuman (punishment), bukan penghargaan (reward).|Opsi B salah karena pemberian hukuman tidak bertujuan menaikkan status kelas siswa.|Opsi C salah karena lingkungan sekolah dikategorikan sebagai agen sosialisasi sekunder."},
+  {soal:"Bagaimana lembaga pengadilan berfungsi sebagai pengendalian sosial dalam mewujudkan tertib sosial?",option:["Dengan memberi pendidikan moral kepada masyarakat","Dengan menanamkan nilai religius","Dengan menegakkan hukum dan memberi sanksi tegas","Dengan menyebarluaskan informasi melalui media massa","Dengan menjaga tradisi adat turun-temurun"],answer:2,penjelasan:"Opsi C benar karena tugas pokok dan wewenang manifes lembaga pengadilan adalah menegakkan supremasi hukum formal, mengadili perkara pelanggaran, dan menjatuhkan vonis/sanksi hukum konkrit.|Opsi A dan B salah karena hal tersebut merupakan domain utama lembaga pendidikan dan lembaga agama.|Opsi D salah karena menyebarkan berita adalah peranan media massa.|Opsi E salah karena penjagaan adat lokal dijalankan oleh lembaga adat."},
+  {soal:"Indonesia merupakan masyarakat majemuk yang terdiri atas beragam suku, agama, budaya, dan latar belakang sosial. Dalam kondisi seperti ini, pengendalian sosial menjadi sangat penting agar kehidupan bermasyarakat tetap berjalan harmonis. Pengendalian sosial diperlukan agar...",option:["perbedaan dapat dihilangkan","konflik selalu terjadi","norma tidak berkembang","keteraturan sosial tetap terjaga","perubahan sosial terhambat"],answer:3,penjelasan:"Opsi D benar karena esensi mendasar dari dijalankannya kontrol atau pengendalian sosial dalam kondisi kemajemukan tinggi adalah demi meredam gesekan horizontal dan menjaga keteraturan sosial.|Opsi A salah karena pengendalian sosial mengelola perbedaan agar harmonis, bukan memusnahkannya.|Opsi B salah karena kontrol sosial ada justru untuk meminimalisasi konflik.|Opsi C dan E salah karena pengendalian sosial tidak ditujukan untuk membuat masyarakat mandek/statis."},
+  {soal:"Desa X menghadapi konflik pertanian karena distribusi air tidak merata. Tokoh masyarakat menginisiasi musyawarah desa dan menetapkan kesepakatan bersama. Hal ini paling mencerminkan peran lembaga sosial...",option:["Pengadilan","Media massa","Adat","Polisi","Tokoh masyarakat"],answer:4,penjelasan:"Opsi E benar karena penyelesaian masalah diselesaikan secara lokal kekeluargaan melalui intervensi inisiatif serta kepemimpinan informal dari figur tokoh masyarakat setempat.|Opsi A dan D salah karena tidak menempuh jalur pidana/perdata ke aparat penegak hukum kenegaraan.|Opsi C salah karena sengketa air diselesaikan melalui forum musyawarah mufakat kontemporer desa, bukan ritual hukum adat kaku."},
+  {soal:"Fungsi utama lembaga sosial yang memberikan pedoman kepada masyarakat tentang cara bersikap dalam menghadapi masalah adalah...",option:["Menjaga keutuhan masyarakat","Memberikan arahan untuk sistem pengendalian sosial","Memberikan pedoman bertingkah laku","Menyediakan sistem pengawasan masyarakat","Menjamin kehidupan masyarakat"],answer:2,penjelasan:"Opsi C benar karena fungsi direktif yang paling mendasar dari pranata sosial adalah memformulasikan norma konkrit sebagai kompas atau pedoman bertingkah laku sehari-hari bagi individu.|Opsi A adalah fungsi integratif tingkat makro.|Opsi B dan D merupakan manifestasi dari fungsi pengendalian sosial, bukan sekadar penentu cara bersikap."},
+  {soal:"Salah satu ciri lembaga sosial adalah adanya ideologi atau sistem gagasan yang dianggap ideal oleh anggotanya, contohnya adalah ideologi...",option:["Pancasila pada lembaga ekonomi","Demokrasi pada lembaga politik","Kapitalisme pada lembaga agama","Komunisme pada lembaga keluarga","Liberalisme pada lembaga agama"],answer:1,penjelasan:"Opsi B benar karena sistem gagasan atau ideologi demokrasi merupakan fondasi nilai ideal dan resmi yang menggerakkan roda operasional lembaga politik modern (misal di Indonesia).|Opsi A kurang tepat karena Pancasila adalah asas dasar negara yang menaungi seluruh pranata sosial secara umum, tidak khusus ekonomi saja.|Opsi C, D, dan E salah karena mencampuradukkan paham ekonomi-politik sekuler ekstrem ke dalam ruang domestik/sakral keagamaan."},
+  {soal:"Tipe lembaga sosial yang tumbuh secara tidak sengaja di masyarakat dan biasanya hadir tanpa rencana dari anggota masyarakat adalah...",option:["Crescive institution","Enacted institution","Basic institution","Subsidiary institution","General institution"],answer:0,penjelasan:"Opsi A benar karena menurut klasifikasi kebiasaan atau sistem pembentukannya, Crescive Institution adalah lembaga yang lahir secara tidak sengaja, tumbuh perlahan dari adat kebiasaan masyarakat (contoh: lembaga perkawinan, hak milik).|Opsi B salah karena Enacted Institution adalah lembaga yang sengaja didirikan untuk tujuan tertentu (contoh: lembaga utang piutang, sekolahan).|Opsi C, D, E salah karena didasarkan pada klasifikasi nilai atau penerimaan masyarakat."},
+  {soal:"Tipe lembaga sosial yang dianggap penting karena memiliki nilai-nilai yang mendasar dan tidak bisa digantikan dengan lembaga lain adalah...",option:["Crescive institution","Enacted institution","Basic institution","Subsidiary institution","Cooperative institution"],answer:2,penjelasan:"Opsi C benar karena berdasarkan tingkat kepentingan nilainya, Basic Institution merupakan pranata sosial pokok yang dinilai sangat vital untuk memelihara ketertiban masyarakat (contoh: keluarga, sekolah, negara).|Opsi D salah karena Subsidiary Institution adalah lembaga pelengkap yang nilainya dianggap kurang penting/bisa digantikan (contoh: lembaga rekreasi/hiburan)."},
+  {soal:"Keberagaman suku, agama, dan profesi merupakan kekayaan sosial dalam masyarakat. Namun, keberagaman tersebut dapat menjadi sumber masalah sosial apabila...",option:["dibarengi sikap toleran","muncul prasangka dan stereotip","norma sosial ditaati","lembaga sosial berfungsi baik","terjadi homogenitas sosial"],answer:1,penjelasan:"Opsi B benar karena disintegrasi atau gesekan sosial di dalam struktur kemajemukan selalu dipicu oleh berkembangnya sentimen negatif berupa prasangka (prejudice) dan pelabelan buruk sepihak (stereotip).|Opsi A, C, dan D salah karena ketiga hal tersebut justru merupakan prasyarat mutlak integrasi sosial yang kokoh.|Opsi E salah karena masyarakat multikultural secara alamiah bersifat heterogen, bukan homogen."},
+  {soal:"Stereotip negatif yang dilekatkan pada kelompok tertentu sering kali memicu penilaian sepihak dan perlakuan tidak adil. Apabila hal ini dibiarkan, stereotip berpotensi menimbulkan...",option:["integrasi sosial","mobilitas sosial","konflik sosial","adaptasi budaya","keseimbangan sosial"],answer:2,penjelasan:"Opsi C benar karena generalisasi buruk (stereotip) terhadap kelompok suku/ras tertentu akan membangun tembok kecurigaan antar-kelompok yang lambat laun berujung pada konflik sosial terbuka.|Opsi A, D, dan E salah karena stereotip bersifat destruktif terhadap keharmonisan dan keseimbangan.|Opsi B salah karena tidak ada korelasi linier antara pelabelan buruk dengan perpindahan strata kelas."},
+  {soal:"Walaupun masyarakat bersifat heterogen, terdapat unsur-unsur tertentu yang menunjukkan kesamaan antaranggota masyarakat. Salah satu contoh unsur homogenitas dalam masyarakat adalah...",option:["perbedaan status ekonomi","keberagaman agama","persamaan peran sebagai siswa","perbedaan profesi","variasi budaya daerah"],answer:2,penjelasan:"Opsi C benar karena persamaan status atau peran (misal: sama-sama berstatus sebagai pelajar kelas X SMA) memunculkan ikatan kesamaan nilai dan kepentingan bersama (unsur homogenitas dalam kelompok).|Opsi A, B, D, dan E salah karena semuanya secara definitif merujuk pada konsep heterogenitas atau perbedaan sosial."},
+  {soal:"Perbedaan mencolok antara kelompok masyarakat kaya dan miskin menunjukkan adanya ketimpangan sosial yang berkaitan dengan kedudukan dan akses terhadap sumber daya. Ketimpangan tersebut merupakan dampak dari...",option:["diferensiasi sosial","homogenitas sosial","pelapisan sosial","integrasi sosial","sosialisasi primer"],answer:2,penjelasan:"Opsi C benar karena perbedaan posisi bertingkat (vertikal) di masyarakat yang didasarkan atas kepemilikan aset materi atau ekonomi dinamakan pelapisan sosial atau stratifikasi sosial.|Opsi A salah karena diferensiasi mengacu pada pengelompokan sejajar/horizontal (suku, ras, agama).|Opsi B, D, dan E tidak relevan dengan esensi jurang pembatas kaya dan miskin."},
+  {soal:"Masyarakat yang menilai individu berdasarkan pendidikan, kekuasaan, dan kehormatan menunjukkan bahwa dalam masyarakat tersebut...",option:["bersifat statis","menolak perubahan","menghargai prestasi","menutup mobilitas sosial","mengutamakan keturunan"],answer:2,penjelasan:"Opsi C benar karena pendidikan, pangkat jabatan, dan kehormatan sosial merupakan kriteria penentu pelapisan yang diperoleh melalui perjuangan/usaha keras individu (achieved status), mengindikasikan masyarakat yang menghargai prestasi diri.|Opsi A, B, dan D salah karena kriteria di atas mencirikan masyarakat modern yang dinamis dan terbuka.|Opsi E salah karena faktor keturunan (ascribed status) mendasari sistem feodal/kasta, bukan pendidikan."},
+  {soal:"Di sebuah sekolah menengah, siswa terbiasa memberi salam dan berjabat tangan dengan guru setiap kali bertemu, baik di dalam maupun di luar lingkungan sekolah. Kebiasaan ini tidak hanya dilakukan saat jam pelajaran, tetapi juga ketika bertemu di luar sekolah, seperti di pasar atau acara masyarakat. Meskipun tidak tertulis dalam tata tertib sekolah, perilaku tersebut terus dilakukan oleh siswa dari tahun ke tahun dan menjadi ciri khas sekolah tersebut. Guru dan siswa menganggap perilaku ini sebagai sesuatu yang wajar dan mencerminkan sikap saling menghormati. Berdasarkan narasi di atas, keteraturan sosial yang terbentuk mencerminkan...",option:["keajegan sosial yang dipaksakan melalui peraturan sekolah","pola perilaku sosial yang berkembang secara spontan tanpa nilai sosial","pola sosial yang terbentuk dari kebiasaan berulang dan diterima bersama","keajegan sosial yang bersumber dari ancaman dan sanksi tegas","pola sosial yang bersifat individual dan tidak memengaruhi keteraturan"],answer:2,penjelasan:"Opsi C benar karena suatu perilaku berulang yang terus diwariskan, dijalankan secara sadar, diterima dengan sukarela, dan dipandang baik oleh kelompok dikategorikan sebagai pembentukan Pola Sosial.|Opsi A dan D salah karena kegiatan berjabat tangan ditegaskan di soal berjalan natural dan tidak tertulis dalam tata tertib formal berhukuman.|Opsi B salah karena tindakan tersebut sarat akan kandungan nilai keluhuran moral sopan santun.|Opsi E salah karena perilaku dilakukan secara kolektif bergenerasi."},
+  {soal:"Sikap bijaksana dalam menyikapi keberagaman diperlukan agar kehidupan masyarakat tetap harmonis. Tujuan utama sikap tersebut adalah untuk...",option:["menghilangkan perbedaan","menciptakan dominasi kelompok","mencegah disintegrasi sosial","mempercepat stratifikasi","menumbuhkan persaingan bebas"],answer:2,penjelasan:"Opsi C benar karena toleransi dan kebijakan mengelola kemajemukan ditujukan utama demi mengantisipasi potensi perpecahan bangsa atau disintegrasi sosial.|Opsi A salah karena tujuan sosiologis multikulturalisme adalah merawat perbedaan, bukan melakukan asimilasi paksa.|Opsi B, D, dan E salah karena hal tersebut justru memperlebar ruang ketidakadilan dan bibit konflik horizontal."},
+  {soal:"Kesenjangan ekonomi dalam masyarakat adalah salah satu masalah sosial yang mesti diatasi. Namun, kesenjangan sosial dapat disebut masalah sosial apabila kesenjangan tersebut mencapai tingkat yang mengkhawatirkan dan tidak mampu diatasi pemerintah secara mudah. Berdasarkan pernyataan tersebut, kemiskinan yang terjadi di masyarakat masih termasuk gejala sosial dan belum bisa dikatakan sebagai masalah sosial apabila...",option:["kemiskinan terjadi di kawasan yang kumuh yang penduduknya berpendidikan rendah","pemerintah memang tidak mampu menanggulangi kemiskinan yang terjadi di masyarakat","jumlah orang yang miskin hanya sedikit dan akan mudah di atasi oleh pemerintah dan masyarakat","pihak pemerintah memiliki upaya program penuntasan kemiskinan melalui Dinas Sosial di setiap daerah","kelompok masyarakat miskin diberi kesempatan untuk memperbaiki nasibnya melalui pendidikan nonformal"],answer:2,penjelasan:"Opsi C benar karena sesuai isi teks premis soal, sebuah fenomena kemiskinan baru bergeser tingkat menjadi masalah sosial jika skalanya sudah meluas, mengkhawatirkan, dan sulit ditangani. Jika skalanya masih kecil/sedikit dan mudah ditangani, ia baru berada pada taraf gejala sosial biasa.|Opsi A, B, D, dan E mengarah pada pembahasan karakteristik spasial dan struktural kemiskinan secara umum, tidak membongkar batas definitif antara 'gejala' vs 'masalah sosial' berbasis teks soal."},
+  {soal:"Perhatikan pernyataan-pernyataan berikut.\n(1) Banjir lahar dingin di aliran Kali Boyong akibat erupsi Gunung Merapi menyebabkan banyak sawah dan ladang tertutup batu dan pasir.\n(2) Banyaknya perkara korupsi diajukan ke pengadilan merupakan indikator naiknya penegakan hukum di negara kita.\n(3) Banjir di Kabupaten Y banyak disebabkan oleh air pasang naik dan curah hujan yang tinggi.\n(4) Banyak fasilitas umum yang rusak akibat gempa berkekuatan 8,7 skala Richter di Kota X.\n(5) Tawuran antarwarga kampung di Kabupaten A marak lagi setelah hari raya.\nDari contoh tersebut, gejala alam ditunjukkan oleh pernyataan nomor...",option:["(1), (2), dan (3)","(1), (3), dan (4)","(1), (4), dan (5)","(2), (3), dan (4)","(2), (4), dan (5)"],answer:1,penjelasan:"Opsi B benar karena nomor (1) erupsi merapi, (3) curah hujan tinggi/pasang air laut, dan (4) gempa bumi murni dipicu oleh siklus aktivitas tektonik/meteorologi alamiah planet bumi.|Nomor (2) kasus korupsi mahkamah dan (5) konflik tawuran horizontal massal merupakan contoh konkret dari manifestasi gejala sosial buatan interaksi manusia."},
+  {soal:"Perbedaan gejala sosial mikro, gejala sosial meso, dan gejala sosial makro menurut Norman Blaikie terletak pada...",option:["tinggi rendahnya sanksi bagi pelakunya","watak atau karakter para pendukungnya","bentuk dan jenis gejala yang ditimbulkannya","kekuatan bertahan atau tidaknya gejala itu berlangsung","tingkatan jumlah orang atau warga masyarakat yang melakukannya"],answer:4,penjelasan:"Opsi E benar karena kategorisasi skala Blaikie didasarkan atas besaran cakupan atau kuantitas aktor yang terlibat. Mikro (interaksi tatap muka skala kecil/individu), Meso (kelompok menengah/organisasi), dan Makro (institusi global/skala masyarakat luas).|Opsi A, B, C, dan D salah karena tidak menggambarkan parameter pembagian kuantitas ruang lingkup struktural tersebut."},
+  {soal:"Struktur sosial adalah sebuah tatanan sosial dalam kehidupan masyarakat, yang di dalamnya terkandung...",option:["tahapan proses perubahan yang terjadi di masyarakat di mana individu-individu berusaha untuk menyesuaikan perilakunya","pola perilaku masyarakat yang terkait dengan tuntutan hak dan kewajibannya sebagai anggota masyarakat","hubungan timbal balik antara status dan peranan yang menunjuk pada suatu keteraturan perilaku","beragam adat istiadat dan budaya yang menjadi pedoman warga masyarakat dalam bertingkah laku","suatu kesatuan sosial yang ditandai dengan adanya perbedaan suku bangsa, agama dan adat"],answer:2,penjelasan:"Opsi C benar karena inti penyusun bangunan anatomi struktur sosial makro adalah jalinan interrelasi timbal balik yang ajeg antara perangkat status (kedudukan) dengan peranan (tindakan aktual) anggota kelompok.|Opsi A berfokus pada dinamika agen perubahan.|Opsi B terfokus pada peranan secara parsial.|Opsi D mengarah pada definisi nilai/norma budaya.|Opsi E merupakan pengertian masyarakat majemuk."},
+  {soal:"Struktur sosial adalah seperangkat institusi sosial yang terorganisasi dan pola hubungan yang dilembagakan yang bersama-sama membentuk masyarakat. Jika dilihat secara horizontal, struktur sosial disebut...",option:["multikultural","heterogenitas","integrasi sosial","stratifikasi sosial","diferensiasi sosial"],answer:4,penjelasan:"Opsi E benar karena pembedaan atau klasifikasi masyarakat secara sejajar/horizontal tanpa membedakan tinggi rendahnya tingkatan posisi disebut diferensiasi sosial (contoh: ras, suku, agama, profesi).|Opsi D salah karena stratifikasi sosial adalah pembedaan kelas masyarakat secara vertikal/bertingkat.|Opsi A dan B merupakan gambaran keadaan sosiologis kemajemukannya, bukan nama khusus dimensi strukturnya."},
+  {soal:"Dalam salah satu sistem lapisan sosial di masyarakat, salah satu cirinya adalah terdapat pada masyarakat yang demokratis, yang membuka kesempatan bagi individu yang memiliki kemampuan untuk dapat memperbaiki posisi sosialnya. Berdasarkan ciri tersebut, sistem lapisan sosial yang dimaksud adalah pelapisan sosial...",option:["terbuka","tertutup","majemuk","bertingkat","campuran"],answer:0,penjelasan:"Opsi A benar karena stratifikasi sosial terbuka (open social stratification) memiliki karakteristik utama berupa fleksibilitas mobilitas vertikal naik-turun berdasarkan prestasi, pendidikan, dan usaha mandiri individu.|Opsi B salah karena pelapisan tertutup membelenggu mobilitas individu (posisi ditentukan mutlak lewat kelahiran/kasta).|Opsi E salah karena campuran menggabungkan kasta tertutup di satu aspek dengan kelas terbuka di aspek lainnya."},
+  {soal:"Pakaian yang dipakai A rata-rata adalah pakaian yang ia beli di butik terkenal di kotanya. Hal ini berbeda dengan B. Seluruh pakaiannya ia beli di pasar tradisional di daerahnya. Ilustrasi tersebut merupakan dampak dari...",option:["stratifikasi sosial","diferensiasi sosial","dinamika sosial","struktur sosial","gejala sosial"],answer:0,penjelasan:"Opsi A benar karena perbedaan selera, kemampuan daya beli barang mewah, dan gaya hidup (lifestyle) sandang merupakan cerminan nyata dari tingkatan status ekonomi (stratifikasi sosial) seseorang.|Opsi B salah karena perbedaan butik vs pasar tradisional menandakan beda kelas vertikal, bukan perbedaan sejajar.|Opsi C, D, dan E terlalu luas dan abstrak untuk melabeli kasus pemisahan kelas gaya hidup konsumsi di atas."},
+  {soal:"Berikut ini yang termasuk diferensiasi sosial yang berkaitan dengan fenomena kebutuhan rohani adalah...",option:["ras","klan","etnis","agama","ekonomi"],answer:3,penjelasan:"Opsi D benar karena institusi agama mengurus dimensi spiritualitas batin sekaligus membedakan penganutnya dalam bentuk klasifikasi horizontal (sejajar) tanpa kasta keagamaan formal antar-iman.|Opsi A, B, dan C salah karena ketiganya merupakan jenis diferensiasi yang didasarkan pada ciri fisik/biologis dan garis keturunan primordial.|Opsi E salah karena dimensi ekonomi melahirkan stratifikasi bertingkat."},
+  {soal:"Masyarakat yang multikultural menjadi keunikan bagi Indonesia. Namun, terdapat pula konsekuensi berupa beberapa masalah. Berikut yang tidak termasuk masalah yang dapat timbul akibat multikulturalisme masyarakat Indonesia adalah...",option:["sentimen etnisitas","etnosentrisme","primordialisme","sauvinisme","stereotipe"],answer:3,penjelasan:"Opsi D benar karena sauvinisme adalah paham cinta tanah air/nasionalisme yang ekstrem dan fanatik berlebihan dengan merendahkan negara bangsa lain. Ini masalah hubungan luar negeri/makro negara, bukan gesekan internal kemajemukan suku dalam negeri.|Opsi A, B, C, dan E salah karena semuanya merupakan penyakit sosial internal yang lazim mengancam keutuhan integrasi masyarakat multikultural lokal."},
+  {soal:"Perhatikan faktor-faktor berikut.\n(1) Hak asasi manusia.\n(2) Demokratisasi.\n(3) Nasionalisme.\n(4) Humanisme.\n(5) Globalisme.\nFaktor yang mendorong berkembang pesatnya pemikiran multikulturalisme menurut H.A.R. Tilaar ditunjukkan nomor...",option:["(1), (2) dan (3)","(1), (2) dan (4)","(1), (3) dan (4)","(2), (4) dan (5)","(1), (2) dan (5)"],answer:4,penjelasan:"Opsi E benar karena menurut pakar teoretikus Tilaar, gagasan penghargaan kebudayaan multikultural dunia disokong kuat oleh tiga pilar modernisasi global: Pengakuan kesetaraan hak individu (HAM), keterbukaan politik kebebasan (Demokratisasi), dan konektivitas batas ruang budaya global (Globalisme).|Unsur (3) Nasionalisme klasik dan (4) Humanisme tidak masuk dalam skema trilogi pendorong utama teori tersebut."},
+  {soal:"Manfaat multikulturalisme dalam masyarakat perlu disadari agar kehidupan berdasarkan semangat multikulturalisme dapat dicapai. Berikut yang merupakan sikap yang menunjukkan semangat multikulturalisme adalah...",option:["menyatukan keberagaman","menghormati keberagaman","merendahkan budaya daerah lain","menilai subjektif berdasarkan kelompok sosial","menilai budaya lain dengan standar budaya sendiri"],answer:1,penjelasan:"Opsi B benar karena esensi luhur multikulturalisme bukan memaksa meleburkan identitas lokal menjadi seragam, melainkan memberikan ruang pengakuan, kesetaraan, dan penghormatan tulus atas eksistensi kebudayaan yang ada.|Opsi A salah karena semangatnya adalah merawat perbedaan pluralitas, bukan melakukan asimilasi penyeragaman.|Opsi C, D, dan E merupakan perwujudan dari penyakit etnosentrisme."},
+  {soal:"Struktur sosial mengandung dua konsep penting yaitu status dan peranan. Dalam hal ini peranan merupakan...",option:["kedudukan seseorang yang diperoleh secara otomatis","aspek dinamis dari status seseorang di dalam masyarakat","kumpulan hak dan kewajiban seseorang dalam masyarakat","kombinasi dalam perolehan kedudukan di masyarakat melalui usaha","atribut seseorang yang berkaitan dengan kewajibannya di masyarakat"],answer:1,penjelasan:"Opsi B benar karena peranan (role) didefinisikan secara baku dalam sosiologi sebagai aspek dinamis atau perwujudan konkret dari tindakan seseorang ketika menjalankan hak dan kewajiban sesuai status yang disandangnya.|Opsi A merujuk pada konsep ascribed status.|Opsi C merupakan definisi struktural pasif dari status itu sendiri.|Opsi D merujuk pada mekanisme achieved status."},
+  {soal:"Para ahli banyak mendefinisikan tentang struktur sosial. Secara sederhana, struktur sosial adalah...",option:["Kondisi individu hidup sejalan dengan nilai dan norma yang berlaku di masyarakat","Masyarakat yang memiliki keberagaman perbedaan dengan masyarakat yang lainnya","Hubungan timbal balik antara kelompok-kelompok sosial dan membentuk harmoni sosial","Keseluruhan jalinan antara unsur-unsur sosial yang pokok, yaitu kaidah sosial, lembaga sosial, kelompok sosial, dan lapisan sosial","Perpindahan masyarakat dari lapisan satu ke lapisan sosial yang lain"],answer:3,penjelasan:"Opsi D benar karena defenisi ini merupakan rumusan klasik paling komprehensif dari Profesor Soerjono Soekanto mengenai arti anatomi jalinan unsur statis-dinamis pembentuk struktur kemasyarakatan.|Opsi A merujuk pada konformitas.|Opsi B merujuk pada kemajemukan.|Opsi E merujuk pada konsep mobilitas sosial."},
+  {soal:"Unsur-unsur baku dalam sistem lapisan sosial adalah...",option:["Status dan peranan","Kedudukan dan jabatan","Kelompok dan lembaga sosial","Nilai dan norma sosial","Diferensiasi dan stratifikasi sosial"],answer:0,penjelasan:"Opsi A benar karena pelapisan sosial (stratifikasi) bekerja dengan cara mendistribusikan kriteria berharga masyarakat ke dalam seperangkat kedudukan (status) yang berkonsekuensi pada perbedaan ekspektasi perilaku (peranan) tiap eselon.|Opsi B bermakna sama/redundant karena kedudukan adalah padanan kata dari status.|Opsi D dan E merupakan konsep makro diferensiasi pembagi dimensi, bukan unsur operasional mikro internal pelapisan."},
+  {soal:"Menurut Nasikun, dalam konteks masyarakat Indonesia, struktur sosial dapat dilihat secara...",option:["Berbeda tapi tetap sama","Sama rata dan menyeluruh","Horizontal dan vertikal","Primer dan sekunder","Progress dan regress"],answer:2,penjelasan:"Opsi C benar karena menurut Dr. Nasikun, struktur sosiologis Indonesia unik karena terbagi dua poros: Secara Horizontal ditandai oleh kesatuan sosial berdasarkan suku, adat, ras, dan agama (kemajemukan), sedangkan secara Vertikal ditandai adanya polarisasi tajam lapisan ekonomi atas-bawah (stratifikasi).|Opsi A, B, D, dan E bukan skema analisis dikotomi struktural teoretis milik Nasikun."},
+  {soal:"Kemajemukan yang berhubungan erat dengan pandangan hidup suatu masyarakat menyangkut nilai-nilai yang dianutnya, seperti religi, sistem kekeluargaan, dan ketangguhan, merupakan ciri kemajemukan berdasarkan...",option:["Fisik","Sosial","Budaya","Ekonomi","Politik"],answer:2,penjelasan:"Opsi C benar karena adat istiadat, konsepsi religi ketuhanan, sistem kekerabatan, kesenian, dan worldview (pandangan hidup) dikelompokkan ke dalam rumpun karakteristik diferensiasi budaya (cultural features).|Opsi A merujuk pada fenomena rasial biologis tubuh.|Opsi B merujuk pada pembagian peran/profesi fungsional kerja di masyarakat."},
+  {soal:"Status seseorang mengandung hak dan kewajiban yang mengarahkan perilakunya agar sesuai dengan norma yang ditentukan. Dengan demikian, perilaku yang ditunjukkan dalam masyarakat harus...",option:["menghasilkan sesuatu yang berguna bagi masyarakat","mampu menjadi pemimpin yang diidolakan masyarakat","sesuai dengan status yang disandang oleh orang tersebut","menjadi penentu dalam memberlakukan aturan di masyarakat","dapat mengatur dirinya sendiri hidup di tengah-tengah masyarakat"],answer:2,penjelasan:"Opsi C benar karena integrasi sosial menuntut keteraturan peran, artinya individu wajib mengejawantahkan tindakan aktualnya selaras dengan ekspektasi normatif kedudukan/status sosialnya (peran guru bertindak sebagai pendidik, dsb).|Opsi A, B, dan D terlalu subjektif, mengikat, dan mengarah pada peranan kepemimpinan formal politik saja."},
+  {soal:"Longkangan adalah upacara adat masyarakat nelayan Munjungan di daerah Pacitan. Upacara tersebut dilakukan sebagai ungkapan rasa syukur terhadap Tuhan Yang Maha Esa atas melimpahnya tangkapan hasil laut. Dalam konteks perkembangan saat ini, upacara adat yang dilakukan masyarakat atau kelompok tersebut dapat dipahami sebagai upaya...",option:["memiliki kepedulian tentang pentingnya menghormati keberhasilan orang lain","melestarikan adat kebiasaan yang sudah membudaya secara turun menurun","menanamkan disiplin cara penangkapan ikan bagi masyarakat nelayan","memberikan pengetahuan tentang kesadaran untuk merawat laut","memberi penguatan terhadap kepercayaan yang mereka anut"],answer:1,penjelasan:"Opsi B benar karena pemeliharaan upacara ritual tradisional/adat lokal di era modern bernilai strategis sebagai tindakan transmisi kultural untuk merawat warisan sejarah leluhur agar tidak punah diterjang arus zaman (konservasi budaya).|Opsi A, C, dan D bukan merupakan fungsi laten atau manifes sosiologis utama diselenggarakannya upacara adat pengorbanan sesaji/syukuran tradisional."},
+  {soal:"Meskipun sangat beragam, masyarakat Indonesia dapat hidup berdampingan secara damai dalam semangat persatuan dan kesatuan. Merawat kondisi seperti ini merupakan tanggung jawab seluruh warga Indonesia. Cara merawatnya, antara lain dengan mengembangkan sikap yang...",option:["toleran","egoistis","sauvinis","etnosentris","sentimental"],answer:0,penjelasan:"Opsi A benar karena kelangsungan hidup integrasi nasional di atas fondasi kemajemukan ekstrem hanya bisa dipertahankan jika tiap warga memupuk sikap tenggang rasa, lapang dada, dan menghargai perbedaan (toleransi).|Opsi B, C, dan D merupakan bentuk-bentuk sikap primordial sektarian radikal yang berpotensi memicu keretakan NKRI."},
+  {soal:"Dalam struktur sosial, seorang individu atau kelompok akan cenderung menyesuaikan perilakunya dengan kelompok masyarakatnya. Dengan demikian, struktur sosial memiliki fungsi sebagai pengawas, artinya...",option:["memberi pembinaan secara berkala terhadap individu yang menyimpang dari aturan","sebagai perekat hubungan sosial di dalam masyarakat antara individu dan kelompok","membatasi kegiatan masyarakat yang cenderung dapat menjadi sumber konflik","sebagai penekan kemungkinan terjadinya pelanggaran terhadap nilai dan norma","membangun kesadaran individu atau kelompok yang konsisten dengan aturan"],answer:3,penjelasan:"Opsi D benar karena fungsi pengawas (fungsi kontrol/restriktif) dari struktur sosial bertindak sebagai rem sosial yang menekan, membatasi, atau mempersempit peluang terjadinya deviasi/pelanggaran atas tertib nilai-norma kelompok.|Opsi B mengacu pada fungsi integratif.|Opsi E mengacu pada fungsi sosialisasi formatif."},
+  {soal:"Perwujudan dari stratifikasi sosial dapat dilihat dari segi ekonomi, sosial, politik. Namun, bagi masyarakat Hindu Bali yang masih menganut sistem kasta, pembagian kasta pada masyarakatnya memiliki konsekuensi stratifikasi pada kehidupan...",option:["ekonomi","jabatan","hukum","politik","sosial"],answer:4,penjelasan:"Opsi E benar karena pelapisan kasta keagamaan tradisional Hindu (Brahmana, Ksatria, Waisya, Sudra) berkonsekuensi paling melekat pada aspek interaksi sosial keseharian, garis keturunan, penamaan gelar depan, adat perkawinan, serta kehormatan/prestise kultural.|Kasta tidak mutlak membatasi kekayaan materiil seseorang di era modern (ekonomi) atau posisi birokrasi pemerintahan (politik/jabatan)."},
+  {soal:"Alia pernah dibohongi Lani. Akibatnya, Alia memandang semua orang dari suku asal Lani adalah pembohong. Cara pandang Alia bahwa semua orang dari suku asal Lani adalah pembohong berdasarkan pengalamannya dengan Lani adalah contoh...",option:["prasangka","pendapat","stereotip","gagasan","negatif"],answer:2,penjelasan:"Opsi C benar karena tindakan melakukan generalisasi atau penyamarataan pelabelan karakteristik tertentu (terutama yang buruk) secara kaku kepada seluruh anggota suatu kelompok etnis hanya berdasarkan sampel satu individu disebut stereotip.|Opsi A (prasangka) lebih mengarah pada sikap atau perasaan antipati batin yang belum tentu berupa pelabelan sifat generalisasi kaku."},
+  {soal:"Diferensiasi sosial merupakan klasifikasi terhadap perbedaan status dan peranan secara horizontal. Berikut ini yang merupakan komunitas dengan kesamaan ciri fisik adalah...",option:["ras","klan","agama","suku bangsa","status sosial"],answer:0,penjelasan:"Opsi A benar karena pembedaan kelompok manusia dalam sosiologi yang didasarkan murni atas kesamaan fenotipe lahiriah seperti corak warna kulit, bentuk rambut, bentuk mata, dan raut muka disebut pengelompokan ras.|Opsi B didasarkan kesamaan genealogis/darah.|Opsi C didasarkan kesamaan teologis/iman.|Opsi D didasarkan kesamaan asal usul adat kebudayaan daerah."},
+  {soal:"Dalam masyarakat luas, umumnya ada pembedaan penduduk atau masyarakat ke dalam kelas-kelas yang tersusun secara bertingkat, kelas atas, kelas menengah, dan kelas bawah. Hal tersebut merupakan makna dari...",option:["kelas sosial","gejala sosial","stratifikasi sosial","diferensiasi sosial","pembedaan sosial"],answer:2,penjelasan:"Opsi C benar karena penempatan hierarki populasi ke dalam lapisan-lapisan kelas yang bergradasi secara bertingkat (vertikal) dari atas ke bawah adalah definisi baku dari konsep stratifikasi sosial.|Opsi A (kelas sosial) merupakan unit nama kelompok pengisinya, bukan nama sistem pembedaannya.|Opsi D mengacu pada struktur horizontal."},
+  {soal:"Every citizen has the right to live free from discrimination and threats from various parties. Based on the thoughts of Edwin M. Lemert, the behavior of capitalists who monopoly basic commodities needed by society is included in the form of deviance...",option:["social","moral","political","legal","economic"],answer:4,penjelasan:"Opsi E benar karena kejahatan korporasi berupa penimbunan barang pokok, kartel dagang, dan monopoli pasar komoditas melanggar regulasi tata kelola perniagaan, sehingga dikategorikan sebagai penyimpangan bidang ekonomi.|Opsi A, B, C, dan D kurang spesifik dalam membidik esensi kasus kejahatan sistem pasar finansial tersebut."},
+  {soal:"Perbedaan rumah mewah dan kawasan kumuh atau lingkungan tempat tinggal menunjukkan adanya dampak dari...",option:["diferensiasi sosial","stratifikasi sosial","masalah sosial","struktur sosial","gejala sosial"],answer:1,penjelasan:"Opsi B benar karena segregasi atau pemisahan spasial pemukiman (real estate mewah vs slum area/kampung kumuh) merepresentasikan kepemilikan modal kekayaan finansial bertingkat di masyarakat (efek stratifikasi sosial).|Opsi A salah karena pemisahan rumah mewah-kumuh mencerminkan perbedaan derajat vertikal yang timpang, bukan sejajar."},
+  {soal:"Negara Indonesia yang terdiri dari ribuan pulau, menyebabkan terbentuknya suku-suku bangsa yang saling terisolasi. Hal ini menciptakan keragaman budaya, adat istiadat, bahasa dan kepercayaan. Faktor multikulturalisme tersebut disebabkan oleh...",option:["kondisi iklim","letak geografis","kondisi geografis","kondisi masyarakat","kondisi struktur tanah"],answer:2,penjelasan:"Opsi C benar karena bentukan fisik kepulauan nusantara yang terpisah oleh lautan (kondisi geografis) memaksa nenek moyang mengalami isolasi geografis, sehingga melahirkan sub-kebudayaan dan suku yang mandiri dan beraneka ragam.|Opsi B salah karena letak geografis merujuk pada posisi silang strategis antar-benua/samudra yang berakibat pada masuknya foreign culture luar, bukan pembentukan isolasi internal pulau."},
+  {soal:"Kesetaraan moral mengakui bahwa setiap warga memiliki nilai yang sama, baik anak-anak maupun orang dewasa. Berikut yang termasuk bentuk implementasi kesetaraan moral adalah...",option:["pembagian sumber daya secara adil dan merata","persamaan hak berpartisipasi dalam pemilu","menghargai pendapat orang lain","menerapkan hukum secara adil","merendahkan status orang lain"],answer:2,penjelasan:"Opsi C benar karena kesetaraan moral (moral equality) menekankan pada pengakuan hakiki bahwa setiap individu memiliki martabat manusiawi yang sama nilainya, yang paling mendasar diwujudkan melalui sikap saling menghormati hak bicara dan opini orang lain tanpa memandang umur/status.|Opsi A masuk kategori kesetaraan ekonomi.|Opsi B masuk kategori kesetaraan politik.|Opsi D masuk kategori kesetaraan hukum."},
+  {soal:"Tiap orang tidak dapat dipisahkan dari budaya atau ikatan sosial di sekitarnya. Akan tetapi, dalam kehidupan sosial yang multikultur, tiap orang wajib memiliki keterbukaan pandangan untuk memahami dan menerima perbedaan yang ada. Seseorang yang memiliki perasaan sangat menjunjung tinggi ikatan sosial yang ia bawa sejak lahir dan memaksakannya dalam setiap kesempatan adalah contoh sikap yang disebut...",option:["primordialisme","etnosentrisme","eksklusivisme","ekstremisme","stereotipe"],answer:0,penjelasan:"Opsi A benar karena paham atau loyalitas berlebihan terhadap ikatan sosial lama yang dibawa sejak lahir (seperti suku asal, ras, tradisi keluarga, klan daerah) dinamakan primordialisme.|Opsi B salah karena etnosentrisme setingkat lebih lanjut, yaitu menggunakan kebudayaan sendiri sebagai tolok ukur menghakimi dan merendahkan kebudayaan suku lain."},
+  {soal:"Terciptanya kondisi yang harmonis pada tiap kelompok masyarakat yang berbeda untuk saling menghargai dan bukan sekadar pengakuan merupakan tujuan dari pluralisme. Hal ini sesuai dengan prinsip...",option:["demokrasi dan HAM","hedonisme dan kapitalisme","kapitalisme dan industrialisasi","globalisasi dan modernisasi","modernisasi dan westernisasi"],answer:0,penjelasan:"Opsi A benar karena perlindungan hak kebebasan berekspresi tiap entitas minoritas (pluralisme) berakar kuat pada nilai-nilai kebebasan berpendapat (Demokrasi) dan penegakan hak asasi dasar manusia (HAM).|Opsi B, C, D, dan E salah karena membawa paham-paham materialistis, industri, ekonomi liberal, dan barat yang kontradiktif dengan nilai murni pluralisme sosiologis."},
+  {soal:"Seorang siswa sangat ingin mendapatkan nilai tertinggi di kelasnya untuk membahagiakan orang tuanya, namun ia enggan belajar keras. Akhirnya, ia memilih untuk menyontek saat ujian berlangsung. Berdasarkan teori adaptasi Robert K. Merton, perilaku siswa tersebut dikategorikan ke dalam bentuk...",option:["Konformitas","Inovasi","Ritualisme","Retretisme","Pemberontakan"],answer:1,penjelasan:"Opsi B benar karena inovasi merupakan bentuk adaptasi di mana seseorang menerima tujuan sukses yang ditetapkan masyarakat (nilai tinggi), namun menolak sarana yang sah (belajar) dan menggunakan cara baru yang melanggar aturan (menyontek).|Opsi A salah karena konformitas berarti menerima baik tujuan maupun sarana yang sah.|Opsi C salah karena ritualisme menolak tujuan sukses tetapi tetap menjalankan cara-cara rutin.|Opsi D salah karena retretisme berarti menarik diri dengan menolak tujuan sekaligus sarana.|Opsi E salah karena pemberontakan bertujuan mengganti tujuan dan sarana lama dengan yang baru."},
+  {soal:"Pak Joko tetap pergi bekerja ke kantor setiap hari tepat waktu dan mematuhi semua regulasi perusahaan dengan sangat ketat, meskipun ia sadar bahwa ia tidak akan pernah naik jabatan atau mendapatkan kenaikan gaji lagi. Perilaku Pak Joko merupakan contoh adaptasi...",option:["Konformitas","Inovasi","Ritualisme","Retretisme","Pemberontakan"],answer:2,penjelasan:"Opsi C benar karena ritualisme terjadi ketika seseorang menolak atau mengabaikan tujuan kultural (seperti kesuksesan ekonomi atau kenaikan jabatan), tetapi tetap mematuhi sarana institusional secara kaku (bekerja rutin dan taat aturan).|Opsi A salah karena konformitas masih memperjuangkan tujuan kesuksesan.|Opsi B salah karena inovasi menghalalkan segala cara demi tujuan.|Opsi D salah karena retretisme berarti berhenti bekerja dan menarik diri dari masyarakat.|Opsi E salah karena tidak ada upaya merombak struktur organisasi perusahaan."},
+  {soal:"Menurut Robert K. Merton, keadaan anomie atau ketegangan struktur sosial dalam suatu masyarakat dipicu oleh adanya...",option:["Lemahnya pengawasan aparat penegak hukum di lingkungan masyarakat","Ketidakseimbangan antara tujuan kultural yang dicita-citakan dengan sarana sah yang tersedia","Masuknya unsur kebudayaan asing yang merusak moral generasi muda","Kurangnya sosialisasi nilai dan norma dari orang tua kepada anak sejak dini","Pertentangan kelas sosial antara kelompok pemilik modal dan kelompok buruh"],answer:1,penjelasan:"Opsi B benar karena anomie menurut Merton terjadi ketika masyarakat menekankan tujuan sukses materi tertentu, namun struktur sosial membatasi akses sarana yang sah bagi sebagian kelompok untuk mencapainya.|Opsi A dan D mengarah pada teori kontrol sosial, bukan teori anomie Merton.|Opsi C merupakan pandangan kultural umum, bukan struktural.|Opsi E merupakan basis teori konflik Karl Marx."},
+  {soal:"Seorang pemuda yang frustrasi karena terus-menerus gagal mendapatkan pekerjaan yang layak memutuskan untuk keluar dari lingkungan sosialnya, menganggur, dan menghabiskan waktunya sebagai pecandu narkoba. Perilaku pemuda ini mencerminkan bentuk adaptasi...",option:["Konformitas","Inovasi","Ritualisme","Retretisme","Pemberontakan"],answer:3,penjelasan:"Opsi D benar karena retretisme (penarikan diri) ditunjukkan oleh penolakan terhadap tujuan kultural (kesuksesan kerja) sekaligus menolak sarana sosial yang sah, lalu melarikan diri dari realitas.|Opsi A salah karena konformis tetap berusaha di jalur resmi.|Opsi B salah karena inovator akan melakukan kejahatan ekonomi aktif.|Opsi C salah karena ritualis tetap setia bekerja meski tanpa ambisi.|Opsi E salah karena subjek tidak menawarkan ideologi alternatif untuk melakukan perubahan sistem."},
+  {soal:"Kelompok gerakan radikal menolak sistem ekonomi dan politik yang berlaku di suatu negara. Mereka berkumpul dan membentuk komunitas mandiri dengan aturan serta sistem penukaran barang baru yang dianggap lebih adil melalui jalur revolusi. Tindakan kelompok ini mencerminkan adaptasi...",option:["Konformitas","Inovasi","Ritualisme","Retretisme","Pemberontakan"],answer:4,penjelasan:"Opsi E benar karena pemberontakan (rebellion) ditandai dengan penolakan terhadap tujuan dan sarana yang ada saat ini, yang dibarengi dengan upaya aktif untuk menggantikannya dengan struktur tujuan dan sarana yang baru.|Opsi A, B, C, dan D salah karena keempat tipe adaptasi tersebut masih beroperasi dan merespons di dalam kerangka kerja struktur sosial lama tanpa berniat meruntuhkannya."},
+  {soal:"Rara belajar dengan tekun, mengikuti bimbingan belajar, dan berdoa agar bisa lulus ujian masuk perguruan tinggi negeri impiannya. Perilaku Rara dalam menghadapi tuntutan masyarakat untuk berpendidikan tinggi merupakan contoh nyata dari...",option:["Konformitas","Inovasi","Ritualisme","Retretisme","Pemberontakan"],answer:0,penjelasan:"Opsi A benar karena konformitas adalah bentuk adaptasi paling umum di mana individu menerima tujuan budaya (lulus kuliah) dan menggunakan sarana-sarana yang sah yang disediakan masyarakat (belajar tekun).|Opsi B salah karena tidak ada pelanggaran aturan atau jalan pintas ilegal.|Opsi C salah karena tujuan lulus kuliah tetap dikejar secara aktif.|Opsi D salah karena subjek menghadapi realitas, bukan menghindar.|Opsi E salah karena subjek mematuhi sistem seleksi resmi."},
+  {soal:"Seorang pengendara motor sesekali terpaksa menerobos lampu merah karena sedang terburu-buru mengantar obat untuk ibunya yang sakit. Tindakan ini merupakan pelanggaran hukum ringan yang bersifat sementara dan tidak mengubah pandangan umum masyarakat sekitarnya mengenai kepribadian pengendara tersebut. Berdasarkan teori Edwin M. Lemert, fenomena ini dikategorikan sebagai...",option:["Penyimpangan primer","Penyimpangan sekunder","Penyimpangan kelompok","Penyimpangan institusional","Penyimpangan gaya hidup"],answer:0,penjelasan:"Opsi A benar karena penyimpangan primer (primary deviance) bersifat temporer, tidak dilakukan terus-menerus, dan tidak sampai membuat pelaku mendapat cap permanen sebagai penjahat oleh masyarakat.|Opsi B salah karena penyimpangan sekunder bersifat kronis dan mengubah identitas pelaku.|Opsi C salah karena tindakan dilakukan secara individual.|Opsi D dan E bukan penggolongan utama dalam teori pelabelan Lemert."},
+  {soal:"Andi sering dituduh dan dicap sebagai 'pencuri' oleh warga kampungnya hanya karena pernah tidak sengaja membawa pulang pulpen milik temannya. Merasa frustrasi dan sakit hati karena terus-menerus dikucilkan, Andi akhirnya memutuskan untuk bergabung dengan komplotan begal motor sekalian. Perilaku Andi ini merupakan bentuk dari...",option:["Penyimpangan primer","Penyimpangan sekunder","Penyimpangan situasional","Penyimpangan kultural","Penyimpangan siber"],answer:1,penjelasan:"Opsi B benar karena penyimpangan sekunder (secondary deviance) terjadi setelah individu menerima cap negatif (labelling) dari masyarakat, menginternalisasinya, lalu melakukan tindakan menyimpang yang lebih berat sebagai respons terhadap cap tersebut.|Opsi A salah karena tahap awal ketidaksengajaan pulpen sudah terlewati.|Opsi C, D, dan E bukan tipe penyimpangan yang dimaksud dalam siklus teori pelabelan Lemert."},
+  {soal:"Inti teoretis dari gagasan Edwin M. Lemert mengenai proses terbentuknya penyimpangan sekunder dalam sosiologi menekankan pada...",option:["Kerusakan struktur otak atau faktor genetik bawaan lahir pelaku","Lemahnya internalisasi nilai agama dalam keluarga broken home","Reaksi sosial berupa pemberian cap (labelling) yang mengubah konsep diri pelaku","Ketidakmampuan individu menahan dorongan nafsu materiil","Kondisi lingkungan fisik pemukiman yang padat dan kumuh"],answer:2,penjelasan:"Opsi C benar karena teori pelabelan Lemert berfokus pada bagaimana stigma atau cap buruk dari reaksi sosial masyarakat memaksa individu membangun identitas diri baru sebagai penyimpang.|Opsi A merupakan ranah kriminologi positivis biologis.|Opsi B dan D mengarah pada pendekatan moralistik/psikologis.|Opsi E merupakan pendekatan ekologi sosial Mazhab Chicago."},
+  {soal:"Seorang siswa yang pernah satu kali ketahuan menyontek terus-menerus diawasi secara berlebihan oleh guru dan dijauhi teman-temannya yang melabelinya sebagai 'penipu'. Dampak jangka panjang dari proses labelling tersebut bagi masa depan psikologi sosial siswa adalah...",option:["Siswa akan termotivasi untuk belajar lebih giat lagi","Siswa akan mengalami peningkatan status sosial vertikal","Siswa berpotensi mempercayai cap tersebut lalu mengulangi penyimpangan serupa","Masyarakat sekolah akan langsung melupakan kesalahan siswa","Hubungan sosial antara guru dan siswa menjadi semakin harmonis"],answer:2,penjelasan:"Opsi C benar karena menurut Lemert, penempelan stigma sosial secara terus-menerus memicu efek 'self-fulfilling prophecy', di mana pelaku mulai membenarkan cap tersebut dan memantapkan diri dalam perilaku menyimpang.|Opsi A, B, D, dan E kontradiktif dengan dampak destruktif dari proses pemberian label sosial negatif."},
+  {soal:"Tokoh sosiologi yang mencetuskan pembagian karakteristik penyimpangan sosial menjadi penyimpangan primer dan penyimpangan sekunder melalui pendekatan interaksionisme simbolik adalah...",option:["Robert K. Merton","Edwin H. Sutherland","Edwin M. Lemert","George Herbert Mead","Charles H. Cooley"],answer:2,penjelasan:"Opsi C benar karena Edwin M. Lemert adalah sosiolog yang mengenalkan konsep diferensiasi penyimpangan primer dan sekunder dalam bukunya 'Social Pathology'.|Opsi A terkenal dengan Teori Anomie.|Opsi B terkenal dengan Teori Asosiasi Diferensial.|Opsi D dan E terkenal dengan teori perkembangan diri dan cermin diri."},
+  {soal:"Seorang mantan narapidana yang telah bertobat dan keluar dari lembaga pemasyarakatan mencoba melamar pekerjaan secara jujur. Namun, semua perusahaan menolaknya karena status mantan narapidana miliknya. Akibat penolakan sosial yang kaku ini, ia terdesak ekonomi dan kembali merampok toko. Kasus ini membuktikan bahwa...",option:["Penyimpangan primer selalu disebabkan oleh faktor ekonomi","Penyimpangan sekunder dapat dipicu oleh penolakan masyarakat untuk menghapus label buruk","Lembaga penjara berhasil mengubah tabiat buruk pelaku secara total","Perampokan toko merupakan bentuk adaptasi konformitas","Masyarakat selalu bersikap objektif dan adil kepada semua orang"],answer:1,penjelasan:"Opsi B benar karena ketidakmampuan masyarakat untuk menerima kembali mantan pelanggar norma dan kebiasaan mempertahankan label buruk merintangi proses rehabilitasi sosial, memaksa individu kembali ke dunia hitam (penyimpangan sekunder).|Opsi A salah karena kasus di atas membahas siklus penyimpangan lanjutan (sekunder).|Opsi C, D, dan E bertolak belakang dengan isi narasi kasus."},
+  {soal:"Seorang remaja yang awalnya dikenal rajin dan santun berubah menjadi gemar bolos sekolah dan ikut balapan liar setelah ia sering berkumpul dengan kelompok pemuda di dekat terminal bus. Berdasarkan teori Asosiasi Diferensial Edwin H. Sutherland, fenomena penyimpangan ini terjadi karena...",option:["Adanya kelainan psikologis dalam diri remaja tersebut","Proses pembelajaran kebudayaan menyimpang melalui interaksi intim dengan kelompok baru","Kegagalan pemerintah dalam menyediakan fasilitas sirkuit balap resmi","Pemberian label buruk dari pihak sekolah sejak awal","Ketimpangan ekonomi antara remaja tersebut dengan teman sekelasnya"],answer:1,penjelasan:"Opsi B benar karena Teori Asosiasi Diferensial menyatakan bahwa perilaku menyimpang bukanlah bawaan lahir, melainkan dipelajari dari sirkel pertemanan dekat melalui transmisi kultural nilai, teknik, dan rasionalisasi penyimpangan.|Opsi A mengacu pada teori psikologi.|Opsi C mengabaikan aspek interaksi sosial.|Opsi D mengacu pada teori labelling.|Opsi E mengacu pada teori konflik/ketimpangan materi."},
+  {soal:"Teori Asosiasi Diferensial (Differential Association Theory) yang dikembangkan oleh Edwin H. Sutherland menegaskan bahwa proses pengadopsian perilaku menyimpang oleh seseorang berjalan searah dengan...",option:["Intensitas, frekuensi, durasi, dan prioritas hubungan dengan agen penyimpang","Tinggi rendahnya pendapatan per kapita orang tua pelaku","Jumlah kuantitas anggota aparat kepolisian di wilayah tersebut","Banyaknya tontonan kekerasan di media massa televisi","Luasnya wilayah persebaran hutan atau kondisi geografis alam"],answer:0,penjelasan:"Opsi A benar karena Sutherland merumuskan bahwa efektivitas pembelajaran perilaku menyimpang sangat ditentukan oleh variabel keintiman hubungan: frekuensi (seringnya), durasi (lamanya), prioritas (kapan dimulainya), dan intensitas (kedekatan emosional) interaksi.|Opsi B, C, D, dan E bukan merupakan variabel operasional utama dalam formulasi teori Sutherland."},
+  {soal:"Di dalam lembaga pemasyarakatan, seorang pemuda yang awalnya hanya ditangkap karena kasus pencurian kecil justru diajarkan teknik membobol brankas dan memalsukan dokumen oleh para narapidana senior. Ilustrasi tersebut memvalidasi asumsi teori Sutherland bahwa kejahatan yang dipelajari mencakup...",option:["Kebutuhan biologis manusia untuk bertahan hidup","Teknik pelaksanaan kejahatan beserta arah khusus motif dan rasionalisasinya","Rasa penyesalan yang mendalam atas kesalahan masa lalu","Cara mendapatkan pengampunan dari aparat pengadilan","Upaya merombak tata hukum negara agar lebih liberal"],answer:1,penjelasan:"Opsi B benar karena menurut Sutherland, proses belajar menyimpang tidak hanya mencakup motivasi abstrak, tetapi juga mencakup hal-hal taktis operasional seperti teknik konkrit melakukan kejahatan beserta pembenaran moral atas tindakan tersebut.|Opsi A, C, D, dan E tidak relevan dengan esensi transfer ilmu kejahatan antar-aktor di dalam sel penjara pada teks soal."},
+  {soal:"Guna mengantisipasi agar anak-anak mereka tidak meniru perilaku menyimpang seperti merokok atau tawuran, para orang tua di Perumahan Asri sepakat membatasi jam main luar rumah dan selektif memantau sirkel pertemanan anak. Kebijakan para orang tua ini secara sosiologis didasarkan pada logika berpikir teori...",option:["Anomie Merton","Fungsionalisme Durkheim","Konflik Karl Marx","Asosiasi Diferensial Sutherland","Kasta Max Weber"],answer:3,penjelasan:"Opsi D benar karena tindakan memotong rantai interaksi dengan kelompok buruk didasarkan pada pemikiran Sutherland bahwa jika anak dijauhkan dari sirkel pengajar kultur menyimpang, maka potensi penularan perilaku menyimpang dapat ditekan.|Opsi A, B, C, dan E tidak menitikberatkan analisisnya pada proses transmisi mikro antar-teman sebaya."},
+  {soal:"Seseorang yang dibesarkan sejak bayi di dalam lingkungan keluarga yang mengoperasikan bisnis perjudian ilegal memiliki kecenderungan besar memandang judi sebagai hal yang biasa dan terampil memainkannya saat dewasa. Alasan sosiologis yang tepat berdasarkan teori asosiasi diferensial adalah...",option:["Bakat berjudi mengalir melalui genetik orang tua","Anak tersebut mengalami disorientasi mental permanen","Anak mengalami proses alih budaya menyimpang yang intensif sejak dini","Pemerintah tidak memberikan bantuan modal usaha alternatif","Nilai norma masyarakat luas mengizinkan judi ilegal"],answer:2,penjelasan:"Opsi C benar karena sosialisasi primer di dalam sub-kultur menyimpang (keluarga judi) membuat anak menyerap definisi normatif bahwa judi adalah perilaku wajar, lengkap dengan internalisasi keterampilan judinya.|Opsi A keliru karena sosiologi menolak determinisme biologis kaku untuk perilaku sosial.|Opsi B, D, dan E tidak sesuai dengan pisau analisis asosiasi diferensial."},
+  {soal:"Pernyataan berikut yang paling tepat menggambarkan perbedaan fokus antara Teori Labelling (Lemert) dan Teori Asosiasi Diferensial (Sutherland) dalam membedah gejala sosial perilaku menyimpang adalah...",option:["Lemert berfokus pada faktor biologis, sedangkan Sutherland berfokus pada faktor ekonomi","Lemert menekankan pengaruh cap sosial pasca-tindakan, sedangkan Sutherland menekankan proses interaksi belajar pra-tindakan","Lemert menganalisis struktur politik makro, sedangkan Sutherland menganalisis kesehatan jiwa individu","Lemert melihat penyimpangan sebagai hal positif, sedangkan Sutherland melihatnya sebagai hal sakral","Lemert mengabaikan peran masyarakat, sedangkan Sutherland mengabaikan peran teman sebaya"],answer:1,penjelasan:"Opsi B benar karena Teori Labelling (Lemert) menitikberatkan pada dampak reaksi sosial (cap buruk) yang mengubah identitas seseorang setelah ia kedapatan menyimpang, sedangkan Asosiasi Diferensial (Sutherland) menitikberatkan pada pergaulan intim yang mengajari perilaku tersebut sebelum tindakan terjadi.|Opsi A, C, D, dan E salah dalam mendeskripsikan landasan dasar teoretis kedua tokoh interaksionisme tersebut."},
+  {soal:"Seorang anak balita mulai belajar mengucapkan kata-kata sederhana dan meniru gerakan ibunya menyapu lantai, meskipun tiruan tersebut belum sempurna dan anak belum memahami esensi makna kebersihan dari menyapu. Berdasarkan teori perkembangan diri George Herbert Mead, anak berada pada tahap...",option:["Preparatory stage","Play stage","Game stage","Generalized other","Significant other"],answer:0,penjelasan:"Opsi A benar karena tahap persiapan (preparatory stage) ditandai dengan kegiatan peniruan kasar, tidak sempurna, acak, dan anak baru mulai mengenal nama dirinya serta lingkungan terdekat tanpa pemahaman konseptual.|Opsi B salah karena play stage peniruannya sudah berpola peran fungsional secara sadar.|Opsi C salah karena game stage melibatkan aturan kelompok formal.|Opsi D merupakan tahap pemahaman norma universal kemasyarakatan."},
+  {soal:"Sinta (7 tahun) sangat gemar mengenakan sepatu hak tinggi milik ibunya, membawa tas kecil, dan berjalan berlenggok-lenggok di ruang tamu sambil berpura-pura menjadi seorang 'guru yang sedang mengajar di kelas'. Menurut George Herbert Mead, Sinta telah mencapai tahap perkembangan diri yang disebut...",option:["Preparatory stage","Play stage","Game stage","Generalized other","Looking glass self"],answer:1,penjelasan:"Opsi B benar karena pada tahap meniru peran (play stage), anak sudah secara sadar memahami peran sosial tertentu yang ingin dimainkannya (menjadi guru/ibu) dan mampu mempraktikkan akting peran tersebut secara mandiri.|Opsi A salah karena anak sudah meniru secara kontekstual terstruktur.|Opsi C salah karena belum ada interaksi tim kolektif yang mengikat keahlian sirkular anak.|Opsi D salah karena lingkupnya masih peniruan figur tertentu, belum norma abstrak masyarakat."},
+  {soal:"Dalam sebuah pertandingan bola basket resmi, seorang pemain bernama Doni tahu kapan ia harus menembak bola ke ring, kapan harus mengoper ke temannya, dan bagaimana mengantisipasi pergerakan tim lawan sesuai regulasi permainan. Kemampuan Doni menempatkan perannya di tengah kepatuhan aturan kelompok menunjukkan ia berada pada tahap...",option:["Preparatory stage","Play stage","Game stage","Generalized other","Imitation stage"],answer:2,penjelasan:"Opsi C benar karena tahap siap bertindak (game stage) dicirikan oleh kemampuan anak untuk memahami peran dirinya sekaligus peran orang lain yang terlibat dalam satu sistem aturan bersama (tim/permainan) secara sinkron.|Opsi A dan B salah karena kapasitas kognitif organisasi tim melampaui fase peniruan domestik.|Opsi D salah karena game stage fokus pada aturan operasional kelompok/tim nyata, belum ke hukum universal abstrak kenegaraan."},
+  {soal:"Seorang remaja mengurungkan niatnya untuk mencoret-coret dinding fasilitas umum karena ia sadar bahwa perbuatan tersebut merugikan hak kenyamanan warga kota dan melanggar hukum kebersihan publik, meskipun saat itu tidak ada polisi yang menjaga. Kondisi ini membuktikan remaja telah mencapai tahap...",option:["Preparatory stage","Play stage","Game stage","Generalized other","Significant other"],answer:3,penjelasan:"Opsi D benar karena tahap penerimaan norma kolektif (generalized other) adalah fase puncak sosialisasi di mana individu tidak lagi sekadar patuh pada perintah orang tua/aturan permainan kelompok kecil, melainkan telah menginternalisasi nilai abstrak kemasyarakatan luas ke dalam nuraninya.|Opsi A, B, dan C salah karena belum menggambarkan kesadaran moral sipil berskala makro universal."},
+  {soal:"George Herbert Mead membagi struktur kepribadian diri manusia (The Self) ke dalam dua komponen utama yang saling berinteraksi secara dinamis, yaitu...",option:["Id dan Ego","Ego dan Superego","I (Saya sebagai subjek) dan Me (Saya sebagai objek)","Animus dan Anima","Asosiasi dan Disosiasi"],answer:2,penjelasan:"Opsi C benar karena menurut Mead, diri manusia terdiri dari 'I' (dorongan personal yang spontan, bebas, subjektif, kreatif) dan 'Me' (sensor sosial yang mencerminkan harapan, aturan, dan sikap kelompok yang diadopsi individu dari luar).|Opsi A, B, dan D merupakan elemen psikoanalisis dari Sigmund Freud dan Carl Jung, bukan sosiologi Mead."},
+  {soal:"Ketika seorang siswa merasa malas mendengarkan penjelasan guru lalu muncul dorongan spontan untuk tidur di kelas, namun ia segera meluruskan duduknya karena sadar tindakan itu tidak sopan di mata kelas, maka komponen diri yang sedang bekerja mengendalikan dorongan spontan tersebut menurut Mead adalah...",option:["Komponen 'I' mendominasi 'Me'","Komponen 'Me' berhasil mengarahkan komponen 'I'","Komponen Id menghancurkan Superego","Tahap Preparatory stage sedang berjalan","Significant other menekan kesadaran anak"],answer:1,penjelasan:"Opsi B benar karena dorongan malas tidur adalah manifestasi spontan dari 'I', sementara kesadaran etika sopan santun di kelas dikendalikan oleh 'Me'. Kasus menunjukkan 'Me' berhasil menyaring keinginan 'I' agar selaras dengan norma sosial sekitar.|Opsi A salah karena jika 'I' dominan, siswa akan langsung tidur.|Opsi C menggunakan istilah psikologi Freud.|Opsi D dan E tidak relevan dengan dialektika 'I' dan 'Me'."},
+  {soal:"Roni merasa bahwa teman-teman sekelasnya memandangnya sebagai sosok yang cerdas dan berwibawa setelah ia sukses memimpin presentasi kelompok dengan tenang. Reaksi kagum dari teman-temannya membuat Roni merasa bangga dan bertekad untuk selalu tampil rapi serta rajin membaca buku. Proses pembentukan kepribadian Roni ini sangat tepat dianalisis menggunakan teori...",option:["Anomie oleh Robert K. Merton","Looking Glass Self oleh Charles H. Cooley","Asosiasi Diferensial oleh Edwin Sutherland","Strukturalisme oleh Anthony Giddens","Tahapan Sosialisasi oleh George Herbert Mead"],answer:1,penjelasan:"Opsi B benar karena Teori Cermin Diri (Looking Glass Self) menyatakan bahwa konsep diri seseorang tumbuh dari cerminan interpretasi individu terhadap persepsi, penilaian, dan respons orang lain mengenai dirinya.|Opsi A, C, dan D tidak berfokus pada metafora cermin sosial penilaian orang sekitar.|Opsi E berfokus pada tahapan penguasaan peran, bukan cerminan penilaian psikososial."},
+  {soal:"Menurut Charles Horton Cooley, perkembangan cermin diri (Looking glass self) wajib melewati tiga tahapan psikososial secara berurutan, yaitu...",option:["Lahir, sosialisasi, dan meninggal dunia","Persepsi tentang penampilan kita di mata orang lain, bayangan tentang penilaian mereka, dan pengembangan perasaan diri","Meniru secara kasar, meniru secara sadar, dan mematuhi hukum formal","Membaca buku, mendengarkan berita, dan menulis opini pribadi","Mengalami konflik, melakukan mediasi, dan mencapai konsensus"],answer:1,penjelasan:"Opsi B benar karena rumusan Cooley menyatakan proses ini dimulai dari kita membayangkan bagaimana kita tampak bagi orang lain, lalu kita membayangkan bagaimana mereka menilai penampilan tersebut, dan akhirnya kita membangun perasaan bangga/minder sebagai hasilnya.|Opsi A terlalu biologis/umum.|Opsi C merupakan adaptasi dari tahapan Mead.|Opsi D dan E tidak ada hubungan dengan elemen teori Cooley."},
+  {soal:"Sarah merasa cemas, minder, dan menganggap dirinya kurang cerdas karena guru matematika tidak menunjuk dirinya saat ia mengangkat tangan untuk menjawab pertanyaan. Padahal, sang guru hanya tidak melihatnya karena posisi duduk Sarah di pojok belakang. Kasus ini menunjukkan bahwa cermin diri dapat menghasilkan konsep diri negatif yang keliru karena...",option:["Cermin diri selalu didasarkan pada fakta objektif yang mutlak","Konsep diri terbentuk dari interpretasi subjektif individu terhadap tindakan orang lain yang belum tentu benar","Guru sengaja melakukan diskriminasi kasta terhadap Sarah","Sarah belum melewati fase preparatory stage perkembangan diri","Struktur sosial sekolah bersifat tertutup dan militeristik"],answer:1,penjelasan:"Opsi B benar karena Cooley menekankan kata 'bayangan' atau interpretasi. Jika individu salah mengartikan atau salah menginterpretasikan motif tindakan orang lain terhadapnya, maka konsep diri yang terbangun bisa menyimpang dari kenyataan objektif.|Opsi A salah karena cermin diri bersifat interpretatif subjektif, bukan objektif mutlak.|Opsi C, D, dan E berasumsi terlalu jauh tanpa dasar narasi soal."},
+  {soal:"Konsep cermin diri (Looking glass self) menegaskan bahwa masyarakat atau orang-orang di sekitar kita bertindak sebagai 'cermin logam' bagi diri kita. Fungsi utama dari keberadaan 'cermin sosial' tersebut adalah...",option:["Untuk menghukum individu yang melakukan kesalahan pidana","Menyediakan data statistik jumlah penduduk bagi pemerintah","Tempat individu melihat bayangan penilaian sosial guna membentuk identitas diri","Menghilangkan seluruh perbedaan suku, ras, dan keagamaan","Sarana distribusi bantuan logistik ekonomi saat bencana alam"],answer:2,penjelasan:"Opsi C benar karena tanpa kehadiran interaksi dan umpan balik penilaian dari orang lain (masyarakat), individu tidak akan pernah bisa mengevaluasi posisi moral, penampilan, dan kepribadian sosial dirinya sendiri.|Opsi A, B, D, dan E merupakan peranan instrumental dari lembaga-lembaga sosial makro formal negara."},
+  {soal:"Seorang musisi muda selalu memperhatikan komentar kritikus musik dan ekspresi penonton saat ia tampil di panggung. Ia menggunakan seluruh masukan tersebut untuk mengevaluasi teknik vokal dan meningkatkan rasa percaya dirinya. Penerapan perilaku musisi ini mencerminkan esensi dari teori...",option:["Charles H. Cooley mengenai perkembangan kepribadian berbasis looking glass self","Edwin M. Lemert mengenai takdir kriminal permanen","Robert K. Merton mengenai anomie kesenjangan pasar","George Herbert Mead mengenai dominasi I atas Me secara mutlak","Nasikun mengenai pemisahan horizontal vertikal masyarakat"],answer:0,penjelasan:"Opsi A benar karena musisi tersebut secara aktif berkaca pada komentar dan ekspresi penonton (orang lain) untuk membangun, menyempurnakan, dan memantapkan konsep identitas diri profesionalnya.|Opsi B, C, D, dan E salah secara konseptual dalam melabeli esensi aktivitas musisi pada teks soal."},
+  {soal:"Di sebuah kampus, mahasiswa yang berasal dari Suku Minang, Suku Dayak, dan Suku Jawa bersama-sama bergabung menjadi anggota aktif dalam Unit Kegiatan Mahasiswa (UKM) Pecinta Alam yang sama. Secara sosiologis, persilangan keanggotaan lintas etnis dalam kelompok hobi ini berpotensi meredam konflik horizontal karena terjadi fenomena...",option:["Konsolidasi sosial","Interseksi sosial","Asimilasi paksa","Etnosentrisme kultural","Ajudikasi hukum"],answer:1,penjelasan:"Opsi B benar karena interseksi sosial (intersection) merupakan titik potong atau persilangan keanggotaan warga masyarakat dari berbagai latar belakang primordial (suku) ke dalam kelompok sosial yang sama berdasarkan kepentingan/hobi, yang memicu loyalitas ganda sehingga meredam konflik suku.|Opsi A salah karena konsolidasi memperuncing konflik melalui pengelompokan searah secara kaku.|Opsi C, D, dan E kontradiktif dengan narasi integrasi harmonis di soal."},
+  {soal:"Perhatikan ilustrasi kondisi sosial berikut: Di Wilayah X, seluruh warga Suku Jawa berprofesi sebagai pegawai negeri dan menganut Agama Islam, sedangkan seluruh warga Suku Bali berprofesi sebagai pedagang kain dan menganut Agama Hindu. Struktur sosial majemuk yang tumpang tindih secara linier ini memiliki risiko konflik horizontal yang sangat tinggi karena terjadi proses...",option:["Interseksi sosial","Konsolidasi sosial","Akulturasi budaya","Amalgamasi biologis","Diferensiasi sejajar"],answer:1,penjelasan:"Opsi B benar karena konsolidasi sosial (consolidation) adalah penguatan atau tumpang tindih parameter sosial (suku, agama, profesi) secara kaku, sehingga batas kelompok sosial menjadi sangat kontras dan mempertajam sentimen 'kita vs mereka' yang rawan konflik.|Opsi A salah karena interseksi justru menyilangkan perbedaan agar membaur.|Opsi C, D, dan E salah karena tidak merujuk pada penguatan kaku pembatas kelompok."},
+  {soal:"Perbedaan mendasar antara dampak struktural dari interseksi sosial dan konsolidasi sosial terhadap integrasi bangsa multikultural Indonesia terletak pada...",option:["Interseksi memicu perang saudara, sedangkan konsolidasi melahirkan perdamaian abadi","Interseksi menguatkan integrasi melalui loyalitas ganda, sedangkan konsolidasi memperbesar risiko disintegrasi akibat penajaman sekat primordial","Interseksi hanya terjadi pada sistem kasta tertutup, sedangkan konsolidasi terjadi pada masyarakat nomaden","Interseksi menurunkan angka kemiskinan, sedangkan konsolidasi menaikkan angka kelahiran bayi","Interseksi dikelola oleh lembaga agama, sedangkan konsolidasi dikelola oleh lembaga pasar"],answer:1,penjelasan:"Opsi B benar karena persilangan keanggotaan (interseksi) mengikat kelompok-kelompok yang berbeda melalui jembatan kesamaan baru (misal: beda suku tapi sama klub bola), sedangkan pengelompokan searah (konsolidasi) memenjarakan individu dalam lingkaran kelompoknya sendiri tanpa ada titik temu dengan kelompok luar.|Opsi A bertolak belakang dengan kenyataan ilmiah sosiologis.|Opsi C, D, dan E tidak valid secara teoretis."},
+  {soal:"Pertemuan atau persilangan keanggotaan anggota-anggota masyarakat dari berbagai seksi sosial baik suku, ras, agama, jenis kelamin, maupun kelas sosial dalam suatu organisasi kemasyarakatan merupakan definisi sosiologis dari...",option:["Stratifikasi sosial tertutup","Diferensiasi fungsional","Interseksi","Konsolidasi","Sauvinisme"],answer:2,penjelasan:"Opsi C benar karena definisi harfiah dari interseksi dalam sosiologi struktur majemuk adalah persilangan berpotongan antar-elemen primordial di dalam ruang sosial kolektif.|Opsi D salah karena konsolidasi berarti pengukuhan/penebalan batas paralel.|Opsi A, B, dan E tidak tepat mewakili definisi jalinan persilangan seksi sosial di atas."},
+  {soal:"Guna meredam potensi konflik antar-warga pendatang dan warga asli di kawasan transmigrasi, pemerintah daerah sengaja membentuk wadah 'Koperasi Tani Makmur' yang mewajibkan seluruh petani dari berbagai latar belakang suku dan asal daerah untuk mengelolanya bersama. Langkah taktis pemerintah ini menerapkan prinsip...",option:["Konsolidasi struktural untuk memperkuat sekat adat masing-masing","Interseksi sosial buatan untuk menciptakan ruang interaksi dan ikatan kepentingan bersama lintas kelompok","Segregasi spasial memisahkan komplek rumah warga pendatang dan warga asli jauh-jauh","Eksklusi sosial melarang warga pendatang menggunakan bahasa daerahnya","Amalgamasi paksa menikahkan seluruh pemuda antarsuku secara hukum"],answer:1,penjelasan:"Opsi B benar karena pembuatan kelompok tani multietnis didasarkan pada keinginan menginterseksikan (menyilangkan) para aktor transmigran dan lokal ke dalam payung identitas baru sebagai 'sesama anggota koperasi', memicu integrasi horizontal.|Opsi A, C, D, dan E justru memperparah keterasingan sosial atau melanggar hak asasi."},
+  {soal:"Seorang bayi yang baru lahir dirawat, diberikan ASI, didekap penuh kasih sayang, serta diajarkan kata-kata sopan pertama kali oleh ibu dan ayahnya di dalam lingkungan rumah. Proses penanaman fondasi dasar kepribadian dan nilai moral paling awal ini merupakan bentuk dari...",option:["Sosialisasi primer","Sosialisasi sekunder","Sosialisasi formal","Sosialisasi represif","Sosialisasi partisipatoris"],answer:0,penjelasan:"Opsi A benar karena sosialisasi primer (primary socialization) adalah sosialisasi pertama yang dialami individu masa anak-anak di dalam lingkaran domestik keluarga, bertindak sebagai peletak batu pertama pembentuk pondasi kepribadian dasar diri.|Opsi B salah karena sekunder terjadi di luar rumah setelah anak siap keluar.|Opsi C, D, dan E merupakan jenis kelembagaan dan pola operasionalnya, bukan klasifikasi bentuk tahapan dasarnya."},
+  {soal:"Setelah memasuki usia remaja, Doni menghabiskan banyak waktunya bersama teman-teman sebaya di sekolah. Di kelompok pertemanan tersebut, hubungan interaksi berlangsung secara setara (egaliter), sukarela, dan Doni mulai mengenal sub-kultur pergaulan luar rumah. Agen sosialisasi sekunder yang sedang memengaruhi kepribadian Doni adalah...",option:["Lembaga Keluarga","Kelompok Sepermainan (Peer Group)","Media Massa Elektronik","Lembaga Militer Resmi","Sistem Keagamaan Pesantren"],answer:1,penjelasan:"Opsi B benar karena kelompok sepermainan atau peer group merupakan agen sosialisasi sekunder informal krusial bagi remaja yang berciri hubungan sejajar (egaliter), berbeda dengan hubungan asimetris orang tua-anak di rumah.|Opsi A salah karena keluarga adalah agen primer.|Opsi C, D, dan E salah karena tidak mencirikan sirkel pertemanan sebaya kasual di sekolah."},
+  {soal:"Seorang ayah menerapkan peraturan yang sangat kaku di rumah: anak harus tidur jam 8 malam, dilarang membantah nasihat, wajib mendapatkan nilai matematika 90, dan jika melanggar, ayah tidak segan memukul fisik atau menghukum anak di kamar mandi. Pola sosialisasi keluarga ini dikategorikan sebagai...",option:["Sosialisasi partisipatoris","Sosialisasi represif","Sosialisasi sekunder","Sosialisasi komunal","Sosialisasi preventif"],answer:1,penjelasan:"Opsi B benar karena pola sosialisasi represif (repressive socialization) dicirikan oleh penekanan mutlak pada kepatuhan anak, dominasi komunikasi satu arah dari orang tua, penggunaan hukuman fisik jika ada deviasi, dan pusat interaksi berada pada kehendak orang tua.|Opsi A salah karena partisipatoris mengutamakan imbalan, otonomi anak, dan komunikasi dua arah.|Opsi C, D, dan E bukan nama klasifikasi tipe pola pengasuhan anak."},
+  {soal:"Ibu Rahma selalu mengajak anaknya berdiskusi dengan tenang mengenai pembagian tugas membersihkan rumah, memberikan hadiah pujian tiket bioskop jika anak rajin, serta mendengarkan keluh kesah anak dengan penuh empati. Pola sosialisasi yang dipraktikkan Ibu Rahma dinamakan...",option:["Sosialisasi represif yang kejam","Sosialisasi partisipatoris","Sosialisasi otoriter","Sosialisasi formal kedinasan","Sosialisasi tidak langsung"],answer:1,penjelasan:"Opsi B benar karena pola sosialisasi partisipatoris (participatory socialization) berpusat pada kepentingan anak, interaksinya bersifat timbal balik (dua arah), menekankan pemberian ganjaran positif (reward) daripada hukuman fisik, dan mendorong otonomi anak.|Opsi A, C, D, dan E bertentangan dengan deskripsi pengasuhan demokratis penuh empati di atas."},
+  {soal:"Manakah di bawah ini yang menunjukkan urutan logis kronologis dari agen-agen sosialisasi yang dialami oleh seorang manusia secara normal dari masa bayi hingga dewasa?",option:["Sekolah -> Media Massa -> Keluarga -> Lingkungan Kerja","Keluarga -> Kelompok Sepermainan -> Sekolah -> Lingkungan Kerja","Lingkungan Kerja -> Sekolah -> Keluarga -> Teman Sebaya","Media Massa -> Lingkungan Kerja -> Sekolah -> Keluarga","Sekolah -> Keluarga -> Teman Sebaya -> Media Massa"],answer:1,penjelasan:"Opsi B benar karena secara kronologis normal, individu mengawali sosialisasi di ruang intim domestik (keluarga), kemudian beralih mengenal teman bermain lingkungan sekitar, berlanjut ke pendidikan formal institusi (sekolah), dan bermuara pada kemandirian karir (lingkungan kerja).|Opsi A, C, D, dan E salah karena menempatkan agen luar rumah mendahului fase krusial intim keluarga primer."},
+  {soal:"Media massa seperti internet, gawai, dan televisi dapat bertindak sebagai agen sosialisasi sekunder yang membawa dampak negatif berupa merebaknya perilaku konsumtif, hedonisme, dan peniruan gaya hidup barat secara mentah-mentah pada diri remaja jika...",option:["Pemerintah menutup seluruh akses jaringan internet nasional","Sekolah menghapus mata pelajaran sosiologi dari kurikulum","Internalisasi nilai moral dasar pada fase sosialisasi primer di keluarga sangat lemah dan tanpa pengawasan","Remaja aktif mengikuti kegiatan ekstrakurikuler kepramukaan","Keluarga menerapkan pola sosialisasi partisipatoris yang demokratis"],answer:2,penjelasan:"Opsi C benar karena ketahanan moral anak dalam menyaring terpaan informasi bebas media massa sangat bergantung pada kualitas benteng pondasi dasar yang ditanamkan keluarga di fase primer. Jika fondasi primer rapuh, anak mudah hanyut.|Opsi A, B, D, dan E tidak menggambarkan korelasi sosiologis logis penyebab rusaknya filter budaya remaja."}
+];
+
+/* =========================================
+   APP STATE
+========================================= */
+const STORAGE_KEY = 'asat_sosiologi_progress_v1';
+let progress = loadProgress();
+let currentSoalIndex = 0;
+let currentFilter = 'all';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return {};
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch(e) {}
+}
+
+/* =========================================
+   RENDER MATERI
+========================================= */
+function renderMateri() {
+  const container = document.getElementById('view-materi');
+  container.innerHTML = MATERI.map((bab, idx) => `
+    <div class="bab">
+      <div class="bab-header" data-bab="${idx}">
+        <h2>${bab.bab}: ${bab.title}</h2>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="bab-content" id="bab-content-${idx}">
+        ${bab.sections.map(sec => `
+          <div>
+            <h3 class="sub-title">${sec.title}</h3>
+            <ul class="materi-point">
+              ${sec.points.map(p => `<li>${p}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  document.querySelectorAll('.bab-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const idx = header.getAttribute('data-bab');
+      const content = document.getElementById(`bab-content-${idx}`);
+      header.classList.toggle('collapsed');
+      content.classList.toggle('collapsed');
+    });
+  });
+}
+
+/* =========================================
+   RENDER SOAL
+========================================= */
+function renderNavGrid() {
+  const grid = document.getElementById('navGrid');
+  const items = SOAL_DATA.map((_, idx) => {
+    const state = progress[idx];
+    let cls = 'nav-item';
+    if (idx === currentSoalIndex) cls += ' active';
+    if (state) {
+      cls += state.selected === SOAL_DATA[idx].answer ? ' correct' : ' wrong';
+    }
+    return `<div class="${cls}" data-idx="${idx}">${idx + 1}</div>`;
+  });
+  grid.innerHTML = items.join('');
+
+  grid.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      currentSoalIndex = parseInt(item.getAttribute('data-idx'));
+      renderSoal();
+      renderNavGrid();
+    });
+  });
+}
+
+function renderSoal() {
+  const container = document.getElementById('soalContainer');
+  const soal = SOAL_DATA[currentSoalIndex];
+  const state = progress[currentSoalIndex];
+  const isAnswered = !!state;
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  let statusBadge = '';
+  if (isAnswered) {
+    if (state.selected === soal.answer) {
+      statusBadge = `<span class="badge status-correct">Jawaban Benar</span>`;
+    } else {
+      statusBadge = `<span class="badge status-wrong">Jawaban Salah</span>`;
+    }
+  } else {
+    statusBadge = `<span class="badge">Belum Dijawab</span>`;
+  }
+
+  const optionsHtml = soal.option.map((opt, i) => {
+    let cls = 'option';
+    if (isAnswered) {
+      cls += ' disabled';
+      if (i === soal.answer) cls += ' actual-correct';
+      if (i === state.selected && state.selected !== soal.answer) cls += ' selected-wrong';
+      if (i === state.selected && state.selected === soal.answer) cls += ' selected-correct';
+    }
+    return `
+      <div class="${cls}" data-idx="${i}">
+        <div class="option-letter">${letters[i]}</div>
+        <div class="option-text">${opt}</div>
+      </div>
+    `;
+  }).join('');
+
+  let explanationHtml = '';
+  if (isAnswered) {
+    const isCorrect = state.selected === soal.answer;
+    const points = soal.penjelasan.split('|').map(p => `<li>${p}</li>`).join('');
+    explanationHtml = `
+      <div class="explanation ${isCorrect ? 'correct' : 'wrong'}">
+        <h4>${isCorrect ? 'Penjelasan (Jawaban Anda Benar)' : 'Penjelasan (Jawaban Anda Salah)'}</h4>
+        <ul>${points}</ul>
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <div class="soal-nav-buttons">
+      <button class="btn btn-secondary" id="prevBtn" ${currentSoalIndex === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+      <span class="badge" style="background: var(--primary); color: white;">Soal ${currentSoalIndex + 1} dari ${SOAL_DATA.length}</span>
+      <button class="btn btn-primary" id="nextBtn" ${currentSoalIndex === SOAL_DATA.length - 1 ? 'disabled' : ''}>Selanjutnya →</button>
+    </div>
+    <div class="soal-meta">
+      ${statusBadge}
+    </div>
+    <div class="soal-text">${soal.soal.replace(/\n/g, '<br>')}</div>
+    <div class="options">${optionsHtml}</div>
+    ${explanationHtml}
+  `;
+
+  if (!isAnswered) {
+    container.querySelectorAll('.option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const idx = parseInt(opt.getAttribute('data-idx'));
+        progress[currentSoalIndex] = { selected: idx, correct: idx === soal.answer };
+        saveProgress();
+        renderSoal();
+        renderNavGrid();
+        updateStats();
+        // Scroll to explanation
+        setTimeout(() => {
+          const expl = document.querySelector('.explanation');
+          if (expl) expl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+      });
+    });
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    if (currentSoalIndex > 0) {
+      currentSoalIndex--;
+      renderSoal();
+      renderNavGrid();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if (currentSoalIndex < SOAL_DATA.length - 1) {
+      currentSoalIndex++;
+      renderSoal();
+      renderNavGrid();
+    }
+  });
+}
+
+/* =========================================
+   STATS & CONTROLS
+========================================= */
+function updateStats() {
+  const total = SOAL_DATA.length;
+  const answered = Object.keys(progress).length;
+  const correct = Object.values(progress).filter(p => p.correct).length;
+  const wrong = answered - correct;
+
+  document.getElementById('statTotal').textContent = `Total Soal: ${total}`;
+  document.getElementById('statDone').textContent = `Dijawab: ${answered}`;
+  document.getElementById('statCorrect').textContent = `Benar: ${correct}`;
+  document.getElementById('statWrong').textContent = `Salah: ${wrong}`;
+  document.getElementById('progressText').textContent = `${answered} / ${total} soal dijawab`;
+
+  const pct = total > 0 ? (answered / total) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function applyFilter() {
+  const items = document.querySelectorAll('.nav-item');
+  items.forEach(item => {
+    const idx = parseInt(item.getAttribute('data-idx'));
+    const state = progress[idx];
+    let show = true;
+    if (currentFilter === 'unanswered') show = !state;
+    else if (currentFilter === 'correct') show = state && state.correct;
+    else if (currentFilter === 'wrong') show = state && !state.correct;
+    item.style.display = show ? 'flex' : 'none';
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.getAttribute('data-filter');
+    applyFilter();
+  });
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Yakin ingin mereset seluruh progress jawaban? Tindakan ini tidak dapat dibatalkan.')) {
+    progress = {};
+    saveProgress();
+    currentSoalIndex = 0;
+    renderSoal();
+    renderNavGrid();
+    updateStats();
+  }
+});
+
+/* =========================================
+   TABS
+========================================= */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('view-' + tab.getAttribute('data-view')).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* =========================================
+   INIT
+========================================= */
+renderMateri();
+renderSoal();
+renderNavGrid();
+updateStats();
+</script>
+
+</body>
+</html>
